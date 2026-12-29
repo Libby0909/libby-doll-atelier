@@ -130,11 +130,107 @@ summary:focus-visible{outline:3px solid #3978B1;outline-offset:3px}
 .scroll-hint{margin:9px 0 7px;text-align:right}
 .navbtn{white-space:normal;line-height:1.28}
 @media(max-width:650px){.navigation{gap:5px}.navbtn{font-size:12px;padding:11px 4px}#resultsPanel .prompt{max-height:215px;min-height:135px}.section-head-row{align-items:center}}
+
+/* Smart mix: a single prominent action, no extra manual settings. */
+.smart-mix-section{border:1px solid #B9D3E9;background:linear-gradient(116deg,#F5FAFE,#E8F2FB);border-radius:16px;padding:15px!important;margin-top:12px}
+.smart-mix-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.smart-mix-actions strong{font-size:15px;color:#254F79}
+.smart-mix-actions p{font-size:12px;color:#52718C;margin:3px 0 0}
+.smart-mix-actions .primarybtn{white-space:nowrap}
+.smart-mix-mood{margin-top:8px;font-size:12px;color:#325A81}
+@media(max-width:500px){.smart-mix-actions .primarybtn{width:100%}}
+
+
+/* More playful photo-booth: classic strips and creative asymmetric layouts */
+.format-strip{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.format-strip .pill{min-width:125px}
+.collage-options{padding:16px;border:1px solid #C7DDEF;background:linear-gradient(135deg,#F6FBFF,#EAF3FB);border-radius:18px;margin-top:13px}
+.collage-layouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 15px}
+.collage-layouts .pill{font-size:12px;padding:10px 4px;min-height:43px}
+.collage-layouts .pill.active{background:#275985;color:#fff;border-color:#275985}
+.collage-family-label{font-size:12px;font-weight:700;color:#486A88;margin:9px 0 3px}
+.collage-preview{width:100%;max-width:335px;margin:12px auto 6px;padding:16px 17px 27px;background:#EAF4FB;border-radius:18px;border:3px solid #B8D3E8;position:relative;box-shadow:0 7px 20px rgba(45,85,130,.09);isolation:isolate;overflow:hidden}
+.collage-preview:after{content:'♡ ୨୧ ♡';position:absolute;bottom:4px;left:0;right:0;text-align:center;color:#4A74A0;font-size:12px;letter-spacing:3px;z-index:6}
+.collage-grid{display:grid;gap:6px;position:relative;z-index:1}
+.collage-grid.two,.collage-grid.three{grid-template-columns:1fr}
+.collage-grid.four,.collage-grid.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collage-grid .slot{min-height:63px;background:linear-gradient(142deg,#FBFEFF,#CEE1F0);border:4px solid #fff;border-bottom-width:9px;border-radius:5px;display:flex;justify-content:center;align-items:center;position:relative;color:#638AAA;font-size:11px;box-shadow:0 3px 10px rgba(45,85,130,.17);overflow:hidden}
+.collage-grid .slot::before{content:'';position:absolute;top:15%;left:36%;width:28%;height:34%;background:#AAC8E1;border-radius:50%}
+.collage-grid .slot::after{content:'';position:absolute;left:22%;bottom:0;width:56%;height:43%;background:#95B9D7;border-radius:46% 46% 8% 8%}
+.collage-grid .slot .slot-number{position:absolute;top:4px;right:5px;color:#527498;z-index:2;font-size:10px;font-weight:700;opacity:.8}
+.collage-grid.two .slot,.collage-grid.three .slot{min-height:75px}
+.collage-preview .deco{position:absolute;font-size:22px;z-index:5;filter:drop-shadow(0 2px 2px #fff9);line-height:1.1;pointer-events:none}
+.collage-preview .deco-1{left:2%;top:2%;transform:rotate(-14deg)}
+.collage-preview .deco-2{right:3%;top:12%;transform:rotate(18deg)}
+.collage-preview .deco-3{left:3%;top:42%;transform:rotate(-12deg)}
+.collage-preview .deco-4{right:2%;top:51%;transform:rotate(16deg)}
+.collage-preview .deco-5{left:7%;bottom:10%;transform:rotate(-8deg)}
+.collage-preview .deco-6{right:8%;bottom:12%;transform:rotate(10deg)}
+.collage-preview .deco-7{left:43%;top:3%;transform:rotate(-10deg)}
+.collage-preview .deco-8{left:44%;bottom:4%;transform:rotate(12deg)}
+.collage-caption{font-size:12px;text-align:center;color:#56758F;margin:5px 0 13px}
+.collage-deco-cats{display:flex;gap:6px;overflow-x:auto;padding:3px 0 8px;scrollbar-width:thin}
+.collage-deco-cats .pill{white-space:nowrap;flex-shrink:0;font-size:12px;padding:8px 12px}
+.collage-deco-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+.collage-deco-list .deco-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:63px;background:#fff;border:1px solid #C9DCEB;border-radius:12px;padding:7px 3px;color:#315673;font:inherit;cursor:pointer;transition:.15s}
+.collage-deco-list .deco-choice .symbol{font-size:21px;line-height:1.1}
+.collage-deco-list .deco-choice span:last-child{font-size:11px;white-space:nowrap}
+.collage-deco-list .deco-choice.active{border:2px solid #386FA2;background:#DAEDFC;color:#17476F}
+.collage-selected{font-size:12px;line-height:1.65;color:#476985;min-height:18px}
+.collage-selected b{color:#265783}
+.collage-deco-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.collage-deco-actions .outlinebtn{font-size:12px}
+.collage-grid.irregular{display:block;position:absolute;inset:27px 22px 31px;height:auto}
+.collage-preview.irregular{height:352px;padding:0}
+.collage-grid.irregular .slot{position:absolute;min-height:0;height:auto;aspect-ratio:auto;border-width:5px;border-bottom-width:14px;box-shadow:0 8px 17px rgba(31,72,116,.19)}
+.collage-grid.irregular .slot:nth-child(2n){background:linear-gradient(160deg,#FFF6F8,#BED8EB)}
+.collage-grid.irregular .slot:nth-child(3n){background:linear-gradient(160deg,#F4FCFC,#D2E1F3)}
+.collage-grid.irregular .slot:nth-child(1){z-index:2}.collage-grid.irregular .slot:nth-child(2){z-index:1}.collage-grid.irregular .slot:nth-child(3){z-index:3}.collage-grid.irregular .slot:nth-child(4){z-index:2}.collage-grid.irregular .slot:nth-child(5){z-index:4}.collage-grid.irregular .slot:nth-child(6){z-index:3}
+/* Journal: loosely arranged four prints */
+.collage-grid.journal .slot:nth-child(1){left:7%;top:6%;width:50%;height:44%;transform:rotate(-9deg)}
+.collage-grid.journal .slot:nth-child(2){left:54%;top:7%;width:40%;height:31%;transform:rotate(10deg)}
+.collage-grid.journal .slot:nth-child(3){left:51%;top:47%;width:44%;height:43%;transform:rotate(-7deg)}
+.collage-grid.journal .slot:nth-child(4){left:7%;top:57%;width:46%;height:33%;transform:rotate(7deg)}
+/* Polaroids: intentionally layered prints, not a grid */
+.collage-grid.polaroid .slot:nth-child(1){left:9%;top:10%;width:56%;height:52%;transform:rotate(-13deg)}
+.collage-grid.polaroid .slot:nth-child(2){left:40%;top:18%;width:54%;height:52%;transform:rotate(12deg)}
+.collage-grid.polaroid .slot:nth-child(3){left:23%;top:44%;width:54%;height:46%;transform:rotate(-3deg)}
+/* Torn paper, deliberately varied widths and gaps */
+.collage-grid.torn .slot{border-radius:2px;clip-path:polygon(2% 0,98% 3%,100% 89%,95% 100%,4% 97%,0 9%)}
+.collage-grid.torn .slot:nth-child(1){left:4%;top:7%;width:55%;height:37%;transform:rotate(-5deg)}
+.collage-grid.torn .slot:nth-child(2){left:60%;top:3%;width:35%;height:31%;transform:rotate(7deg)}
+.collage-grid.torn .slot:nth-child(3){left:49%;top:38%;width:48%;height:39%;transform:rotate(4deg)}
+.collage-grid.torn .slot:nth-child(4){left:6%;top:49%;width:44%;height:41%;transform:rotate(-11deg)}
+.collage-grid.torn .slot:nth-child(5){left:55%;top:78%;width:34%;height:18%;transform:rotate(-8deg)}
+/* Waterfall: tall staggered cascading prints */
+.collage-grid.cascade .slot:nth-child(1){left:8%;top:3%;width:44%;height:48%;transform:rotate(-5deg)}
+.collage-grid.cascade .slot:nth-child(2){left:55%;top:13%;width:40%;height:38%;transform:rotate(6deg)}
+.collage-grid.cascade .slot:nth-child(3){left:7%;top:57%;width:42%;height:36%;transform:rotate(4deg)}
+.collage-grid.cascade .slot:nth-child(4){left:52%;top:56%;width:44%;height:41%;transform:rotate(-6deg)}
+/* Editorial cut-out: a large hero print surrounded by small details */
+.collage-grid.editorial .slot:nth-child(1){left:6%;top:7%;width:60%;height:76%;transform:rotate(-4deg)}
+.collage-grid.editorial .slot:nth-child(2){left:65%;top:5%;width:30%;height:27%;transform:rotate(10deg)}
+.collage-grid.editorial .slot:nth-child(3){left:65%;top:37%;width:32%;height:27%;transform:rotate(-5deg)}
+.collage-grid.editorial .slot:nth-child(4){left:58%;top:71%;width:39%;height:25%;transform:rotate(7deg)}
+/* Freeform six-panel photo scrapbook */
+.collage-grid.freeform .slot:nth-child(1){left:4%;top:5%;width:44%;height:34%;transform:rotate(-11deg)}
+.collage-grid.freeform .slot:nth-child(2){left:53%;top:3%;width:39%;height:34%;transform:rotate(8deg)}
+.collage-grid.freeform .slot:nth-child(3){left:25%;top:27%;width:45%;height:41%;transform:rotate(8deg)}
+.collage-grid.freeform .slot:nth-child(4){left:3%;top:64%;width:35%;height:30%;transform:rotate(11deg)}
+.collage-grid.freeform .slot:nth-child(5){left:60%;top:56%;width:38%;height:36%;transform:rotate(-9deg)}
+.collage-grid.freeform .slot:nth-child(6){left:36%;top:77%;width:29%;height:20%;transform:rotate(-2deg)}
+@media(max-width:550px){.collage-layouts{grid-template-columns:repeat(2,minmax(0,1fr))}.collage-preview{max-width:295px}.collage-preview.irregular{height:325px}.collage-deco-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.history-card.is-favorite{border-color:#8FB8DA;background:linear-gradient(125deg,#FFFFFF,#F0F8FF)}
+.favorite-toggle{min-width:34px;white-space:nowrap;font-size:17px;text-align:center;border:1px solid #BDCFDE;background:#F4F9FC;color:#385B7F;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-weight:700;line-height:1.2}
+.favorite-toggle[aria-pressed="true"]{background:#DCEFFA;border-color:#699AC1;color:#234F78}
+.undo-row{display:flex;align-items:center;justify-content:flex-start}
+.undo-row #undoRandom[disabled]{opacity:.45;cursor:not-allowed}
+
 </style></head><body>
 <div class="shell">
 <header class="masthead"><svg class="hero-bow" viewBox="0 0 52 39" fill="none" aria-hidden="true"><path d="M24 18C5 -1 -2 9 5 22c5 10 16 4 21 0C36 30 49 35 49 17c0-16-14-7-23 1" stroke="#6b8fa9" stroke-width="2.2" fill="#c8dbea"/><path d="M20 16q5-3 11 2l-5 10-6-8z" fill="#87a9c2" stroke="#6b8fa9" stroke-width="2"/></svg><div class="eyebrow">LIBBY'S PRIVATE PORTRAIT STUDIO</div><h1>Libby Doll Atelier</h1><p>為妳的專屬女孩，收藏每一張漂亮寫真</p></header>
 <nav class="navigation" id="navigation" aria-label="主要分頁"><button class="navbtn active" type="button" data-tab="studio"><span>♡</span>01 人物・穿搭</button><button class="navbtn" type="button" data-tab="shoot"><span>✧</span>02 攝影・場景</button><button class="navbtn" type="button" data-tab="results"><span>❐</span>03 成果</button></nav>
-<main><section class="panel" id="mainPanel" aria-live="polite"></section><section class="panel" id="randomPanel"><div class="panel-head"><div class="section-index">♡</div><div><h2>一鍵整組寫真隨機</h2><small>ONE-CLICK NEW PORTRAIT</small></div></div><div class="random-zone"><div class="random-actions"><button type="button" class="primarybtn lg" id="allRandom">✦ 隨機生成全新寫真</button><button type="button" class="outlinebtn lg" id="saveCurrent">♡ 儲存目前搭配</button><div class="scope-picker"><span>穿搭範圍</span><button type="button" class="outlinebtn sm" id="globalScope">全部服裝</button></div></div><p class="helper random-subtitle">整組隨機會自動記錄；自己搭配的造型也能點「儲存目前搭配」收藏。</p></div></section><section class="panel" id="historyPanel"><div class="panel-head"><div class="section-index">↺</div><div><h2>我的搭配歷史</h2><small>PORTRAIT ARCHIVE</small></div><div class="hint" id="histCount">0 筆紀錄</div></div><div id="historyContent"></div></section><section class="panel results" id="resultsPanel"><div class="panel-head"><div class="section-index">✧</div><div><h2>我的寫真成果</h2><small>FINAL PROMPT · COMPLETE VERSION</small></div></div><div class="result-summary" id="resultSummary"></div><div class="divider"></div><div class="tabtoggle" id="promptToggle"><button class="selected" type="button" data-lang="en">English Prompt</button><button type="button" data-lang="zh">中文提示詞</button></div><div class="helper scroll-hint">上下滑動查看完整提示詞</div><div class="prompt" id="promptText" tabindex="0" aria-label="可滑動閱讀的完整提示詞"></div><div class="prompt-warning" id="translationWarning" hidden></div><div style="height:12px"></div><div class="btnrow"><button class="primarybtn lg" id="copyPrompt" type="button">❐ 複製完整提示詞</button></div></section></main><footer class="footer">୨୧ Libby Doll Atelier ୨୧<br>Private Doll Portrait Studio</footer>
+<main><section class="panel" id="mainPanel" aria-live="polite"></section><section class="panel" id="randomPanel"><div class="panel-head"><div class="section-index">♡</div><div><h2>一鍵整組寫真隨機</h2><small>ONE-CLICK NEW PORTRAIT</small></div></div><div class="random-zone"><div class="random-actions"><button type="button" class="primarybtn lg" id="allRandom">✦ 隨機生成全新寫真</button><button type="button" class="outlinebtn lg" id="saveCurrent">♡ 儲存目前搭配</button><div class="scope-picker"><span>穿搭範圍</span><button type="button" class="outlinebtn sm" id="globalScope">全部服裝</button></div></div><div class="undo-row"><button type="button" class="outlinebtn sm" id="undoRandom" disabled>↶ 復原上一次隨機</button></div><p class="helper random-subtitle">整組隨機會自動記錄；手動搭配也可收藏。</p></div></section><section class="panel" id="historyPanel"><div class="panel-head"><div class="section-index">↺</div><div><h2>我的搭配歷史</h2><small>PORTRAIT ARCHIVE</small></div><div class="hint" id="histCount">0 筆紀錄</div></div><div id="historyContent"></div></section><section class="panel results" id="resultsPanel"><div class="panel-head"><div class="section-index">✧</div><div><h2>我的寫真成果</h2><small>FINAL PROMPT · COMPLETE VERSION</small></div></div><div class="result-summary" id="resultSummary"></div><div class="divider"></div><div class="tabtoggle" id="promptToggle"><button class="selected" type="button" data-lang="en">English Prompt</button><button type="button" data-lang="zh">中文提示詞</button></div><div class="helper scroll-hint">上下滑動查看完整提示詞</div><div class="prompt" id="promptText" tabindex="0" aria-label="可滑動閱讀的完整提示詞"></div><div class="prompt-warning" id="translationWarning" hidden></div><div style="height:12px"></div><div class="btnrow"><button class="primarybtn lg" id="copyPrompt" type="button">❐ 複製完整提示詞</button></div></section></main><footer class="footer">୨୧ Libby Doll Atelier ୨୧<br>Private Doll Portrait Studio</footer>
 </div><div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
@@ -198,18 +294,22 @@ const lightings=pairList('自動搭配~lighting adapted to the selected setting|
 const swatches=['#F6C4D8','#E7A1BE','#C8839F','#F9E1D0','#FFF4E6','#FFFFFF','#EEDDA7','#B9CEBA','#B5DEF2','#7BACD7','#586FA7','#CDBCE9','#9476A7','#B37C80','#813E55','#9C7D68','#C9C8C8','#4C526B','#26232C'];
 const KEY='libby_doll_atelier_beige_blue_v2';
 const copyJSON=x=>JSON.parse(JSON.stringify(x));
-const defaults={tab:'studio',person:null,personLang:'zh',appearanceOverride:null,appearanceOverrideLang:'zh',face:'doll',fashionMode:'whole',outfitCat:'romance',outfit:'法式束腰洋裝',top:'馬甲上衣',bottom:'高腰百褶裙',outer:'不搭配',colors:['#B5DEF2','#FFF4E6','#F6C4D8'],randomScope:'all',accessories:{head:'不搭配',neck:'不搭配',ear:'不搭配',more:'不搭配'},poseCat:'stand',pose:'自然微側身',gesture:'輕撥髮絲',expression:'甜美閉口笑',gaze:'看向鏡頭',frame:'半身',angle:'自然平視',sceneMode:'real',realCat:'food',realScene:'法式甜點店',simpleCat:'solid',simpleScene:'自訂純色',bg1:'#F6C4D8',bg2:'#B5DEF2',lighting:'自動搭配',lang:'en'};
+const defaults={tab:'studio',person:null,personLang:'zh',appearanceOverride:null,appearanceOverrideLang:'zh',face:'doll',fashionMode:'whole',outfitCat:'romance',outfit:'法式束腰洋裝',top:'馬甲上衣',bottom:'高腰百褶裙',outer:'不搭配',colors:['#B5DEF2','#FFF4E6','#F6C4D8'],randomScope:'all',accessories:{head:'不搭配',neck:'不搭配',ear:'不搭配',more:'不搭配'},poseCat:'stand',pose:'自然微側身',gesture:'輕撥髮絲',expression:'甜美閉口笑',gaze:'看向鏡頭',frame:'半身',angle:'自然平視',sceneMode:'real',realCat:'food',realScene:'法式甜點店',simpleCat:'solid',simpleScene:'自訂純色',bg1:'#F6C4D8',bg2:'#B5DEF2',lighting:'自動搭配',photoMode:'single',collageLayout:'four',collageDecor:'bow',collageDecors:['ribbon','pearl','sparkle'],collageDecoCat:'ribbons',collageColor:'#D0E5F4',lang:'en'};
 let loaded={};try{loaded=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 let state={...copyJSON(defaults),...(loaded.state||{})};
 state.colors=Array.isArray(state.colors)&&state.colors.length===3?state.colors:copyJSON(defaults.colors);
 state.accessories={...defaults.accessories,...(state.accessories||{})};
+// Keep older saved photo-booth settings while allowing multiple new stickers.
+if(!Array.isArray(state.collageDecors)){const legacy={bow:['ribbon','pearl','sparkle'],hearts:['heart-doodle','star-doodle'],bear:['bear','bows-mini'],lace:['lace','pearl'],minimal:[]};state.collageDecors=legacy[state.collageDecor]||['ribbon','pearl','sparkle']}
+state.collageDecors=[...new Set(state.collageDecors)].slice(0,8);
 // Migrate existing four-tab saved settings without deleting wardrobe or history.
 state.tab=state.tab==='results'?'results':(['photo','scene','shoot'].includes(state.tab)?'shoot':'studio');
 delete state.paletteLock;
 let history=Array.isArray(loaded.history)?loaded.history:[];
 let paletteTrail=Array.isArray(loaded.paletteTrail)?loaded.paletteTrail:[];
-let activeHistory=null;let currentTarget=0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({state,history,paletteTrail}))}catch(e){}}
+let mixTrail=Array.isArray(loaded.mixTrail)?loaded.mixTrail:[];
+let activeHistory=null;let currentTarget=0;let undoState=loaded.undoState&&typeof loaded.undoState==='object'?loaded.undoState:null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({state,history,paletteTrail,mixTrail,undoState}))}catch(e){}}
 function esc(x){return String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function rand(a){return a[Math.floor(Math.random()*a.length)]}
 function findZh(list,zh){return list.find(x=>x.zh===zh)||list[0]}
@@ -226,16 +326,93 @@ function sceneProps(){const sceneList=state.sceneMode==='real'?realScenes:simple
 function hasSkirt(){return state.fashionMode==='whole'?/洋裝|裙|禮服|婚紗|和服|旗袍|漢服/.test(state.outfit):/裙/.test(state.bottom)}
 function availableGesture(g,pose=state.pose,sceneMode=state.sceneMode,scene=state.realScene){if(poseGestureSuggestions[pose])return g===poseGestureSuggestions[pose];if(/雙手背後|坐姿托腮/.test(pose)&&/雙手比|雙手胸前|雙手頭頂|雙手指|雙手捧臉|花朵托臉|貓咪爪|雙手揮手/.test(g))return false;if(/行走|輕步|停下腳步/.test(pose)&&/雙手胸前比心|雙手頭頂比心|雙手捧臉|花朵托臉/.test(g))return false;if(g==='輕提裙擺'&&!hasSkirt())return false;if(g==='輕碰項鍊'&&state.accessories.neck==='不搭配')return false;if(g==='輕扶帽沿'&&!/帽/.test(state.accessories.head))return false;if(g==='扶著欄杆'&&(sceneMode!=='real'||!/天台|觀景台|露台|河畔|古堡|海邊/.test(scene)))return false;if(g==='雙手放腿上'&&!/坐|倚靠沙發/.test(pose))return false;if(g==='單手托腮'&&/行走|轉身|踮/.test(pose))return false;if(g==='雙手背後'&&/托腮|倚靠桌|微微前傾/.test(pose))return false;return true}
 function allPoses(){return poses.flatMap(p=>p.items.map(item=>({...item,category:p.id})))}
-function poseIsAppropriate(item,sceneMode=state.sceneMode,scene=state.realScene){const zh=item.zh;if(sceneMode==='simple'&&/靠著欄杆|倚靠窗框|倚靠沙發|手肘輕靠桌面/.test(zh))return false;if(/靠著欄杆/.test(zh)&&!/天台|觀景台|露台|河畔|古堡|海邊/.test(scene))return false;return true}
+function poseIsAppropriate(item,sceneMode=state.sceneMode,scene=state.realScene){const zh=item.zh;if(seatedPose(zh)){if(sceneMode==='simple')return false;if(!/咖啡|餐|茶|公寓|臥室|沙發|書房|鋼琴房|畫室|閣樓|飯店|歌劇院|圖書館|電影院|列車|溫泉|甜點|冰淇淋|書店|莊園|精品|露台|陽台|花房|溫室|庭院|花園|水族館|美術館|更衣室/.test(scene))return false;}if(sceneMode==='simple'&&/靠著欄杆|倚靠窗框|倚靠沙發|手肘輕靠桌面/.test(zh))return false;if(/靠著欄杆/.test(zh)&&!/天台|觀景台|露台|河畔|古堡|海邊/.test(scene))return false;return true}
 function correctGaze(exp,gaze){if(/單眼|眨眼/.test(exp)&&gaze==='輕閉雙眼')return false;if(gaze==='看向手中物品')return false;return true}
 function renderPerson(){const person=PEOPLE.find(p=>p.name===state.person);const desc=state.appearanceOverride!==null?state.appearanceOverride:(person?person[state.personLang]:'');return `${panelHead('♡','人物設定','CHARACTER STUDIO')}<div class="section">${sectionTitle('♡ 我的專屬人設收藏')}<div class="portrait-collection">${PEOPLE.map(p=>`<button type="button" data-action="person" data-value="${esc(p.name)}" class="person-tile ${state.person===p.name?'active':''}"><img src="${ICONS[p.name]}" alt="${esc(p.name)}圖示"><span>${esc(p.name)}</span></button>`).join('')}</div></div><div class="divider"></div><div class="section"><div class="toggle-row">${sectionTitle('人物外貌｜中文／英文皆可')}<div class="btnrow"><button class="subtlebtn sm" type="button" data-action="personLang" data-value="zh">中文</button><button class="subtlebtn sm" type="button" data-action="personLang" data-value="en">EN</button></div></div><div class="field"><textarea id="appearanceText" placeholder="選一位角色，或直接輸入妳的專屬人物描述">${esc(desc)}</textarea></div><div class="btnrow" style="margin-top:9px"><button type="button" class="outlinebtn sm" data-action="clearPerson">清空人設</button></div></div><div class="divider"></div><div class="section">${sectionTitle('✦ 精緻臉部畫風')}<div class="pills">${[{id:'doll',label:'高級韓漫洋娃娃'},{id:'soft',label:'柔和半寫實'},{id:'editorial',label:'高級時尚寫真'}].map(item=>`<button class="pill ${state.face===item.id?'active':''}" type="button" data-action="face" data-value="${item.id}">${item.label}</button>`).join('')}</div></div>`}
-function renderFashion(){const group=getGroup(wardrobes,state.outfitCat);let outfitUI='';if(state.fashionMode==='whole')outfitUI=`<div class="section">${sectionTitle('選擇服裝分類',wardrobes.reduce((n,g)=>n+g.items.length,0)+' 款造型')}<div class="pills">${wardrobes.map(g=>`<button class="pill ${group.id===g.id?'active':''}" data-action="outfitCat" data-value="${g.id}" type="button">${g.name}</button>`).join('')}</div></div><div class="section">${sectionTitle(group.name+'｜款式挑選')}${choices(group.items,state.outfit,'outfit')}</div>`;else outfitUI=`<div class="section two-col">${selectField('上衣', 'top',tops,state.top)}${selectField('下身','bottom',bottoms,state.bottom)}${selectField('外搭（可不搭配）','outer',outers,state.outer)}</div>`;
+function renderFashion(){const group=getGroup(wardrobes,state.outfitCat);let outfitUI='';if(state.fashionMode==='whole')outfitUI=`<div class="section">${sectionTitle('選擇服裝分類',wardrobes.reduce((n,g)=>n+g.items.length,0)+' 款造型')}<div class="pills">${wardrobes.map(g=>`<button class="pill ${group.id===g.id?'active':''}" data-action="outfitCat" data-value="${g.id}" type="button">${g.name}</button>`).join('')}</div></div><div class="section">${sectionTitle(group.name+'｜款式挑選')}${choices(group.items,state.outfit,'outfit')}</div>`;else outfitUI=`<div class="section two-col">${selectField('上衣', 'top',tops,state.top)}${selectField('下身','bottom',bottoms,state.bottom)}${selectField('外搭（可不搭配）','outer',outers,state.outer)}</div><div class="section smart-mix-section"><div class="smart-mix-actions"><div><strong>✦ 智慧自由混搭</strong><p>協調單品、三色配色與配件，保留人物和攝影場景</p></div><button type="button" class="primarybtn" data-action="randomMix">🎲 一鍵智慧混搭</button></div>${state.mixMood?`<div class="smart-mix-mood">本次搭配：${esc(state.mixMood)}</div>`:''}</div>`;
  return `${panelHead('✿','時尚穿搭','FASHION ATELIER')}
 <div class="tabtoggle"><button data-action="fashionMode" data-value="whole" class="${state.fashionMode==='whole'?'selected':''}">♡ 整套造型</button><button data-action="fashionMode" data-value="mix" class="${state.fashionMode==='mix'?'selected':''}">✦ 單品自由混搭</button></div>${outfitUI}
 <div class="divider"></div><div class="section"><div class="section-head-row">${sectionTitle('🎨 主色＋搭配色＋點綴色')}<button class="outlinebtn sm" type="button" data-action="randomPalette">✦ 隨機配色</button></div><div class="palette-grid">${['主色','搭配色','點綴色'].map((label,i)=>`<div class="palette-card"><h4>${label}</h4><div class="palette-control">${colorInput(state.colors[i],'outfit',i)}</div></div>`).join('')}</div></div>
 <div class="divider"></div><div class="section"><div class="section-head-row accessory-head"><span class="section-title" style="margin:0">🎀 配件小抽屜</span><button class="outlinebtn sm" type="button" data-action="randomAccessory">✦ 隨機配件</button></div><details class="drawer" id="accessoryDrawer" ${state.drawerOpen?'open':''}><summary>🎀 配件小抽屜</summary><div class="drawer-content"><div class="two-col">${[{name:'頭飾',id:'head'},{name:'項鍊',id:'neck'},{name:'耳環',id:'ear'},{name:'其他配件',id:'more'}].map(x=>selectField(x.name,'acc-'+x.id,extras[x.id],state.accessories[x.id])).join('')}</div></div></details></div>
 `}
-function renderPhoto(){const group=getGroup(poses,state.poseCat);const valid=gestures.filter(x=>availableGesture(x.zh));return `${panelHead('✧','寫真攝影','PORTRAIT DIRECTION')}<div class="section">${sectionTitle('主姿勢分類')}<div class="pills">${poses.map(x=>`<button class="pill ${state.poseCat===x.id?'active':''}" type="button" data-action="poseCat" data-value="${x.id}">${x.name}</button>`).join('')}</div></div><div class="section">${sectionTitle('姿勢快捷選項')}${choices(group.items,state.pose,'pose')}</div><div class="divider"></div><div class="section two-col">${selectField('手部動作','gesture',valid,state.gesture)}${selectField('表情','expression',expressions,state.expression)}${selectField('視線方向','gaze',gazes,state.gaze)}${selectField('拍攝角度','angle',angles,state.angle)}</div><div class="section">${sectionTitle('畫面構圖')}<div class="pills">${frames.map(f=>`<button class="pill ${state.frame===f.zh?'active':''}" type="button" data-action="frame" data-value="${esc(f.zh)}">${f.zh}</button>`).join('')}</div></div><div class="divider"></div><div class="section">${sectionTitle('🎲 智慧隨機攝影')}<div class="btnrow"><button class="primarybtn" data-action="randomPhoto" data-value="all">✧ 整組攝影隨機</button><button class="outlinebtn" data-action="randomPhoto" data-value="face">♡ 表情／視線隨機</button></div></div>`}
+
+const collageLayouts={
+ two:{en:'a classic two-frame vertical photo-booth strip',zh:'雙格直式拍貼',count:2},
+ three:{en:'a classic three-frame vertical photo strip',zh:'三格直式拍貼',count:3},
+ four:{en:'a neat balanced four-photo grid',zh:'整齊四格拍貼',count:4},
+ six:{en:'a neatly aligned six-photo contact sheet',zh:'整齊六格拍貼',count:6},
+ journal:{en:'an asymmetrical four-photo scrapbook arrangement with varying print sizes, tilted corners and intentional overlapping',zh:'手帳錯落四格，大小不一、旋轉重疊',count:4,irregular:true},
+ polaroid:{en:'three large overlapping instant-film prints with different rotations and loose stacking',zh:'拍立得三張堆疊拼貼',count:3,irregular:true},
+ torn:{en:'five torn-edge paper photos with uneven placement and ragged scrapbook edges',zh:'五張撕紙邊不規則拼貼',count:5,irregular:true},
+ cascade:{en:'four vertically staggered photos of uneven heights in a cascading collage',zh:'四張瀑布式錯落拼貼',count:4,irregular:true},
+ editorial:{en:'one large hero photo with three smaller supporting photos in a layered editorial cut-out composition',zh:'一大三小雜誌剪貼式拼貼',count:4,irregular:true},
+ freeform:{en:'six freely scattered photographs with mixed sizes, rotations, gentle overlaps and open spaces',zh:'六張自由散落不規則拼貼',count:6,irregular:true}
+};
+// Each decoration has both Chinese and English equivalents for clean bilingual prompts.
+function decorationGroup(id,name,items){return {id,name,items:items.split('|').map(piece=>{const [key,zh,en,symbol]=piece.split('~');return {id:key,zh,en,symbol}})}}
+const collageDecorGroups=[
+ decorationGroup('ribbons','🎀 緞帶珍珠', 'ribbon~緞帶蝴蝶結~satin ribbon bows~🎀|bows-mini~迷你蝴蝶結~tiny ribbon bow stickers~୨୧|pearl~小珍珠~delicate pearl accents~⚪|pearl-chain~珍珠鏈條~curved strings of pearls~❍|lace~白色蕾絲~delicate lace trim~✿|gem~愛心寶石~heart-shaped crystal gems~💎|velvet~絲絨緞帶~velvet ribbon accents~🎗️|diamond~菱形閃鑽~tiny diamond rhinestones~✧'),
+ decorationGroup('hearts','💗 愛心星光','heart-doodle~塗鴉愛心~hand-drawn heart doodles~♡|heart-puffy~立體愛心~puffy heart stickers~💗|star-doodle~小星星~little star doodles~✦|sparkle~閃亮光點~shimmering star sparkles~✧|moon~小月亮~tiny crescent-moon stickers~🌙|cloud~軟綿雲朵~fluffy miniature cloud stickers~☁️|bubbles~透明泡泡~iridescent bubble accents~🫧|crown~迷你皇冠~miniature crown stickers~♕'),
+ decorationGroup('dessert','🍓 甜點水果','strawberry~小草莓~tiny strawberry stickers~🍓|cherry~小櫻桃~cherry stickers~🍒|peach~蜜桃~peach stickers~🍑|macaron~馬卡龍~miniature macaron stickers~🍬|cake~草莓蛋糕~strawberry cake stickers~🍰|icecream~冰淇淋~ice-cream stickers~🍦|candy~糖果~pastel wrapped-candy stickers~🍬|milk-tea~珍珠奶茶~bubble-tea stickers~🧋'),
+ decorationGroup('garden','🌷 花朵蝴蝶','rose~玫瑰花~small rose stickers~🌹|daisy~小雛菊~tiny daisy flower stickers~🌼|sakura~櫻花~soft cherry blossom petals~🌸|lily~鈴蘭~lily-of-the-valley flower accents~⚘|butterfly~蝴蝶~delicate butterfly stickers~🦋|leaf~小葉片~tiny green leaf stickers~🍃|bouquet~迷你花束~tiny flower-bouquet stickers~💐|tulip~鬱金香~delicate tulip stickers~🌷'),
+ decorationGroup('animals','🧸 萌萌動物','rabbit~小白兔~little white rabbit stickers~🐰|bear~小熊~tiny teddy-bear stickers~🧸|kitten~小貓咪~tiny kitten stickers~🐱|puppy~小狗狗~tiny puppy stickers~🐶|duck~小鴨鴨~little duckling stickers~🐥|swan~小天鵝~little white swan stickers~🦢|deer~小鹿~baby deer stickers~🦌|dolphin~小海豚~tiny dolphin stickers~🐬'),
+ decorationGroup('scrapbook','✂️ 手帳素材','washi~彩色紙膠帶~decorative pastel washi tape pieces~▰|torn-paper~手撕紙片~torn pastel paper scraps~▱|film~迷你底片框~mini film-frame accents~▣|ticket~復古票根~vintage ticket stubs without readable text~🎟️|stamp~小郵票~miniature decorative postage-stamp shapes~▤|memo~小便條紙~tiny blank memo-note stickers~▥|clip~愛心迴紋針~heart-shaped paper clips~♧|ribbon-tape~緞帶貼紙~small ribbon-tape strips~〰'),
+ decorationGroup('patterns','🪞 復古花紋','gingham~迷你格紋~tiny gingham pattern accents~▦|polkadot~小圓點~tiny polka-dot accents~●|checker~棋盤格~small checkerboard cut-outs~▥|scallop~波浪花邊~scalloped paper edging~〰|bow-print~緞帶印花~tiny bow print patterns~୨୧|pearlescent~珠光星砂~subtle pearlescent glitter~✧|mirror~復古鏡框~ornate vintage miniature mirror-frame stickers~♢|key~小鑰匙~antique miniature key stickers~⚿')
+];
+const collageDecorations=collageDecorGroups.flatMap(g=>g.items);
+const getCollageDecors=s=>{if(Array.isArray(s.collageDecors))return s.collageDecors.map(id=>collageDecorations.find(x=>x.id===id)).filter(Boolean);const old={bow:['ribbon','pearl','sparkle'],hearts:['heart-doodle','star-doodle'],bear:['bear','bows-mini'],lace:['lace','pearl'],minimal:[]};return (old[s.collageDecor]||old.bow).map(id=>collageDecorations.find(x=>x.id===id)).filter(Boolean)};
+function randomCollageDecorations(){const pool=collageDecorations;const target=3+Math.floor(Math.random()*4);const shuffled=[...pool].sort(()=>Math.random()-.5);state.collageDecors=shuffled.slice(0,target).map(x=>x.id)}
+function seatedPose(p){return /坐姿|側坐|盤腿|坐著|端正坐姿|雙腿交疊坐姿/.test(p)}
+function closeCrop(f){return ['臉部特寫','胸像','半身'].includes(f)}
+function collagePreview(){
+ const layout=collageLayouts[state.collageLayout]||collageLayouts.four;
+ const decors=getCollageDecors(state).slice(0,8);
+ const type=layout.irregular?'irregular':'regular';
+ return `<div class="collage-preview ${type}" style="background:${esc(state.collageColor)};border-color:#91B5D2" role="img" aria-label="${esc(layout.zh)}預覽，已選${decors.length}種裝飾">
+ <div class="collage-grid ${esc(state.collageLayout)} ${layout.irregular?'irregular':''}">${Array.from({length:layout.count},(_,i)=>`<div class="slot"><span class="slot-number">${i+1}</span></div>`).join('')}</div>
+ ${decors.map((d,i)=>`<span aria-hidden="true" class="deco deco-${i+1}">${esc(d.symbol)}</span>`).join('')}</div><p class="collage-caption">✧ 排版示意・每格的照片由繪圖工具生成 ✧</p>`;
+}
+function collagePrompt(s,lang){
+ if(s.photoMode!=='collage')return '';
+ const layout=collageLayouts[s.collageLayout]||collageLayouts.four;
+ const decors=getCollageDecors(s);
+ const isIrregular=!!layout.irregular;
+ const decorEn=decors.length?decors.map(d=>d.en).join(', '):'no extra stickers or decorative motifs';
+ const decorZh=decors.length?decors.map(d=>d.zh).join('、'):'不加入額外貼紙';
+ const layoutDirectionEn=isIrregular?'The layout must be truly ASYMMETRICAL and irregular, with photographs of clearly DIFFERENT sizes and slightly different rotations, layered and overlapping like a handmade scrapbook. No rigid rows, no evenly aligned grid, and no uniform panel sizes. Use uneven paper borders, creative visual hierarchy, and pockets of pleasing negative space.':'Use clear and neatly spaced classic photo-booth framing without unwanted overlap.';
+ const layoutDirectionZh=isIrregular?'版面必須真正不對稱、不規則；照片大小明顯不同、微微旋轉、錯落重疊，具有手工手帳剪貼的層次。不要整齊網格、不要統一格子尺寸，保留適度留白、紙張質感及自然視覺重點。':'使用整齊、清楚的經典拍貼排列，格距自然，不必重疊。';
+ if(lang==='en')return `
+
+PHOTO-BOOTH COLLAGE ART DIRECTION: Create ONE complete ${layout.en}, containing ${layout.count} photographic panels. ${layoutDirectionEn} Keep exactly the SAME adult female character, hairstyle, eye color, outfit, accessories and general setting throughout every panel. Show slight variations in expression, gaze and believable camera angle, not randomly different identities or clothes. For seated poses, retain medium-wide or three-quarter/full-body framing so the seated body and garment silhouette remain visible. Add ${decorEn}, using an elegant ${s.collageColor} border color. Scatter decorations around and between prints, on corners or paper margins, without covering faces or important clothing details. Maintain visual cohesion, handcrafted charm and legible negative space. This is ONE composite image, not separately generated pictures; no invented text or garbled letters.`;
+ return `
+
+【多格拍貼與拼貼】製作一張${layout.zh}，包含${layout.count}張照片。${layoutDirectionZh}每格都是同一位成年女性，五官、髮色髮型、眼睛、服裝、配件及主要拍攝場景保持一致；表情、視線與鏡頭角度可以自然變化，不要有矛盾手勢。坐姿保留中景、七分身或全身，讓身體姿態與服裝看得清楚。加入${decorZh}，使用${s.collageColor}作為相框與底紙的主要顏色。裝飾自然分布在照片角落、留白與紙張之間，不能遮住臉或重要服裝細節。整體有手帳剪貼層次，畫面協調、保留留白。所有照片組合成同一張完成的拼貼寫真，不是分開產生多張圖片，也不要出現亂碼文字。`;
+}
+function renderPhoto(){
+ const group=getGroup(poses,state.poseCat);
+ const valid=gestures.filter(x=>availableGesture(x.zh));
+ const layoutOptions=[{id:'two',n:'雙格直式'},{id:'three',n:'三格直式'},{id:'four',n:'四格拍貼'},{id:'six',n:'六格拍貼'},{id:'journal',n:'📒 手帳錯落'},{id:'polaroid',n:'📷 拍立得疊疊樂'},{id:'torn',n:'✂️ 撕紙拼貼'},{id:'cascade',n:'🌷 瀑布錯落'},{id:'editorial',n:'🪞 雜誌剪貼'},{id:'freeform',n:'🎀 自由散落'}];
+ const category=getGroup(collageDecorGroups,state.collageDecoCat||'ribbons');
+ const selected=getCollageDecors(state);
+ const collageUI=state.photoMode==='collage'?`<div class="collage-options">
+ ${sectionTitle('♡ 多格排版')}<div class="collage-family-label">規則拍貼</div><div class="collage-layouts">${layoutOptions.slice(0,4).map(x=>`<button type="button" class="pill ${state.collageLayout===x.id?'active':''}" data-action="collageLayout" data-value="${x.id}">${x.n}</button>`).join('')}</div>
+ <div class="collage-family-label">✦ 不規則手帳拼貼</div><div class="collage-layouts">${layoutOptions.slice(4).map(x=>`<button type="button" class="pill ${state.collageLayout===x.id?'active':''}" data-action="collageLayout" data-value="${x.id}">${x.n}</button>`).join('')}</div>
+ <div class="divider" style="margin:13px 0"></div>
+ <div class="section-head-row">${sectionTitle('🎀 可愛小裝飾')}<button type="button" class="outlinebtn sm" data-action="randomCollageDecor">✦ 隨機裝飾</button></div>
+ <div class="collage-deco-cats">${collageDecorGroups.map(g=>`<button type="button" class="pill ${category.id===g.id?'active':''}" data-action="collageDecoCat" data-value="${g.id}">${g.name}</button>`).join('')}</div>
+ <div class="collage-deco-list">${category.items.map(item=>`<button type="button" class="deco-choice ${(state.collageDecors||[]).includes(item.id)?'active':''}" data-action="collageDecoration" data-value="${item.id}" aria-pressed="${(state.collageDecors||[]).includes(item.id)}"><span class="symbol">${esc(item.symbol)}</span><span>${esc(item.zh)}</span></button>`).join('')}</div>
+ <div class="collage-selected"><b>已選 ${selected.length} 種：</b>${selected.length?selected.map(d=>esc(d.zh)).join('・'):'清爽留白，不加小裝飾'}</div>
+ <div class="collage-deco-actions"><button class="outlinebtn sm" type="button" data-action="clearCollageDecor">清空裝飾</button><span class="helper">可選多個，最多 8 種 ♡</span></div>
+ <div class="section-head-row" style="margin-top:15px"><label>拼貼邊框與底紙顏色</label><input type="color" class="color-input" data-field="collageColor" value="${state.collageColor}" aria-label="拼貼邊框與底紙顏色"></div>
+ ${collagePreview()}</div>`:'';
+ return `${panelHead('✧','寫真攝影','PORTRAIT DIRECTION')}
+ <div class="section">${sectionTitle('主姿勢分類')}<div class="pills">${poses.map(x=>`<button class="pill ${state.poseCat===x.id?'active':''}" type="button" data-action="poseCat" data-value="${x.id}">${x.name}</button>`).join('')}</div></div>
+ <div class="section">${sectionTitle('姿勢快捷選項')}${choices(group.items,state.pose,'pose')}</div>
+ <div class="divider"></div><div class="section two-col">${selectField('手部動作','gesture',valid,state.gesture)}${selectField('表情','expression',expressions,state.expression)}${selectField('視線方向','gaze',gazes,state.gaze)}${selectField('拍攝角度','angle',angles,state.angle)}</div>
+ <div class="section">${sectionTitle('畫面構圖')}<div class="pills">${frames.map(f=>`<button class="pill ${state.frame===f.zh?'active':''}" data-action="frame" data-value="${esc(f.zh)}" type="button">${f.zh}</button>`).join('')}</div></div>
+ <div class="divider"></div><div class="section">${sectionTitle('♡ 寫真形式')}<div class="format-strip"><button type="button" class="pill ${state.photoMode!=='collage'?'active':''}" data-action="photoMode" data-value="single">單張寫真</button><button type="button" class="pill ${state.photoMode==='collage'?'active':''}" data-action="photoMode" data-value="collage">✧ 可愛多格拍貼／拼貼</button></div>${collageUI}</div>
+ <div class="divider"></div><div class="section">${sectionTitle('🎲 智慧隨機攝影')}<div class="btnrow"><button class="primarybtn" data-action="randomPhoto" data-value="all">✧ 整組攝影隨機</button><button class="outlinebtn" data-action="randomPhoto" data-value="face">♡ 表情／視線隨機</button></div></div>`;
+}
 function renderScene(){const {group}=sceneProps();let body='';if(state.sceneMode==='real')body=`<div class="section">${sectionTitle('實景分類','72 個實景')}<div class="pills">${realScenes.map(g=>`<button class="pill ${g.id===state.realCat?'active':''}" data-action="realCat" data-value="${g.id}" type="button">${g.name}</button>`).join('')}</div></div><div class="section">${sectionTitle(group.name+'｜挑選場景')}${choices(group.items,state.realScene,'realScene')}</div>`;else body=`<div class="section">${sectionTitle('簡約背景分類','純色／漸層／圖案／材質')}<div class="pills">${simpleScenes.map(g=>`<button class="pill ${g.id===state.simpleCat?'active':''}" data-action="simpleCat" data-value="${g.id}" type="button">${g.name}</button>`).join('')}</div></div><div class="section">${group.items.length>1?sectionTitle(group.name+'｜背景樣式')+choices(group.items,state.simpleScene,'simpleScene'):''}</div><div class="section">${sectionTitle(state.simpleCat==='solid'?'♡ 自訂純色背景':'♡ 自訂背景配色')}<div class="palette-grid" style="grid-template-columns:repeat(${state.simpleCat==='solid'?1:2},minmax(0,1fr))">${[0,...(state.simpleCat==='solid'?[]:[1])].map(i=>`<div class="palette-card"><h4>${i===0?'背景主色':state.simpleCat==='gradient'?'漸層第二色':'圖案搭配色'}</h4><div class="palette-control">${colorInput(i===0?state.bg1:state.bg2,'background',i)}</div></div>`).join('')}</div>${state.simpleCat==='gradient'?`<div id="gradientPreview" style="margin-top:12px;border-radius:12px;height:55px;border:1px solid #eadce6;background:linear-gradient(115deg,${state.bg1},${state.bg2})"></div>`:''}</div>`;return `${panelHead('☼','場景與光影','SCENE & LIGHTING')}<div class="tabtoggle"><button class="${state.sceneMode==='real'?'selected':''}" data-action="sceneMode" data-value="real">🌷 實景場景</button><button class="${state.sceneMode==='simple'?'selected':''}" data-action="sceneMode" data-value="simple">🎨 簡約背景</button></div>${body}<div class="divider"></div><div class="section">${sectionTitle('☀️ 光影效果')}<div class="pills">${lightings.map(p=>`<button class="pill ${p.zh===state.lighting?'active':''}" data-action="lighting" data-value="${p.zh}" type="button">${p.zh}</button>`).join('')}</div></div><div class="divider"></div><div class="section"><div class="btnrow"><button class="outlinebtn" data-action="randomScene" data-value="all">✧ 隨機場景與光影</button></div></div>`}
 function renderMain(){
  document.querySelectorAll('.navbtn').forEach(x=>{const active=x.dataset.tab===state.tab;x.classList.toggle('active',active);x.setAttribute('aria-current',active?'page':'false')});
@@ -251,23 +428,24 @@ function getAppearance(s,lang){const selected=PEOPLE.find(p=>p.name===s.person);
 function getSetting(s,lang){if(s.sceneMode==='real')return findZh(realScenes.flatMap(g=>g.items),s.realScene)[lang];const desc=findZh(simpleScenes.flatMap(g=>g.items),s.simpleScene)[lang],cols=s.simpleCat==='solid'?[s.bg1]:s.simpleCat==='gradient'||s.simpleCat==='pattern'?[s.bg1,s.bg2]:[s.bg1];return lang==='en'?`${desc} in ${cols.join(' and ')}`:`${desc}，色彩使用${cols.join('、')}`}
 function accessoriesDisplay(s,lang){return Object.keys(extras).map(k=>findZh(extras[k],s.accessories[k])).filter(x=>x.zh!=='不搭配').map(x=>x[lang]);}
 function getFaceStyle(s,lang){const x={doll:{en:'refined Korean doll-like beauty with expressive crystalline eyes and impeccable semi-realistic facial modeling',zh:'韓系高級洋娃娃美感，眼神晶瑩透亮，半寫實五官立體而細膩'},soft:{en:'gentle semi-realistic portrait artistry with delicately blended features and natural softness',zh:'溫柔半寫實人像風格，五官自然柔和，明暗暈染細緻'},editorial:{en:'luxurious Korean fashion-editorial beauty with elegant, dimensional facial details',zh:'高級韓系時尚畫報美感，臉部立體精緻，細節具有雜誌質感'}};return (x[s.face]||x.doll)[lang]}
-function makePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=accessoriesDisplay(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,s.gesture),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,s.gaze),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(s.gesture,s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
+function makeBasePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=accessoriesDisplay(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,s.gesture),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,s.gaze),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(s.gesture,s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
 if(lang==='en')return {text:`An original fashion portrait concept, composed with the polished atmosphere of a Korean editorial and the charm of an exquisite collectible doll. ${a.text?`The subject is an adult woman with ${a.text}. `:'The subject is an adult woman with a distinctive, delicately styled appearance. '}
 
 Her facial expression is ${emotion.en}, with ${gaze.en}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
 
-The styling features ${cloth}, thoughtfully finished in ${s.colors[0]}, ${s.colors[1]} and ${s.colors[2]}. ${access.length?`The accessories are ${access.join(', ')}. `:''}Fine garment construction, tactile fabric textures, and graceful tailoring lend the outfit a distinctive couture quality.
+The styling features ${cloth}${s.fashionMode==='mix'&&s.mixMood?', curated with '+((SMART_MIX_STYLES.find(x=>x.zh===s.mixMood)||{}).en||'harmonious styling'):''}, thoughtfully finished in ${s.colors[0]}, ${s.colors[1]} and ${s.colors[2]}. ${access.length?`The accessories are ${access.join(', ')}. `:''}Fine garment construction, tactile fabric textures, and graceful tailoring lend the outfit a distinctive couture quality.
 
-${p.en.charAt(0).toUpperCase()+p.en.slice(1)}, ${hand.en}. The photograph uses a ${frame.en} from an ${angle.en}. The backdrop is ${place}, shaped by ${lighting.en}. Soft depth separation, controlled highlights along the hair, natural hand anatomy and sophisticated image detail complete the portrait.`,warning:warn};
+${p.en.charAt(0).toUpperCase()+p.en.slice(1)}, ${hand.en}. ${s.photoMode==='collage'?'The sequence uses coordinated portrait framing, starting with a '+frame.en+' from an '+angle.en:'The photograph uses a '+frame.en+' from an '+angle.en}. The backdrop is ${place}, shaped by ${lighting.en}. Soft depth separation, controlled highlights along the hair, natural hand anatomy and sophisticated image detail complete the portrait.`,warning:warn};
 return{text:`這是一張精緻的韓系時尚寫真，融合高級畫報構圖與洋娃娃般細膩的美感。主角為成年女性，${a.text?a.text+'。':'外貌由專屬人物設定呈現。'}
 
 她展現${emotion.zh}，${gaze.zh}，整體採用${face}。眼睛具有清晰的虹膜層次與自然反光，鼻型小巧協調，下顎線柔和，瓷白膚質透亮，玫瑰色唇瓣帶有細緻光澤；明暗過渡細膩。人物有優雅的女性曲線、清楚的腰線與協調自然的身材比例。
 
-造型選用${cloth}，以${s.colors[0]}、${s.colors[1]}和${s.colors[2]}呈現協調的服裝配色。${access.length?'配件包含'+access.join('、')+'。':''}衣料紋理、版型剪裁與裝飾細節都細緻鮮明，呈現高級訂製服裝的質感。
+造型選用${cloth}${s.fashionMode==='mix'&&s.mixMood?'，展現'+s.mixMood+'的搭配風格':''}，以${s.colors[0]}、${s.colors[1]}和${s.colors[2]}呈現協調的服裝配色。${access.length?'配件包含'+access.join('、')+'。':''}衣料紋理、版型剪裁與裝飾細節都細緻鮮明，呈現高級訂製服裝的質感。
 
-她${p.zh}，${hand.zh}。畫面使用${frame.zh}構圖，${angle.zh}。拍攝場景為${place}，光影採用${lighting.zh}。透過柔和景深、髮絲邊緣光、自然手部比例與乾淨的攝影層次，完成精緻的寫真畫面。`,warning:warn};}
+她${p.zh}，${hand.zh}。${s.photoMode==='collage'?'多格序列以'+frame.zh+'構圖、'+angle.zh+'作為其中一格的拍攝起點':'畫面使用'+frame.zh+'構圖，'+angle.zh}。拍攝場景為${place}，光影採用${lighting.zh}。透過柔和景深、髮絲邊緣光、自然手部比例與乾淨的攝影層次，完成精緻的寫真畫面。`,warning:warn};}
+function makePrompt(s,lang){const result=makeBasePrompt(s,lang);if(result.text&&s.photoMode==='collage')result.text+=collagePrompt(s,lang);return result}
 function selectedPersonLabel(s){return s.person||'自由設定'}
-function renderOutput(){const total=wardrobes.reduce((n,x)=>n+x.items.length,0);document.getElementById('resultSummary').innerHTML=[selectedPersonLabel(state),outfitDisplay(state,'zh'),state.pose,state.sceneMode==='real'?state.realScene:state.simpleScene].map(x=>`<span class="summary-chip">${esc(x)}</span>`).join('');const answer=makePrompt(state,state.lang);document.getElementById('promptText').textContent=answer.text||'請先補上對應語言的人設描述，再產生完整提示詞。';const w=document.getElementById('translationWarning');w.hidden=!answer.warning;w.textContent=answer.warning;document.querySelectorAll('#promptToggle button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===state.lang));const c=document.getElementById('copyPrompt');c.disabled=!answer.text;c.style.opacity=answer.text?1:.5;document.getElementById('histCount').textContent=history.length+' 筆紀錄';}
+function renderOutput(){const total=wardrobes.reduce((n,x)=>n+x.items.length,0);document.getElementById('resultSummary').innerHTML=[selectedPersonLabel(state),outfitDisplay(state,'zh'),state.pose,state.photoMode==='collage'?'多格拍貼 '+(collageLayouts[state.collageLayout]||collageLayouts.four).zh:'單張寫真',state.sceneMode==='real'?state.realScene:state.simpleScene].map(x=>`<span class="summary-chip">${esc(x)}</span>`).join('');const answer=makePrompt(state,state.lang);document.getElementById('promptText').textContent=answer.text||'請先補上對應語言的人設描述，再產生完整提示詞。';const w=document.getElementById('translationWarning');w.hidden=!answer.warning;w.textContent=answer.warning;document.querySelectorAll('#promptToggle button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===state.lang));const c=document.getElementById('copyPrompt');c.disabled=!answer.text;c.style.opacity=answer.text?1:.5;document.getElementById('histCount').textContent=history.length+' 筆紀錄';const undo=document.getElementById('undoRandom');if(undo)undo.disabled=!undoState;}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400)}
 async function copy(str){if(!str){toast('請先完成這個語言的人設描述 ♡');return}try{await navigator.clipboard.writeText(str);toast('已複製完整提示詞 ♡')}catch(e){const el=document.createElement('textarea');el.value=str;el.style.position='fixed';el.style.left='-9999px';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();toast(ok?'已複製完整提示詞 ♡':'請手動選取並複製提示詞')}}
 function update(){save();renderMain();renderOutput();renderHistory();document.getElementById('globalScope').textContent=state.randomScope==='all'?'全部服裝':'目前服裝分類';document.querySelector('.scope-picker').hidden=state.fashionMode!=='whole'}
@@ -317,9 +495,110 @@ function randomColorPalette(){
  paletteTrail.unshift({hue:best.hue,mode:best.mode,colors:[...best.colors]});
  paletteTrail=paletteTrail.slice(0,24);
 }
-function randomOutfit(which){if(which==='palette'){randomColorPalette()}else{if(state.fashionMode==='whole'){const pool=state.randomScope==='all'?wardrobes:[getGroup(wardrobes,state.outfitCat)];let group=rand(pool),chosen=rand(group.items);for(let k=0;k<7&&chosen.zh===state.outfit;k++){group=rand(pool);chosen=rand(group.items)}state.outfitCat=group.id;state.outfit=chosen.zh}else{const change=(arr,cur)=>{let p=rand(arr);for(let i=0;i<6&&p.zh===cur;i++)p=rand(arr);return p.zh};state.top=change(tops,state.top);state.bottom=change(bottoms,state.bottom);state.outer=change(outers,state.outer)}if(which==='all')randomColorPalette()}update()}
-function newPose(s){const frameCandidates={'臉部特寫':['近距離微側臉','低頭垂眸','抬頭微笑'],'胸像':['近距離微側臉','站姿歪頭','低頭垂眸','抬頭微笑','俯身靠近鏡頭'],'半身':['自然微側身','站姿歪頭','坐姿托腮','坐姿側頭微笑','坐姿回眸','雙手交疊站姿','近距離微側臉'],'七分身':['自然微側身','重心偏一側','優雅側坐','坐姿回眸','回頭淺笑','端正坐姿'],'全身':['雙手背後站姿','輕步行走','站姿歪頭','重心偏一側','輕踮腳尖','自然轉身','雙腿交疊坐姿'],'環境遠景':['輕步行走','轉身回眸','停下腳步','優雅側坐','自然轉身','雙手背後站姿']};frameCandidates['胸像'].push('雙手花朵托臉','雙手小愛心微笑','單手指比心回眸');frameCandidates['半身'].push('雙手胸前愛心','雙手花朵托臉','雙手小愛心微笑','單手指比心回眸','貓咪爪可愛姿勢');frameCandidates['七分身'].push('雙手胸前愛心','頭頂大愛心','雙手比YA俏皮站姿','坐姿雙手比心');frameCandidates['全身'].push('頭頂大愛心','雙手比YA俏皮站姿','貓咪爪可愛姿勢');let possible=allPoses().filter(p=>frameCandidates[s.frame].includes(p.zh)&&poseIsAppropriate(p,s.sceneMode,s.realScene));if(!possible.length)possible=allPoses().filter(p=>poseIsAppropriate(p,s.sceneMode,s.realScene));let next=rand(possible);for(let i=0;i<5&&next.zh===s.pose;i++)next=rand(possible);s.pose=next.zh;s.poseCat=next.category;const validHands=gestures.filter(g=>availableGesture(g.zh,s.pose,s.sceneMode,s.realScene));s.gesture=poseGestureSuggestions[s.pose]||rand(validHands).zh}
-function randomPhotography(onlyFace=false,s=state){if(!onlyFace){const frame=rand(frames);s.frame=frame.zh;newPose(s);const anglesPool=frame.zh==='臉部特寫'?angles.filter(a=>!/仰拍/.test(a.zh)):angles;s.angle=rand(anglesPool).zh}let e=rand(expressions);for(let i=0;i<6&&e.zh===s.expression;i++)e=rand(expressions);s.expression=e.zh;const allowed=gazes.filter(g=>correctGaze(s.expression,g.zh));s.gaze=rand(allowed).zh}
+
+// Smart stylist: choose an aesthetic first, then matching pieces, palette, and restrained accessories.
+// The names refer to existing selectable choices, so all changes remain editable afterward.
+const SMART_MIX_STYLES=[
+ {id:'romantic',zh:'浪漫蕾絲',en:'romantic lace couture',hues:[328,340,14,205,263],depth:'light',
+  tops:['蕾絲短上衣','泡泡袖短襯衫','愛心領上衣','荷葉邊上衣','珍珠吊鍊背心','方領燈籠袖襯衫'],
+  bottoms:['荷葉邊迷你裙','層次蛋糕裙','花朵薄紗裙','蕾絲短裙','法式A字裙','傘狀中長裙'],
+  outers:['不搭配','不搭配','短版針織外套','薄紗罩衫','蕾絲披肩'],
+  head:['不搭配','緞帶蝴蝶結','蕾絲髮帶','花朵髮飾'],neck:['不搭配','細緻珍珠項鍊','愛心吊墜'],ear:['珍珠耳釘','小愛心耳環','花朵耳環'],more:['不搭配','蕾絲手套','珍珠手鍊']},
+ {id:'french',zh:'法式復古',en:'French vintage chic',hues:[25,38,201,335,157],depth:'muted',
+  tops:['復古襯衫','方領燈籠袖襯衫','學院風針織背心','馬甲上衣','蝴蝶結針織上衣'],
+  bottoms:['法式A字裙','格紋百褶裙','傘狀中長裙','高腰百褶裙','復古長褲'],
+  outers:['不搭配','小香風外套','短版針織外套','短版西裝外套'],
+  head:['不搭配','小貝雷帽','復古髮夾','絲絨蝴蝶結'],neck:['不搭配','細緻珍珠項鍊','銀色細鍊'],ear:['珍珠垂墜耳環','復古金色耳環','珍珠耳釘'],more:['不搭配','復古胸針','細皮革腰帶']},
+ {id:'preppy',zh:'清新學院',en:'soft collegiate styling',hues:[204,221,36,344,145],depth:'muted',
+  tops:['學院風針織背心','復古襯衫','短版西裝背心','蝴蝶結針織上衣','一字肩針織衫'],
+  bottoms:['格紋百褶裙','高腰百褶裙','法式A字裙','高腰西裝短褲','復古長褲'],
+  outers:['不搭配','短版針織外套','小香風外套','短版西裝外套'],
+  head:['不搭配','復古髮夾','細緞帶髮圈'],neck:['不搭配','銀色細鍊','愛心吊墜'],ear:['珍珠耳釘','小愛心耳環','銀色星星耳環'],more:['不搭配','細皮革腰帶','珍珠手鍊']},
+ {id:'casual',zh:'韓系日常',en:'modern Korean casual chic',hues:[20,190,215,335,150],depth:'light',
+  tops:['一字肩針織衫','蝴蝶結針織上衣','短版西裝背心','露肩緞面上衣','學院風針織背心'],
+  bottoms:['牛仔短裙','針織短裙','高腰百褶裙','高腰西裝短褲','復古長褲','不對稱短裙'],
+  outers:['不搭配','不搭配','牛仔短外套','短版針織外套','輕薄亞麻外套'],
+  head:['不搭配','復古髮夾','細緞帶髮圈'],neck:['不搭配','銀色細鍊','愛心吊墜'],ear:['珍珠耳釘','小愛心耳環','銀色星星耳環'],more:['不搭配','珍珠手鍊','細皮革腰帶']},
+ {id:'satin',zh:'柔霧緞面',en:'polished soft satin elegance',hues:[200,258,340,40,177],depth:'light',
+  tops:['緞面細肩帶背心','珍珠吊鍊背心','露肩緞面上衣','愛心領上衣','泡泡袖短襯衫'],
+  bottoms:['緞面長裙','飄逸雪紡裙','傘狀中長裙','不對稱短裙','花朵薄紗裙'],
+  outers:['不搭配','薄紗罩衫','蕾絲披肩','短版針織外套'],
+  head:['不搭配','珍珠髮箍','水晶髮飾'],neck:['不搭配','珍珠吊墜','水晶項鍊'],ear:['珍珠垂墜耳環','水晶耳環','珍珠耳釘'],more:['不搭配','珍珠手鍊','短薄紗手套']},
+ {id:'evening',zh:'暗夜絲絨',en:'dark velvet evening couture',hues:[336,260,220,8,173],depth:'dark',
+  tops:['天鵝絨抹胸','馬甲上衣','露肩緞面上衣','蕾絲高領上衣','緞面細肩帶背心'],
+  bottoms:['絲絨包臀裙','不對稱短裙','緞面長裙','蕾絲短裙','高腰西裝短褲'],
+  outers:['不搭配','天鵝絨短外套','短版西裝外套','蕾絲披肩'],
+  head:['不搭配','絲絨蝴蝶結','迷你禮帽'],neck:['不搭配','水晶項鍊','絲緞頸鍊','銀色細鍊'],ear:['水晶耳環','復古金色耳環','銀色星星耳環'],more:['不搭配','復古胸針','緞面手套']},
+ {id:'editorial',zh:'摩登甜辣',en:'contemporary fashion editorial',hues:[325,345,216,275,23],depth:'bold',
+  tops:['馬甲上衣','天鵝絨抹胸','短版西裝背心','露肩緞面上衣','一字肩針織衫'],
+  bottoms:['不對稱短裙','高腰西裝短褲','絲絨包臀裙','牛仔短裙','復古長褲'],
+  outers:['不搭配','短版西裝外套','牛仔短外套','天鵝絨短外套'],
+  head:['不搭配','復古髮夾','絲絨蝴蝶結'],neck:['不搭配','銀色細鍊','水晶項鍊'],ear:['水晶耳環','復古金色耳環','小愛心耳環'],more:['不搭配','細皮革腰帶','復古胸針']},
+ {id:'east',zh:'新中式雅緻',en:'refined modern Chinese-inspired fashion',hues:[14,340,209,41,164],depth:'muted',
+  tops:['新中式盤扣上衣','方領燈籠袖襯衫','絲質感復古襯衫','蕾絲高領上衣'].filter(x=>x!=='絲質感復古襯衫'),
+  bottoms:['傘狀中長裙','緞面長裙','飄逸雪紡裙','高腰百褶裙'],
+  outers:['不搭配','不搭配','蕾絲披肩','薄紗罩衫'],
+  head:['不搭配','花朵髮飾','復古髮夾'],neck:['不搭配','珍珠吊墜','銀色細鍊'],ear:['珍珠垂墜耳環','花朵耳環','珍珠耳釘'],more:['不搭配','珍珠手鍊','復古胸針']},
+ {id:'summer',zh:'夏日輕盈',en:'airy summer fashion',hues:[172,193,49,350,105],depth:'light',
+  tops:['蕾絲短上衣','緞面細肩帶背心','泡泡袖短襯衫','珍珠吊鍊背心','荷葉邊上衣'],
+  bottoms:['牛仔短裙','法式A字裙','高腰西裝短褲','飄逸雪紡裙','傘狀中長裙'],
+  outers:['不搭配','不搭配','薄紗罩衫','輕薄亞麻外套'],
+  head:['不搭配','花朵髮飾','蝴蝶髮夾'],neck:['不搭配','銀色細鍊','愛心吊墜'],ear:['小愛心耳環','花朵耳環','珍珠耳釘'],more:['不搭配','珍珠手鍊','迷你手提包']}
+];
+function buildSmartMixPalette(style){
+ const hue=(rand(style.hues)+intBetween(-17,17)+360)%360;
+ let colors,mode=7+SMART_MIX_STYLES.indexOf(style);
+ if(style.depth==='dark')colors=[hslHex(hue,intBetween(32,62),intBetween(23,37)),hslHex(hue+intBetween(-12,12),intBetween(10,22),intBetween(90,96)),hslHex(hue+intBetween(20,85),intBetween(27,50),intBetween(58,74))];
+ else if(style.depth==='bold')colors=[hslHex(hue,intBetween(48,72),intBetween(40,59)),hslHex(hue+intBetween(-10,10),intBetween(13,27),intBetween(90,96)),hslHex(hue+intBetween(120,180),intBetween(28,51),intBetween(59,74))];
+ else if(style.depth==='muted')colors=[hslHex(hue,intBetween(24,47),intBetween(44,66)),hslHex(hue+intBetween(-15,15),intBetween(11,24),intBetween(90,96)),hslHex(hue+intBetween(15,55),intBetween(25,46),intBetween(65,82))];
+ else colors=[hslHex(hue,intBetween(36,59),intBetween(65,82)),hslHex(hue+intBetween(-15,15),intBetween(12,25),intBetween(91,97)),hslHex(hue+intBetween(18,55),intBetween(27,48),intBetween(62,81))];
+ return {hue,mode,colors};
+}
+function randomSmartPalette(style){
+ const recent=paletteTrail.slice(0,9),current=state.colors;let best=null,score=-Infinity;
+ for(let i=0;i<90;i++){
+  const p=buildSmartMixPalette(style),cd=paletteDistance(p.colors,current),rd=recent.length?Math.min(...recent.map(x=>paletteDistance(p.colors,x.colors))):850;
+  const candidateScore=cd*.6+rd*.9+Math.random()*12;
+  if(candidateScore>score){best=p;score=candidateScore}
+  if(cd>195&&rd>185){best=p;break}
+ }
+ state.colors=[...best.colors];paletteTrail.unshift({...best,colors:[...best.colors]});paletteTrail=paletteTrail.slice(0,24);
+}
+function randomSmartAccessories(style){
+ const choose=(key,rate)=>{const choices=style[key].filter(n=>n==='不搭配'||extras[key].some(e=>e.zh===n));if(Math.random()>rate)return '不搭配';const pool=choices.filter(n=>n!=='不搭配');return pool.length?rand(pool):'不搭配'};
+ state.accessories.head=choose('head',.48);
+ state.accessories.neck=choose('neck',.58);
+ state.accessories.ear=choose('ear',.87);
+ state.accessories.more=choose('more',.27);
+ // Avoid overdecorating. For high collars, skip necklaces and choke chains.
+ if(/高領|盤扣|學院風針織背心/.test(state.top))state.accessories.neck='不搭配';
+ if(/馬甲上衣|天鵝絨抹胸/.test(state.top)&&/腰帶/.test(state.accessories.more))state.accessories.more='不搭配';
+ // Dress-specific hand gestures are not automatically forced by outfit randomization.
+}
+function intelligentMixRandom(){
+ const lastStyleIds=mixTrail.slice(0,3).map(x=>x.id);
+ const choices=SMART_MIX_STYLES.filter(t=>!lastStyleIds.includes(t.id));
+ const style=rand(choices.length?choices:SMART_MIX_STYLES);
+ const previous=mixTrail.slice(0,16);
+ let best=null,bestScore=-Infinity;
+ for(let i=0;i<110;i++){
+  const pickNow={top:rand(style.tops),bottom:rand(style.bottoms),outer:rand(style.outers)};
+  const sign=[pickNow.top,pickNow.bottom,pickNow.outer].join('|');
+  const exact=previous.some(p=>p.signature===sign);
+  const score=(exact?-1000:0)+(pickNow.top===state.top?-38:0)+(pickNow.bottom===state.bottom?-38:0)+(pickNow.outer===state.outer?-5:0)+Math.random()*26;
+  if(score>bestScore){best=pickNow;bestScore=score}
+  if(!exact&&pickNow.top!==state.top&&pickNow.bottom!==state.bottom)break;
+ }
+ state.top=best.top;state.bottom=best.bottom;state.outer=best.outer;state.mixMood=style.zh;
+ randomSmartPalette(style);randomSmartAccessories(style);
+ mixTrail.unshift({id:style.id,signature:[best.top,best.bottom,best.outer].join('|')});mixTrail=mixTrail.slice(0,24);
+ // Keep user-selected character, portrait settings, and location intact.
+ toast('✦ '+style.zh+'：已搭好上衣、下身、外搭、配色與配件');
+}
+
+function randomOutfit(which){if(which==='palette'){randomColorPalette()}else{if(state.fashionMode==='whole'){const pool=state.randomScope==='all'?wardrobes:[getGroup(wardrobes,state.outfitCat)];let group=rand(pool),chosen=rand(group.items);for(let k=0;k<7&&chosen.zh===state.outfit;k++){group=rand(pool);chosen=rand(group.items)}state.outfitCat=group.id;state.outfit=chosen.zh}else{intelligentMixRandom();update();return}if(which==='all')randomColorPalette()}update()}
+function newPose(s){const frameCandidates={'臉部特寫':['近距離微側臉','低頭垂眸','抬頭微笑'],'胸像':['近距離微側臉','站姿歪頭','低頭垂眸','抬頭微笑','俯身靠近鏡頭'],'半身':['自然微側身','站姿歪頭','坐姿托腮','坐姿側頭微笑','坐姿回眸','雙手交疊站姿','近距離微側臉'],'七分身':['自然微側身','重心偏一側','優雅側坐','坐姿回眸','回頭淺笑','端正坐姿'],'全身':['雙手背後站姿','輕步行走','站姿歪頭','重心偏一側','輕踮腳尖','自然轉身','雙腿交疊坐姿'],'環境遠景':['輕步行走','轉身回眸','停下腳步','優雅側坐','自然轉身','雙手背後站姿']};frameCandidates['半身']=frameCandidates['半身'].filter(x=>!seatedPose(x));frameCandidates['胸像']=frameCandidates['胸像'].filter(x=>!seatedPose(x));frameCandidates['臉部特寫']=frameCandidates['臉部特寫'].filter(x=>!seatedPose(x));frameCandidates['胸像'].push('雙手花朵托臉','雙手小愛心微笑','單手指比心回眸');frameCandidates['半身'].push('雙手胸前愛心','雙手花朵托臉','雙手小愛心微笑','單手指比心回眸','貓咪爪可愛姿勢');frameCandidates['七分身'].push('雙手胸前愛心','頭頂大愛心','雙手比YA俏皮站姿','坐姿雙手比心');frameCandidates['全身'].push('頭頂大愛心','雙手比YA俏皮站姿','貓咪爪可愛姿勢');let possible=allPoses().filter(p=>frameCandidates[s.frame].includes(p.zh)&&(!seatedPose(p.zh)||!closeCrop(s.frame))&&poseIsAppropriate(p,s.sceneMode,s.realScene));if(!possible.length)possible=allPoses().filter(p=>(!seatedPose(p.zh)||!closeCrop(s.frame))&&poseIsAppropriate(p,s.sceneMode,s.realScene));let next=rand(possible);for(let i=0;i<5&&next.zh===s.pose;i++)next=rand(possible);s.pose=next.zh;s.poseCat=next.category;if(seatedPose(next.zh)&&closeCrop(s.frame))s.frame='七分身';const validHands=gestures.filter(g=>availableGesture(g.zh,s.pose,s.sceneMode,s.realScene));s.gesture=poseGestureSuggestions[s.pose]||rand(validHands).zh}
+function randomPhotography(onlyFace=false,s=state){if(!onlyFace){const frame=rand(frames);s.frame=frame.zh;newPose(s);if(seatedPose(s.pose)&&closeCrop(s.frame))s.frame='七分身';const anglesPool=frame.zh==='臉部特寫'?angles.filter(a=>!/仰拍/.test(a.zh)):angles;s.angle=rand(anglesPool).zh}let e=rand(expressions);for(let i=0;i<6&&e.zh===s.expression;i++)e=rand(expressions);s.expression=e.zh;const allowed=gazes.filter(g=>correctGaze(s.expression,g.zh));s.gaze=rand(allowed).zh}
 function compatibleLighting(scene,mode){if(mode==='simple')return lightings.filter(x=>x.zh!=='溫暖光影');if(/夜|霓虹|月光|天文館/.test(scene))return lightings.filter(x=>x.zh!=='溫暖光影');return lightings}
 function randomScenes(which,s=state){if(which==='scene'||which==='all'){if(which==='all')s.sceneMode=rand(['real','real','real','simple']);if(s.sceneMode==='real'){const gp=rand(realScenes),sc=rand(gp.items);s.realCat=gp.id;s.realScene=sc.zh}else{const gp=rand(simpleScenes);s.simpleCat=gp.id;s.simpleScene=rand(gp.items).zh;const colors=swatches;s.bg1=rand(colors);s.bg2=rand(colors)}}if(which==='light'||which==='all'){const available=compatibleLighting(s.realScene,s.sceneMode);s.lighting=rand(available).zh}}
 function randomizeAccessories(){
@@ -336,7 +615,7 @@ function randomizeAccessories(){
   if(Object.keys(extras).every(k=>state.accessories[k]===last[k])){state.accessories.ear=rand(extras.ear.slice(1)).zh;}
 }
 function archiveSignature(s){
- const fields=['person','appearanceOverride','appearanceOverrideLang','face','fashionMode','outfitCat','outfit','top','bottom','outer','colors','accessories','poseCat','pose','gesture','expression','gaze','frame','angle','sceneMode','realCat','realScene','simpleCat','simpleScene','bg1','bg2','lighting'];
+ const fields=['person','appearanceOverride','appearanceOverrideLang','face','fashionMode','mixMood','outfitCat','outfit','top','bottom','outer','colors','accessories','poseCat','pose','gesture','expression','gaze','frame','angle','sceneMode','realCat','realScene','simpleCat','simpleScene','bg1','bg2','lighting','photoMode','collageLayout','collageDecor','collageDecors','collageColor'];
  return JSON.stringify(fields.map(k=>s[k]));
 }
 function saveHistoryEntry(source){
@@ -347,13 +626,16 @@ function saveHistoryEntry(source){
  const nextId=Math.max(Date.now(),...history.map(x=>Number(x.id)||0))+1;
  history.unshift({id:nextId,date:new Date().toISOString(),source,snapshot});
  // Keep hand-picked favorites even when many random results are generated.
- while(history.length>160){let ix=-1;for(let j=history.length-1;j>=0;j--){if(history[j].source!=='manual'){ix=j;break}}if(ix<0)ix=history.length-1;history.splice(ix,1)}
+ while(history.length>160){let ix=-1;for(let j=history.length-1;j>=0;j--){if(!history[j].favorite&&history[j].source!=='manual'){ix=j;break}}if(ix<0){ix=history.findLastIndex(h=>!h.favorite)}if(ix<0)ix=history.length-1;history.splice(ix,1)}
  update();toast(source==='manual'?'已收藏妳親手搭配的寫真 ♡':'已隨機搭配並收藏到歷史 ♡');
 }
-function randomWhole(){randomOutfitForWhole();randomScenes('all');randomizeAccessories();randomPhotography(false);saveHistoryEntry('random')}
-function randomOutfitForWhole(){if(state.fashionMode==='whole'){let gp=state.randomScope==='all'?rand(wardrobes):getGroup(wardrobes,state.outfitCat);let dr=rand(gp.items);for(let k=0;k<5&&dr.zh===state.outfit;k++){gp=state.randomScope==='all'?rand(wardrobes):gp;dr=rand(gp.items)}state.outfitCat=gp.id;state.outfit=dr.zh}else{state.top=rand(tops).zh;state.bottom=rand(bottoms).zh;state.outer=rand(outers).zh}randomColorPalette()}
+function randomWhole(){const mixed=randomOutfitForWhole();randomScenes('all');if(!mixed)randomizeAccessories();randomPhotography(false);saveHistoryEntry('random')}
+function randomOutfitForWhole(){if(state.fashionMode==='whole'){let gp=state.randomScope==='all'?rand(wardrobes):getGroup(wardrobes,state.outfitCat);let dr=rand(gp.items);for(let k=0;k<5&&dr.zh===state.outfit;k++){gp=state.randomScope==='all'?rand(wardrobes):gp;dr=rand(gp.items)}state.outfitCat=gp.id;state.outfit=dr.zh}else{intelligentMixRandom();return true}randomColorPalette();return false}
+
+function beginRandom(){undoState=copyJSON(state);save()}
+function restoreLastRandom(){if(!undoState){toast('目前沒有上一套隨機可以復原');return}const old=copyJSON(undoState),tab=state.tab;undoState=null;state={...copyJSON(defaults),...old,tab};state.accessories={...defaults.accessories,...(state.accessories||{})};update();toast('已返回上一次隨機之前的搭配 ♡')}
 function dateLabel(date){try{return new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(date))}catch(e){return date}}
-function renderHistory(){const root=document.getElementById('historyContent');if(!history.length){root.innerHTML=`<div class="note" style="padding:22px;text-align:center">✧ 還沒有收藏紀錄。可以整組隨機，也可以把自己選好的搭配存進來 ♡</div>`;return}root.innerHTML=`<div class="history">${history.map((item,i)=>{const s=item.snapshot,details=activeHistory===item.id;return `<article class="history-card"><div class="toggle-row"><h4>♡ 寫真搭配 ${history.length-i}<span class="archive-source">${item.source==='manual'?'手動收藏':'隨機產生'}</span></h4><span class="meta">${esc(dateLabel(item.date))}</span></div><p>${esc(selectedPersonLabel(s))} · ${esc(outfitDisplay(s,'zh'))}</p><div class="color-dots">${s.colors.map(x=>`<i style="background:${esc(x)}"></i>`).join('')}</div><p>📷 ${esc(s.pose)}　🌷 ${esc(s.sceneMode==='real'?s.realScene:s.simpleScene)}</p><div class="btnrow"><button class="outlinebtn sm" data-hist="view" data-id="${item.id}">${details?'收起':'查看'}</button><button class="outlinebtn sm" data-hist="apply" data-id="${item.id}">套用＋複製</button><button class="subtlebtn sm" data-hist="delete" data-id="${item.id}">刪除</button></div>${details?`<div class="divider" style="margin:12px 0"></div><p>服裝：${esc(outfitDisplay(s,'zh'))}<br>配件：${esc(accessoriesDisplay(s,'zh').join('、')||'不搭配')}<br>攝影：${esc(s.pose)}、${esc(s.gesture)}、${esc(s.expression)}、${esc(s.gaze)}<br>場景：${esc(s.sceneMode==='real'?s.realScene:s.simpleScene)}、${esc(s.lighting)}</p><div class="btnrow"><button class="subtlebtn sm" data-hist="copyen" data-id="${item.id}">複製英文</button><button class="subtlebtn sm" data-hist="copyzh" data-id="${item.id}">複製中文</button></div>`:''}</article>`}).join('')}</div><div class="btnrow" style="margin-top:14px"><button type="button" class="subtlebtn sm" id="clearHistory">清空歷史</button><span class="helper"></span></div>`}
+function renderHistory(){const root=document.getElementById('historyContent');if(!history.length){root.innerHTML=`<div class="note" style="padding:22px;text-align:center">✧ 還沒有收藏紀錄。可以整組隨機，也可以把自己選好的搭配存進來 ♡</div>`;return}root.innerHTML=`<div class="history">${[...history].sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite)).map((item,i)=>{const s=item.snapshot,details=activeHistory===item.id;return `<article class="history-card ${item.favorite?'is-favorite':''}"><div class="toggle-row"><h4>${item.favorite?'♥':'♡'} 寫真搭配 ${history.length-i}<span class="archive-source">${item.source==='manual'?'手動收藏':'隨機產生'}</span></h4><button type="button" class="favorite-toggle" data-hist="favorite" data-id="${item.id}" aria-pressed="${!!item.favorite}" aria-label="${item.favorite?'取消愛心收藏':'標記愛心收藏'}">${item.favorite?'♥':'♡'}</button><span class="meta">${esc(dateLabel(item.date))}</span></div><p>${esc(selectedPersonLabel(s))} · ${esc(outfitDisplay(s,'zh'))}</p><div class="color-dots">${s.colors.map(x=>`<i style="background:${esc(x)}"></i>`).join('')}</div><p>📷 ${esc(s.pose)}${s.photoMode==='collage'?' · '+esc((collageLayouts[s.collageLayout]||collageLayouts.four).zh):''}　🌷 ${esc(s.sceneMode==='real'?s.realScene:s.simpleScene)}</p><div class="btnrow"><button class="outlinebtn sm" data-hist="view" data-id="${item.id}">${details?'收起':'查看'}</button><button class="outlinebtn sm" data-hist="apply" data-id="${item.id}">套用＋複製</button><button class="subtlebtn sm" data-hist="delete" data-id="${item.id}">刪除</button></div>${details?`<div class="divider" style="margin:12px 0"></div><p>服裝：${esc(outfitDisplay(s,'zh'))}<br>配件：${esc(accessoriesDisplay(s,'zh').join('、')||'不搭配')}<br>攝影：${esc(s.pose)}、${esc(s.gesture)}、${esc(s.expression)}、${esc(s.gaze)}<br>場景：${esc(s.sceneMode==='real'?s.realScene:s.simpleScene)}、${esc(s.lighting)}</p><div class="btnrow"><button class="subtlebtn sm" data-hist="copyen" data-id="${item.id}">複製英文</button><button class="subtlebtn sm" data-hist="copyzh" data-id="${item.id}">複製中文</button></div>`:''}</article>`}).join('')}</div><div class="btnrow" style="margin-top:14px"><button type="button" class="subtlebtn sm" id="clearHistory">清空歷史</button><span class="helper"></span></div>`}
 function updatePreviewColor(scope,slot,color){const preview=document.querySelector(`[data-preview="${scope}-${slot}"]`);if(preview)preview.style.background=color;const gradient=document.getElementById('gradientPreview');if(gradient)gradient.style.background=`linear-gradient(115deg,${state.bg1},${state.bg2})`;renderOutput();save()}
 function processAction(action,value,el){switch(action){
 case 'person':state.person=value;state.appearanceOverride=null;break;
@@ -364,31 +646,45 @@ case 'fashionMode':state.fashionMode=value;break;
 case 'outfitCat':state.outfitCat=value;state.outfit=getGroup(wardrobes,value).items[0].zh;break;
 case 'outfit':state.outfit=value;break;
 case 'swatch':{const scope=el.dataset.scope;if(scope==='outfit'){state.colors[currentTarget]=value}else if(currentTarget===0){state.bg1=value}else{state.bg2=value}break}
-case 'randomPalette':randomColorPalette();break;
- case 'randomAccessory':randomizeAccessories();state.drawerOpen=true;break;
+case 'randomPalette':beginRandom();randomColorPalette();break;
+case 'randomMix':if(state.fashionMode==='mix'){beginRandom();intelligentMixRandom()}break;
+ case 'randomAccessory':beginRandom();randomizeAccessories();state.drawerOpen=true;break;
 case 'scope':state.randomScope=state.randomScope==='all'?'category':'all';break;
-case 'randomOutfit':randomOutfit(value);return;
+case 'randomOutfit':beginRandom();randomOutfit(value);return;
 case 'poseCat':state.poseCat=value;state.pose=getGroup(poses,value).items[0].zh;break;
-case 'pose':state.pose=value;if(poseGestureSuggestions[value])state.gesture=poseGestureSuggestions[value];break;
-case 'frame':state.frame=value;break;
-case 'randomPhoto':randomPhotography(value==='face');break;
+case 'pose':state.pose=value;if(poseGestureSuggestions[value])state.gesture=poseGestureSuggestions[value];if(seatedPose(value)&&closeCrop(state.frame))state.frame='七分身';break;
+case 'frame':state.frame=value;if(seatedPose(state.pose)&&closeCrop(value))toast('坐姿推薦七分身或全身，避免裁掉身體 ♡');break;
+case 'randomPhoto':beginRandom();randomPhotography(value==='face');break;
 case 'sceneMode':state.sceneMode=value;break;
 case 'realCat':state.realCat=value;state.realScene=getGroup(realScenes,value).items[0].zh;break;
 case 'realScene':state.realScene=value;break;
 case 'simpleCat':state.simpleCat=value;state.simpleScene=getGroup(simpleScenes,value).items[0].zh;break;
 case 'simpleScene':state.simpleScene=value;break;
 case 'lighting':state.lighting=value;break;
-case 'randomScene':randomScenes(value);break;
+case 'randomScene':beginRandom();randomScenes(value);break;
+case 'photoMode':state.photoMode=value;break;
+case 'collageLayout':state.collageLayout=value;break;
+case 'collageDecor':state.collageDecor=value;break;
+case 'collageDecoCat':state.collageDecoCat=value;break;
+case 'collageDecoration':{
+ const selected=Array.isArray(state.collageDecors)?[...state.collageDecors]:[];
+ if(selected.includes(value))state.collageDecors=selected.filter(x=>x!==value);
+ else {if(selected.length>=8){toast('裝飾最多選 8 種，畫面才不會太擠 ♡');return}state.collageDecors=[...selected,value]}
+ break;
+}
+case 'randomCollageDecor':beginRandom();randomCollageDecorations();break;
+case 'clearCollageDecor':state.collageDecors=[];break;
 default:return}update()}
 document.getElementById('navigation').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(!btn)return;state.tab=btn.dataset.tab;save();renderMain();renderOutput()});
 document.getElementById('mainPanel').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){processAction(b.dataset.action,b.dataset.value,b);return}const inp=e.target.closest('input[type="color"]');if(inp){currentTarget=+inp.dataset.colorslot;document.querySelectorAll('.palette-card').forEach(x=>x.classList.remove('picker-target'));inp.closest('.palette-card')?.classList.add('picker-target')}});
 document.getElementById('mainPanel').addEventListener('toggle',e=>{if(e.target.id==='accessoryDrawer'){state.drawerOpen=e.target.open;save()}},true);
-document.getElementById('mainPanel').addEventListener('change',e=>{const x=e.target;if(x.dataset.field){const f=x.dataset.field;if(f.startsWith('acc-')){state.accessories[f.slice(4)]=x.value;state.drawerOpen=true}else state[f]=x.value;update()}else if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;update()}});
-document.getElementById('mainPanel').addEventListener('input',e=>{const x=e.target;if(x.id==='appearanceText'){state.appearanceOverride=x.value;save();renderOutput()}if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;updatePreviewColor(scope,i,c)}});
-document.getElementById('allRandom').addEventListener('click',randomWhole);
+document.getElementById('mainPanel').addEventListener('change',e=>{const x=e.target;if(x.dataset.field){const f=x.dataset.field;if(f.startsWith('acc-')){state.accessories[f.slice(4)]=x.value;state.drawerOpen=true}else{state[f]=x.value;if(['top','bottom','outer'].includes(f))state.mixMood=null}update()}else if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;update()}});
+document.getElementById('mainPanel').addEventListener('input',e=>{const x=e.target;if(x.type==='color'&&x.dataset.field==='collageColor'){state.collageColor=x.value;save();return}if(x.id==='appearanceText'){state.appearanceOverride=x.value;save();renderOutput()}if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;updatePreviewColor(scope,i,c)}});
+document.getElementById('allRandom').addEventListener('click',()=>{beginRandom();randomWhole()});
+document.getElementById('undoRandom').addEventListener('click',restoreLastRandom);
 document.getElementById('saveCurrent').addEventListener('click',()=>saveHistoryEntry('manual'));
 document.getElementById('globalScope').addEventListener('click',()=>{state.randomScope=state.randomScope==='all'?'category':'all';update()});
-document.getElementById('historyContent').addEventListener('click',e=>{if(e.target.closest('#clearHistory')){if(confirm('確定要清空所有搭配歷史嗎？')){history=[];activeHistory=null;save();renderHistory();renderOutput()}return}const b=e.target.closest('[data-hist]');if(!b)return;const id=Number(b.dataset.id),it=history.find(h=>h.id===id);if(!it)return;switch(b.dataset.hist){case 'view':activeHistory=activeHistory===id?null:id;renderHistory();return;case 'apply':{const preservedLanguage=state.lang;state={...copyJSON(defaults),...copyJSON(it.snapshot),tab:'results',lang:preservedLanguage};delete state.paletteLock;const prompt=makePrompt(state,preservedLanguage);update();copy(prompt.text);return;}case 'delete':history=history.filter(h=>h.id!==id);if(activeHistory===id)activeHistory=null;save();renderHistory();renderOutput();return;case 'copyen':copy(makePrompt(it.snapshot,'en').text);return;case 'copyzh':copy(makePrompt(it.snapshot,'zh').text);return}});
+document.getElementById('historyContent').addEventListener('click',e=>{if(e.target.closest('#clearHistory')){if(confirm('確定要清空所有搭配歷史嗎？')){history=[];activeHistory=null;save();renderHistory();renderOutput()}return}const b=e.target.closest('[data-hist]');if(!b)return;const id=Number(b.dataset.id),it=history.find(h=>h.id===id);if(!it)return;switch(b.dataset.hist){case 'favorite':it.favorite=!it.favorite;save();renderHistory();toast(it.favorite?'已加入愛心收藏，會排在前面 ♡':'已取消愛心收藏');return;case 'view':activeHistory=activeHistory===id?null:id;renderHistory();return;case 'apply':{const preservedLanguage=state.lang;state={...copyJSON(defaults),...copyJSON(it.snapshot),tab:'results',lang:preservedLanguage};delete state.paletteLock;const prompt=makePrompt(state,preservedLanguage);update();copy(prompt.text);return;}case 'delete':history=history.filter(h=>h.id!==id);if(activeHistory===id)activeHistory=null;save();renderHistory();renderOutput();return;case 'copyen':copy(makePrompt(it.snapshot,'en').text);return;case 'copyzh':copy(makePrompt(it.snapshot,'zh').text);return}});
 document.getElementById('promptToggle').addEventListener('click',e=>{const btn=e.target.closest('[data-lang]');if(!btn)return;state.lang=btn.dataset.lang;save();renderOutput()});
 document.getElementById('copyPrompt').addEventListener('click',()=>copy(makePrompt(state,state.lang).text));
 update();
