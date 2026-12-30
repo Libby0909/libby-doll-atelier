@@ -226,6 +226,17 @@ summary:focus-visible{outline:3px solid #3978B1;outline-offset:3px}
 .undo-row{display:flex;align-items:center;justify-content:flex-start}
 .undo-row #undoRandom[disabled]{opacity:.45;cursor:not-allowed}
 
+
+/* Each photograph receives a different face and a different small action. */
+.collage-shot-planner{margin:15px 0 12px;padding:12px;border:1px solid #C8DDEB;border-radius:14px;background:#FFFFFF}
+.collage-shot-planner .section-head-row{margin:0 0 10px}
+.collage-shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.collage-shot-card{padding:9px 10px;border:1px solid #D6E4EF;background:#F5FAFF;border-radius:10px;display:flex;align-items:flex-start;gap:7px;min-height:49px}
+.collage-shot-card .shot-index{flex:0 0 auto;font-size:11px;font-weight:800;color:#1D4B74;background:#DDECF8;padding:4px 6px;border-radius:6px}
+.collage-shot-card .shot-expression{font-size:12px;font-weight:700;line-height:1.42;color:#2E5577}
+.collage-shot-card .shot-action{font-size:11px;color:#66809A;line-height:1.4}
+.collage-shot-note{font-size:11px;color:#607B95;margin:9px 0 0}
+@media(max-width:380px){.collage-shot-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="shell">
 <header class="masthead"><svg class="hero-bow" viewBox="0 0 52 39" fill="none" aria-hidden="true"><path d="M24 18C5 -1 -2 9 5 22c5 10 16 4 21 0C36 30 49 35 49 17c0-16-14-7-23 1" stroke="#6b8fa9" stroke-width="2.2" fill="#c8dbea"/><path d="M20 16q5-3 11 2l-5 10-6-8z" fill="#87a9c2" stroke="#6b8fa9" stroke-width="2"/></svg><div class="eyebrow">LIBBY'S PRIVATE PORTRAIT STUDIO</div><h1>Libby Doll Atelier</h1><p>為妳的專屬女孩，收藏每一張漂亮寫真</p></header>
@@ -294,7 +305,7 @@ const lightings=pairList('自動搭配~lighting adapted to the selected setting|
 const swatches=['#F6C4D8','#E7A1BE','#C8839F','#F9E1D0','#FFF4E6','#FFFFFF','#EEDDA7','#B9CEBA','#B5DEF2','#7BACD7','#586FA7','#CDBCE9','#9476A7','#B37C80','#813E55','#9C7D68','#C9C8C8','#4C526B','#26232C'];
 const KEY='libby_doll_atelier_beige_blue_v2';
 const copyJSON=x=>JSON.parse(JSON.stringify(x));
-const defaults={tab:'studio',person:null,personLang:'zh',appearanceOverride:null,appearanceOverrideLang:'zh',face:'doll',fashionMode:'whole',outfitCat:'romance',outfit:'法式束腰洋裝',top:'馬甲上衣',bottom:'高腰百褶裙',outer:'不搭配',colors:['#B5DEF2','#FFF4E6','#F6C4D8'],randomScope:'all',accessories:{head:'不搭配',neck:'不搭配',ear:'不搭配',more:'不搭配'},poseCat:'stand',pose:'自然微側身',gesture:'輕撥髮絲',expression:'甜美閉口笑',gaze:'看向鏡頭',frame:'半身',angle:'自然平視',sceneMode:'real',realCat:'food',realScene:'法式甜點店',simpleCat:'solid',simpleScene:'自訂純色',bg1:'#F6C4D8',bg2:'#B5DEF2',lighting:'自動搭配',photoMode:'single',collageLayout:'four',collageDecor:'bow',collageDecors:['ribbon','pearl','sparkle'],collageDecoCat:'ribbons',collageColor:'#D0E5F4',lang:'en'};
+const defaults={tab:'studio',person:null,personLang:'zh',appearanceOverride:null,appearanceOverrideLang:'zh',face:'doll',fashionMode:'whole',outfitCat:'romance',outfit:'法式束腰洋裝',top:'馬甲上衣',bottom:'高腰百褶裙',outer:'不搭配',colors:['#B5DEF2','#FFF4E6','#F6C4D8'],randomScope:'all',accessories:{head:'不搭配',neck:'不搭配',ear:'不搭配',more:'不搭配'},poseCat:'stand',pose:'自然微側身',gesture:'輕撥髮絲',expression:'甜美閉口笑',gaze:'看向鏡頭',frame:'半身',angle:'自然平視',sceneMode:'real',realCat:'food',realScene:'法式甜點店',simpleCat:'solid',simpleScene:'自訂純色',bg1:'#F6C4D8',bg2:'#B5DEF2',lighting:'自動搭配',photoMode:'single',collageLayout:'four',collageDecor:'bow',collageDecors:['ribbon','pearl','sparkle'],collageDecoCat:'ribbons',collageColor:'#D0E5F4',collageSeed:0,lang:'en'};
 let loaded={};try{loaded=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 let state={...copyJSON(defaults),...(loaded.state||{})};
 state.colors=Array.isArray(state.colors)&&state.colors.length===3?state.colors:copyJSON(defaults.colors);
@@ -348,6 +359,61 @@ const collageLayouts={
  editorial:{en:'one large hero photo with three smaller supporting photos in a layered editorial cut-out composition',zh:'一大三小雜誌剪貼式拼貼',count:4,irregular:true},
  freeform:{en:'six freely scattered photographs with mixed sizes, rotations, gentle overlaps and open spaces',zh:'六張自由散落不規則拼貼',count:6,irregular:true}
 };
+// Distinct photo-booth moments: a selected expression is used ONCE, then every
+// remaining panel gets a different face, hand motion, gaze and framing.
+const COLLAGE_FACES=[
+ {key:'wink',zh:'俏皮眨單眼',en:'a clearly visible playful one-eye wink',actionZh:'單手在肩邊比迷你手指愛心',actionEn:'making a tiny finger heart beside one shoulder',gazeZh:'另一眼直視鏡頭',gazeEn:'the open eye looking at the camera'},
+ {key:'pout',zh:'軟萌微嘟嘴',en:'an adorable small pout with gently pursed lips',actionZh:'雙手輕放膝上或身側',actionEn:'both hands resting gently on the lap or at the sides',gazeZh:'輕輕抬眼',gazeEn:'looking gently upward'},
+ {key:'surprise',zh:'睜大眼睛的驚喜表情',en:'delighted surprise with wide sparkling eyes and slightly parted lips',actionZh:'單手在臉頰旁輕輕抬起',actionEn:'one hand lifted loosely near the cheek',gazeZh:'明亮地看向鏡頭',gazeEn:'looking brightly at the camera'},
+ {key:'shy',zh:'害羞低頭微笑',en:'a shy closed-mouth smile with a warm blush',actionZh:'手指輕輕撥弄一縷髮尾',actionEn:'gently twirling a loose lock of hair',gazeZh:'視線朝下',gazeEn:'glancing downward'},
+ {key:'smileEyes',zh:'笑眼彎彎',en:'a beaming smile with crescent-shaped smiling eyes',actionZh:'單手在肩旁比 YA',actionEn:'making a small peace sign near one shoulder',gazeZh:'看向旁側',gazeEn:'glancing playfully sideways'},
+ {key:'tongue',zh:'俏皮吐一點舌尖',en:'a playful expression with just the tip of the tongue peeking out',actionZh:'一手自然揮出小小招呼',actionEn:'giving a tiny relaxed wave with one hand',gazeZh:'俏皮地看向鏡頭',gazeEn:'looking mischievously toward the camera'},
+ {key:'cool',zh:'安靜清冷凝視',en:'a poised, serene expression with softly relaxed lips',actionZh:'雙手自然交疊於腰際或膝上',actionEn:'folding both hands loosely at the waist or on the lap',gazeZh:'微微側視',gazeEn:'gazing calmly to the side'},
+ {key:'cheek',zh:'微微鼓起臉頰',en:'an adorable gently puffed-cheek expression',actionZh:'單手食指輕點一側臉頰',actionEn:'touching one cheek lightly with an index finger',gazeZh:'抬眼看著鏡頭',gazeEn:'looking up at the camera'},
+ {key:'sweet',zh:'甜美抿唇笑',en:'a sweet closed-lip smile with softly lifted mouth corners',actionZh:'單手輕輕整理衣袖',actionEn:'gently adjusting one sleeve',gazeZh:'溫柔直視鏡頭',gazeEn:'looking tenderly at the camera'}
+];
+function collageExpressionFamily(s){
+ if(/Wink|單眼|眨眼/i.test(s))return 'wink';
+ if(/嘟嘴|鼓臉/.test(s))return 'pout';
+ if(/吐舌/.test(s))return 'tongue';
+ if(/害羞/.test(s))return 'shy';
+ if(/笑眼/.test(s))return 'smileEyes';
+ if(/驚喜/.test(s))return 'surprise';
+ if(/冷|淡然|安靜/.test(s))return 'cool';
+ if(/笑/.test(s))return 'sweet';
+ return 'other';
+}
+function collageShots(s){
+ const total=(collageLayouts[s.collageLayout]||collageLayouts.four).count;
+ const seed=(Number(s.collageSeed)||0)>>>0;
+ const baseFace=findZh(expressions,s.expression);
+ const baseFaceZh=baseFace.zh.replace(/Wink\s*/ig,'');
+ const baseGaze=findZh(gazes,s.gaze);
+ const baseHand=findZh(gestures,s.gesture);
+ const seated=seatedPose(s.pose);
+ const list=[{zh:baseFaceZh,en:baseFace.en,actionZh:baseHand.zh,actionEn:baseHand.en,gazeZh:baseGaze.zh,gazeEn:baseGaze.en}];
+ const mainFamily=collageExpressionFamily(s.expression);
+ const available=COLLAGE_FACES.filter(x=>x.key!==mainFamily);
+ const offset=seed%available.length;
+ const rotated=[...available.slice(offset),...available.slice(0,offset)];
+ const used=new Set([mainFamily]);
+ for(const item of rotated){if(list.length>=total)break;if(used.has(item.key))continue;used.add(item.key);list.push(item)}
+ const seatedFrames=['three-quarter seated view showing the lap','medium seated view showing the hands and outfit','three-quarter seated view from a gentle diagonal angle','wider seated portrait with the legs and skirt visible','medium seated view with relaxed shoulders','three-quarter seated view showing the full pose'];
+ const standingFrames=['medium waist-up portrait','three-quarter standing portrait','full-body standing portrait','medium portrait with slight head turn','three-quarter portrait with visible hands','full-body portrait from a natural angle'];
+ const seatedFramesZh=['坐姿七分身，拍到膝上與手部','坐姿中景，看清雙手與服裝','微側面坐姿七分身','稍遠坐姿，保留腿部及裙擺','坐姿中景，肩膀放鬆','坐姿七分身，呈現完整姿態'];
+ const standingFramesZh=['自然半身構圖','七分身站姿構圖','全身站姿構圖','微側頭中景','可看清雙手的七分身構圖','自然角度的全身構圖'];
+ return list.map((face,i)=>({...face,num:i+1,
+  frameEn:(seated?seatedFrames:standingFrames)[i],frameZh:(seated?seatedFramesZh:standingFramesZh)[i],
+  angleEn:['eye-level','slight three-quarter angle','gentle high angle','eye-level with a subtle tilt','natural side angle','soft three-quarter angle'][i],
+  angleZh:['自然平視','輕微三分之二角度','輕微俯拍','自然平視，頭部略偏','自然側面角度','柔和三分之二角度'][i]}));
+}
+function collageShotList(s,lang){
+ return collageShots(s).map(shot=>lang==='en'
+  ?`Panel ${shot.num}: ${shot.frameEn}, ${shot.angleEn}; facial expression: ${shot.en}; gaze: ${shot.gazeEn}; hand action: ${shot.actionEn}.`
+  :`第${shot.num}格：${shot.frameZh}，${shot.angleZh}；表情：${shot.zh}；視線：${shot.gazeZh}；手部動作：${shot.actionZh}。`).join('\n');
+}
+function collageShotPreview(s){return `<div class="collage-shot-planner"><div class="section-head-row"><span class="section-title">♡ 每格不同的表情</span><button type="button" class="outlinebtn sm" data-action="reshuffleCollageFaces">↻ 換一組表情</button></div><div class="collage-shot-grid">${collageShots(s).map(x=>`<div class="collage-shot-card"><span class="shot-index">${x.num}</span><div><div class="shot-expression">${esc(x.zh)}</div><div class="shot-action">${esc(x.actionZh)}</div></div></div>`).join('')}</div><p class="collage-shot-note">固定同一人物與穿搭，每格表情、手勢和鏡頭角度不同。</p></div>`}
+
 // Each decoration has both Chinese and English equivalents for clean bilingual prompts.
 function decorationGroup(id,name,items){return {id,name,items:items.split('|').map(piece=>{const [key,zh,en,symbol]=piece.split('~');return {id:key,zh,en,symbol}})}}
 const collageDecorGroups=[
@@ -383,10 +449,10 @@ function collagePrompt(s,lang){
  const layoutDirectionZh=isIrregular?'版面必須真正不對稱、不規則；照片大小明顯不同、微微旋轉、錯落重疊，具有手工手帳剪貼的層次。不要整齊網格、不要統一格子尺寸，保留適度留白、紙張質感及自然視覺重點。':'使用整齊、清楚的經典拍貼排列，格距自然，不必重疊。';
  if(lang==='en')return `
 
-PHOTO-BOOTH COLLAGE ART DIRECTION: Create ONE complete ${layout.en}, containing ${layout.count} photographic panels. ${layoutDirectionEn} Keep exactly the SAME adult female character, hairstyle, eye color, outfit, accessories and general setting throughout every panel. Show slight variations in expression, gaze and believable camera angle, not randomly different identities or clothes. For seated poses, retain medium-wide or three-quarter/full-body framing so the seated body and garment silhouette remain visible. Add ${decorEn}, using an elegant ${s.collageColor} border color. Scatter decorations around and between prints, on corners or paper margins, without covering faces or important clothing details. Maintain visual cohesion, handcrafted charm and legible negative space. This is ONE composite image, not separately generated pictures; no invented text or garbled letters.`;
+PHOTO-BOOTH COLLAGE ART DIRECTION: Create ONE complete ${layout.en}, containing ${layout.count} photographic panels. ${layoutDirectionEn} Keep exactly the SAME adult female character, hairstyle, eye color, outfit, accessories and general setting throughout every panel. Every panel MUST be an individually photographed, visibly DIFFERENT moment. Follow the unique shot directions below EXACTLY; each panel has its OWN facial expression, gaze, hand gesture and camera crop. No duplicate smiles, repeated hand-under-chin poses, cloned frames, copied faces, or repeated identical photographs. Maintain the same identity and outfit without repeating the same facial pose.\n\nINDIVIDUAL PHOTO DIRECTIONS (ONE PER PANEL):\n${collageShotList(s,'en')}\n\n For seated poses, retain medium-wide or three-quarter/full-body framing so the seated body and garment silhouette remain visible. Add ${decorEn}, using an elegant ${s.collageColor} border color. Scatter decorations around and between prints, on corners or paper margins, without covering faces or important clothing details. Maintain visual cohesion, handcrafted charm and legible negative space. This is ONE composite image, not separately generated pictures; no invented text or garbled letters.`;
  return `
 
-【多格拍貼與拼貼】製作一張${layout.zh}，包含${layout.count}張照片。${layoutDirectionZh}每格都是同一位成年女性，五官、髮色髮型、眼睛、服裝、配件及主要拍攝場景保持一致；表情、視線與鏡頭角度可以自然變化，不要有矛盾手勢。坐姿保留中景、七分身或全身，讓身體姿態與服裝看得清楚。加入${decorZh}，使用${s.collageColor}作為相框與底紙的主要顏色。裝飾自然分布在照片角落、留白與紙張之間，不能遮住臉或重要服裝細節。整體有手帳剪貼層次，畫面協調、保留留白。所有照片組合成同一張完成的拼貼寫真，不是分開產生多張圖片，也不要出現亂碼文字。`;
+【多格拍貼與拼貼】製作一張${layout.zh}，包含${layout.count}張照片。${layoutDirectionZh}每格都是同一位成年女性，五官、髮色髮型、眼睛、服裝、配件及主要拍攝場景保持一致；每一格都必須是不同時刻拍攝的獨立照片，明確遵循下列逐格指令；每格的表情、視線、手勢與構圖都要不同。嚴禁複製貼上同一張照片、重複同樣的笑容、六格都托臉或所有格子同一個動作。維持同一人物與服裝，但每一格都必須有可辨識的差異。\n\n【逐格寫真指令】\n${collageShotList(s,'zh')}\n\n坐姿保留中景、七分身或全身，讓身體姿態與服裝看得清楚。加入${decorZh}，使用${s.collageColor}作為相框與底紙的主要顏色。裝飾自然分布在照片角落、留白與紙張之間，不能遮住臉或重要服裝細節。整體有手帳剪貼層次，畫面協調、保留留白。所有照片組合成同一張完成的拼貼寫真，不是分開產生多張圖片，也不要出現亂碼文字。`;
 }
 function renderPhoto(){
  const group=getGroup(poses,state.poseCat);
@@ -404,7 +470,7 @@ function renderPhoto(){
  <div class="collage-selected"><b>已選 ${selected.length} 種：</b>${selected.length?selected.map(d=>esc(d.zh)).join('・'):'清爽留白，不加小裝飾'}</div>
  <div class="collage-deco-actions"><button class="outlinebtn sm" type="button" data-action="clearCollageDecor">清空裝飾</button><span class="helper">可選多個，最多 8 種 ♡</span></div>
  <div class="section-head-row" style="margin-top:15px"><label>拼貼邊框與底紙顏色</label><input type="color" class="color-input" data-field="collageColor" value="${state.collageColor}" aria-label="拼貼邊框與底紙顏色"></div>
- ${collagePreview()}</div>`:'';
+ ${collageShotPreview(state)}${collagePreview()}</div>`:'';
  return `${panelHead('✧','寫真攝影','PORTRAIT DIRECTION')}
  <div class="section">${sectionTitle('主姿勢分類')}<div class="pills">${poses.map(x=>`<button class="pill ${state.poseCat===x.id?'active':''}" type="button" data-action="poseCat" data-value="${x.id}">${x.name}</button>`).join('')}</div></div>
  <div class="section">${sectionTitle('姿勢快捷選項')}${choices(group.items,state.pose,'pose')}</div>
@@ -429,20 +495,24 @@ function getSetting(s,lang){if(s.sceneMode==='real')return findZh(realScenes.fla
 function accessoriesDisplay(s,lang){return Object.keys(extras).map(k=>findZh(extras[k],s.accessories[k])).filter(x=>x.zh!=='不搭配').map(x=>x[lang]);}
 function getFaceStyle(s,lang){const x={doll:{en:'refined Korean doll-like beauty with expressive crystalline eyes and impeccable semi-realistic facial modeling',zh:'韓系高級洋娃娃美感，眼神晶瑩透亮，半寫實五官立體而細膩'},soft:{en:'gentle semi-realistic portrait artistry with delicately blended features and natural softness',zh:'溫柔半寫實人像風格，五官自然柔和，明暗暈染細緻'},editorial:{en:'luxurious Korean fashion-editorial beauty with elegant, dimensional facial details',zh:'高級韓系時尚畫報美感，臉部立體精緻，細節具有雜誌質感'}};return (x[s.face]||x.doll)[lang]}
 function makeBasePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=accessoriesDisplay(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,s.gesture),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,s.gaze),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(s.gesture,s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
+const facialLeadEn=s.photoMode==='collage'?'The photographic sequence intentionally presents separate, distinct expressions and gaze directions, one unique expression per panel as specified in the individual photo directions below.':`Her facial expression is ${emotion.en}, with ${gaze.en}`;
+const facialLeadZh=s.photoMode==='collage'?'這組多格寫真以每一格不同的臉部表情與視線為核心，每格的具體表情依後面的逐格指令為準':`她展現${emotion.zh}，${gaze.zh}`;
+const poseLeadEn=s.photoMode==='collage'?'Each photograph receives its own natural gesture and framing, specified panel by panel below. Do not replicate the same pose across the collage.':`${p.en.charAt(0).toUpperCase()+p.en.slice(1)}, ${hand.en}. The photograph uses a ${frame.en} from an ${angle.en}.`;
+const poseLeadZh=s.photoMode==='collage'?'每格的自然姿勢、手勢與構圖依下列逐格寫真指令分別安排，不要重複同一個托臉或其他姿勢。':`她${p.zh}，${hand.zh}。畫面使用${frame.zh}構圖，${angle.zh}。`;
 if(lang==='en')return {text:`An original fashion portrait concept, composed with the polished atmosphere of a Korean editorial and the charm of an exquisite collectible doll. ${a.text?`The subject is an adult woman with ${a.text}. `:'The subject is an adult woman with a distinctive, delicately styled appearance. '}
 
-Her facial expression is ${emotion.en}, with ${gaze.en}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
+${facialLeadEn}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
 
 The styling features ${cloth}${s.fashionMode==='mix'&&s.mixMood?', curated with '+((SMART_MIX_STYLES.find(x=>x.zh===s.mixMood)||{}).en||'harmonious styling'):''}, thoughtfully finished in ${s.colors[0]}, ${s.colors[1]} and ${s.colors[2]}. ${access.length?`The accessories are ${access.join(', ')}. `:''}Fine garment construction, tactile fabric textures, and graceful tailoring lend the outfit a distinctive couture quality.
 
-${p.en.charAt(0).toUpperCase()+p.en.slice(1)}, ${hand.en}. ${s.photoMode==='collage'?'The sequence uses coordinated portrait framing, starting with a '+frame.en+' from an '+angle.en:'The photograph uses a '+frame.en+' from an '+angle.en}. The backdrop is ${place}, shaped by ${lighting.en}. Soft depth separation, controlled highlights along the hair, natural hand anatomy and sophisticated image detail complete the portrait.`,warning:warn};
+${poseLeadEn} The backdrop is ${place}, shaped by ${lighting.en}. Soft depth separation, controlled highlights along the hair, natural hand anatomy and sophisticated image detail complete the portrait.`,warning:warn};
 return{text:`這是一張精緻的韓系時尚寫真，融合高級畫報構圖與洋娃娃般細膩的美感。主角為成年女性，${a.text?a.text+'。':'外貌由專屬人物設定呈現。'}
 
-她展現${emotion.zh}，${gaze.zh}，整體採用${face}。眼睛具有清晰的虹膜層次與自然反光，鼻型小巧協調，下顎線柔和，瓷白膚質透亮，玫瑰色唇瓣帶有細緻光澤；明暗過渡細膩。人物有優雅的女性曲線、清楚的腰線與協調自然的身材比例。
+${facialLeadZh}，整體採用${face}。眼睛具有清晰的虹膜層次與自然反光，鼻型小巧協調，下顎線柔和，瓷白膚質透亮，玫瑰色唇瓣帶有細緻光澤；明暗過渡細膩。人物有優雅的女性曲線、清楚的腰線與協調自然的身材比例。
 
 造型選用${cloth}${s.fashionMode==='mix'&&s.mixMood?'，展現'+s.mixMood+'的搭配風格':''}，以${s.colors[0]}、${s.colors[1]}和${s.colors[2]}呈現協調的服裝配色。${access.length?'配件包含'+access.join('、')+'。':''}衣料紋理、版型剪裁與裝飾細節都細緻鮮明，呈現高級訂製服裝的質感。
 
-她${p.zh}，${hand.zh}。${s.photoMode==='collage'?'多格序列以'+frame.zh+'構圖、'+angle.zh+'作為其中一格的拍攝起點':'畫面使用'+frame.zh+'構圖，'+angle.zh}。拍攝場景為${place}，光影採用${lighting.zh}。透過柔和景深、髮絲邊緣光、自然手部比例與乾淨的攝影層次，完成精緻的寫真畫面。`,warning:warn};}
+${poseLeadZh}拍攝場景為${place}，光影採用${lighting.zh}。透過柔和景深、髮絲邊緣光、自然手部比例與乾淨的攝影層次，完成精緻的寫真畫面。`,warning:warn};}
 function makePrompt(s,lang){const result=makeBasePrompt(s,lang);if(result.text&&s.photoMode==='collage')result.text+=collagePrompt(s,lang);return result}
 function selectedPersonLabel(s){return s.person||'自由設定'}
 function renderOutput(){const total=wardrobes.reduce((n,x)=>n+x.items.length,0);document.getElementById('resultSummary').innerHTML=[selectedPersonLabel(state),outfitDisplay(state,'zh'),state.pose,state.photoMode==='collage'?'多格拍貼 '+(collageLayouts[state.collageLayout]||collageLayouts.four).zh:'單張寫真',state.sceneMode==='real'?state.realScene:state.simpleScene].map(x=>`<span class="summary-chip">${esc(x)}</span>`).join('');const answer=makePrompt(state,state.lang);document.getElementById('promptText').textContent=answer.text||'請先補上對應語言的人設描述，再產生完整提示詞。';const w=document.getElementById('translationWarning');w.hidden=!answer.warning;w.textContent=answer.warning;document.querySelectorAll('#promptToggle button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===state.lang));const c=document.getElementById('copyPrompt');c.disabled=!answer.text;c.style.opacity=answer.text?1:.5;document.getElementById('histCount').textContent=history.length+' 筆紀錄';const undo=document.getElementById('undoRandom');if(undo)undo.disabled=!undoState;}
@@ -615,7 +685,7 @@ function randomizeAccessories(){
   if(Object.keys(extras).every(k=>state.accessories[k]===last[k])){state.accessories.ear=rand(extras.ear.slice(1)).zh;}
 }
 function archiveSignature(s){
- const fields=['person','appearanceOverride','appearanceOverrideLang','face','fashionMode','mixMood','outfitCat','outfit','top','bottom','outer','colors','accessories','poseCat','pose','gesture','expression','gaze','frame','angle','sceneMode','realCat','realScene','simpleCat','simpleScene','bg1','bg2','lighting','photoMode','collageLayout','collageDecor','collageDecors','collageColor'];
+ const fields=['person','appearanceOverride','appearanceOverrideLang','face','fashionMode','mixMood','outfitCat','outfit','top','bottom','outer','colors','accessories','poseCat','pose','gesture','expression','gaze','frame','angle','sceneMode','realCat','realScene','simpleCat','simpleScene','bg1','bg2','lighting','photoMode','collageLayout','collageDecor','collageDecors','collageColor','collageSeed'];
  return JSON.stringify(fields.map(k=>s[k]));
 }
 function saveHistoryEntry(source){
@@ -629,7 +699,7 @@ function saveHistoryEntry(source){
  while(history.length>160){let ix=-1;for(let j=history.length-1;j>=0;j--){if(!history[j].favorite&&history[j].source!=='manual'){ix=j;break}}if(ix<0){ix=history.findLastIndex(h=>!h.favorite)}if(ix<0)ix=history.length-1;history.splice(ix,1)}
  update();toast(source==='manual'?'已收藏妳親手搭配的寫真 ♡':'已隨機搭配並收藏到歷史 ♡');
 }
-function randomWhole(){const mixed=randomOutfitForWhole();randomScenes('all');if(!mixed)randomizeAccessories();randomPhotography(false);saveHistoryEntry('random')}
+function randomWhole(){if(state.photoMode==='collage')state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;const mixed=randomOutfitForWhole();randomScenes('all');if(!mixed)randomizeAccessories();randomPhotography(false);saveHistoryEntry('random')}
 function randomOutfitForWhole(){if(state.fashionMode==='whole'){let gp=state.randomScope==='all'?rand(wardrobes):getGroup(wardrobes,state.outfitCat);let dr=rand(gp.items);for(let k=0;k<5&&dr.zh===state.outfit;k++){gp=state.randomScope==='all'?rand(wardrobes):gp;dr=rand(gp.items)}state.outfitCat=gp.id;state.outfit=dr.zh}else{intelligentMixRandom();return true}randomColorPalette();return false}
 
 function beginRandom(){undoState=copyJSON(state);save()}
@@ -654,7 +724,7 @@ case 'randomOutfit':beginRandom();randomOutfit(value);return;
 case 'poseCat':state.poseCat=value;state.pose=getGroup(poses,value).items[0].zh;break;
 case 'pose':state.pose=value;if(poseGestureSuggestions[value])state.gesture=poseGestureSuggestions[value];if(seatedPose(value)&&closeCrop(state.frame))state.frame='七分身';break;
 case 'frame':state.frame=value;if(seatedPose(state.pose)&&closeCrop(value))toast('坐姿推薦七分身或全身，避免裁掉身體 ♡');break;
-case 'randomPhoto':beginRandom();randomPhotography(value==='face');break;
+case 'randomPhoto':beginRandom();randomPhotography(value==='face');if(state.photoMode==='collage')state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;break;
 case 'sceneMode':state.sceneMode=value;break;
 case 'realCat':state.realCat=value;state.realScene=getGroup(realScenes,value).items[0].zh;break;
 case 'realScene':state.realScene=value;break;
@@ -664,6 +734,7 @@ case 'lighting':state.lighting=value;break;
 case 'randomScene':beginRandom();randomScenes(value);break;
 case 'photoMode':state.photoMode=value;break;
 case 'collageLayout':state.collageLayout=value;break;
+case 'reshuffleCollageFaces':state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;break;
 case 'collageDecor':state.collageDecor=value;break;
 case 'collageDecoCat':state.collageDecoCat=value;break;
 case 'collageDecoration':{
