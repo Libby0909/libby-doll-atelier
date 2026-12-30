@@ -284,23 +284,23 @@ const poseGestureSuggestions={ '雙手胸前愛心':'雙手胸前比心','頭頂
 // Handheld props are suppressed in the PROMPT, not deleted from the user's outfit selections.
 const HAND_POSE_FIXES={
  '雙手頭頂比心':{
-  en:'Both arms curve upward symmetrically to create ONE large, complete heart silhouette above the head. Both elbows extend outward, and the left and right fingertips meet at the top center of the heart. The entire outline, including both raised arms and both empty hands, is clearly visible. Both hands participate only in this overhead heart gesture.',
-  zh:'左右雙臂對稱舉到頭頂上方，手肘朝外彎出一個完整的大愛心輪廓；左右手的指尖在愛心頂端中央相接，雙臂、手肘與空著的雙手都清楚可見。兩隻手只用來完成頭頂大愛心手勢。'},
+  en:'Both empty arms are lifted high and symmetrically above the head to create ONE large, complete heart silhouette. The left and right elbows open outward evenly, and the left and right fingertips meet clearly at the top center of the heart. Both hands must participate in the SAME overhead heart, and neither hand may switch to touching the hat, touching the hair, touching the face, or making any other pose. The full overhead heart outline, including both arms, elbows, wrists, and both empty hands, must remain clearly visible inside the frame.',
+  zh:'左右雙臂空著且對稱高舉到頭頂上方，手肘平均向外展開，形成一個完整清楚的大愛心輪廓；左右手指尖在愛心頂端中央明確相接。兩隻手必須一起完成同一個頭頂大愛心，不可改成摸帽子、摸頭髮、碰臉或其他手勢。整個頭頂愛心輪廓必須完整入鏡，雙臂、手肘、手腕與空著的雙手都要清楚可見。'},
  '雙手胸前比心':{
-  en:'Both empty hands meet at the center of the chest, with the thumbs and fingers completing ONE clearly visible heart shape. Both hands participate only in this gesture.',
-  zh:'雙手在胸前正中央靠攏，以手指與拇指共同形成一個完整可見的愛心；兩手都空著，專心完成這個手勢。'},
+  en:'Both empty hands meet at the center of the chest and work together to complete ONE clear, fully visible heart shape. The left and right hands must stay together as one chest-level heart, and must not separate into two unrelated hand poses or drift toward the hair, hat, face, or accessories.',
+  zh:'雙手在胸前正中央靠攏，以手指與拇指共同形成一個完整清楚、完整可見的愛心。左右手必須一起完成同一個胸前愛心，不可分開做成不同手勢，也不可移去碰頭髮、帽子、臉部或配件。'},
  '雙手比愛心':{
-  en:'Both empty hands work together to form ONE clear heart shape in front of the upper body, with both hands visible, not two separate gestures.',
-  zh:'兩隻空著的手在上半身前方共同比出同一個完整愛心，清楚看得到左右手，不是各做各的手勢。'},
+  en:'Both empty hands work together in front of the upper body to form ONE complete and clearly visible heart shape. Both hands must be shown at the same time and must not split into separate unrelated gestures or touch the hair, hat, face, or accessories.',
+  zh:'兩隻空著的手在上半身前方共同完成同一個完整清楚的愛心，左右手必須同時可見，不可分開變成不同手勢，也不可去碰頭髮、帽子、臉部或配件。'},
  '單手指比心':{
-  en:'One clearly visible empty hand makes the small finger-heart sign by crossing its thumb and index finger; the finger-heart remains the unmistakable action.',
-  zh:'一隻空著的手以拇指與食指交疊，形成清楚可見的小小手指愛心。'},
+  en:'One clearly visible empty hand makes the small finger-heart sign by crossing its thumb and index finger. The finger-heart must remain the unmistakable action, and that hand must not be replaced by touching the hat, hair, face, or accessories.',
+  zh:'一隻空著的手以拇指與食指交疊，形成清楚可見的小小手指愛心。這隻手不可改成摸帽子、摸頭髮、碰臉或碰配件。'},
  '雙手指比心':{
-  en:'Each empty hand makes its own small finger-heart with the thumb and index finger, giving TWO visibly distinct finger-heart gestures.',
-  zh:'左右手各自以拇指與食指比出一個小愛心，兩隻空手各有一個清楚的小愛心。'},
+  en:'Each empty hand makes its own small finger-heart with the thumb and index finger, creating TWO clearly visible and distinct finger-heart gestures. Neither hand may switch to touching the hat, hair, face, or accessories.',
+  zh:'左右手各自以拇指與食指比出一個小愛心，形成兩個清楚可見、彼此分明的小愛心。兩隻手都不可改成摸帽子、頭髮、臉部或配件。'},
  '半顆愛心手勢':{
-  en:'One empty hand deliberately forms half of a heart in front of the body; keep its fingers and outline visible.',
-  zh:'用一隻空著的手在身前清楚比出半顆愛心，手指與輪廓須可見。'},
+  en:'One empty hand deliberately forms half of a heart in front of the body, with the fingers and outline clearly visible. That hand must not be replaced by touching the hat, hair, face, or accessories.',
+  zh:'用一隻空著的手在身前清楚比出半顆愛心，手指與輪廓須可見；這隻手不可改成摸帽子、頭髮、臉部或配件。'},
  '雙手比YA':{
   en:'Both empty hands make distinct V-shaped peace signs with the index and middle fingers extended, one on each side.',
   zh:'左右雙手各自伸出食指與中指，比出清楚的兩個 YA 手勢，雙手不拿物件。'},
@@ -317,8 +317,8 @@ const HAND_POSE_FIXES={
   en:'Both empty hands are raised in an open-palmed playful wave, with all fingers visible.',
   zh:'雙手空著抬起，掌心自然張開揮手，手指清楚可見。'},
  '指尖相碰小心心':{
-  en:'The fingertips of both hands meet to make one tiny, clearly shaped heart, with no object between the fingers.',
-  zh:'兩手指尖在身前輕觸形成小巧清楚的愛心，指尖之間不拿任何物件。'}
+  en:'The fingertips of both empty hands meet to make one tiny, clearly shaped heart. Both hands must remain visible, and neither hand may switch to touching the hair, hat, face, or accessories.',
+  zh:'兩手空著的指尖在身前輕觸，形成一個小巧清楚的愛心；左右手都要可見，且不可改成碰頭髮、帽子、臉部或配件。'}
 };
 const HAND_GESTURE_EMPTY=/雙手頭頂比心|雙手胸前比心|雙手比愛心|單手指比心|雙手指比心|半顆愛心手勢|雙手比YA|單手比YA|雙手捧臉|花朵托臉|貓咪爪手勢|雙手揮手|指尖相碰小心心|單手比讚|指尖戳臉頰/;
 function intendedGesture(s){return poseGestureSuggestions[s.pose]||s.gesture;}
@@ -353,7 +353,7 @@ function ensureHandPoseCompatibility(s){
  else if(!availableGesture(s.gesture,s.pose,s.sceneMode,s.realScene))s.gesture='自然垂放';
  if(clearHandsForGesture(s)&&s.gaze==='看向手中物品')s.gaze='看向鏡頭';
  // Only the big OVERHEAD heart needs extra space above the head. Never alter camera angle.
- if(intendedGesture(s)==='雙手頭頂比心'&&['臉部特寫','胸像'].includes(s.frame))s.frame='半身';
+ if(intendedGesture(s)==='雙手頭頂比心'&&['臉部特寫','胸像','半身'].includes(s.frame))s.frame='七分身';
 }
 
 const expressions=pairList('甜美閉口笑~sweet closed-lip smile|俏皮微笑~playful little smile|溫柔淺笑~gentle subtle smile|害羞微笑~delicate shy smile|笑眼彎彎~bright smiling eyes|清冷淡然~serene reserved expression|慵懶神情~languid relaxed expression|自信甜辣~confident captivating expression|無辜眼神~soft innocent look|微微嘟嘴~tiny playful pout|微揚嘴角~barely upturned lips|若有所思~thoughtful quiet expression|輕微驚喜~subtle delighted surprise|含蓄甜笑~demure sweet smile|安靜凝視~calm attentive expression|自然燦笑~bright natural smile|俏皮歪頭笑~playful head-tilted smile|夢幻柔情~dreamy affectionate gaze|高級冷感~sophisticated cool expression|自然放鬆~naturally relaxed expression|單眼俏皮眨眼~playful one-eye wink|眨單眼甜笑~sweet smile with one eye playfully closed|俏皮吐舌~playful tongue-out expression|輕鼓臉頰~gently puffed cheeks');
