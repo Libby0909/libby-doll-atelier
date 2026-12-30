@@ -758,5 +758,353 @@ document.getElementById('globalScope').addEventListener('click',()=>{state.rando
 document.getElementById('historyContent').addEventListener('click',e=>{if(e.target.closest('#clearHistory')){if(confirm('確定要清空所有搭配歷史嗎？')){history=[];activeHistory=null;save();renderHistory();renderOutput()}return}const b=e.target.closest('[data-hist]');if(!b)return;const id=Number(b.dataset.id),it=history.find(h=>h.id===id);if(!it)return;switch(b.dataset.hist){case 'favorite':it.favorite=!it.favorite;save();renderHistory();toast(it.favorite?'已加入愛心收藏，會排在前面 ♡':'已取消愛心收藏');return;case 'view':activeHistory=activeHistory===id?null:id;renderHistory();return;case 'apply':{const preservedLanguage=state.lang;state={...copyJSON(defaults),...copyJSON(it.snapshot),tab:'results',lang:preservedLanguage};delete state.paletteLock;const prompt=makePrompt(state,preservedLanguage);update();copy(prompt.text);return;}case 'delete':history=history.filter(h=>h.id!==id);if(activeHistory===id)activeHistory=null;save();renderHistory();renderOutput();return;case 'copyen':copy(makePrompt(it.snapshot,'en').text);return;case 'copyzh':copy(makePrompt(it.snapshot,'zh').text);return}});
 document.getElementById('promptToggle').addEventListener('click',e=>{const btn=e.target.closest('[data-lang]');if(!btn)return;state.lang=btn.dataset.lang;save();renderOutput()});
 document.getElementById('copyPrompt').addEventListener('click',()=>copy(makePrompt(state,state.lang).text));
+
+/* === Libby Doll Atelier photography prompt refinement patch === */
+const PHOTO_POSE_SPECS={
+ '自然微側身':{zh:'以站姿拍攝，身體微微側向一側形成三分之四角度，肩膀自然放鬆，下巴輕輕朝向鏡頭',en:'standing with the torso turned to a gentle three-quarter angle, the shoulders relaxed, and the chin softly angled toward the camera',frames:['半身','七分身','全身']},
+ '雙手背後站姿':{zh:'以站姿拍攝，雙肩打開，雙手在身後輕輕交握或自然相貼，胸口舒展',en:'standing upright with the shoulders open and both hands placed lightly behind the back, keeping the chest gently lifted',frames:['半身','七分身','全身']},
+ '單腳輕跨站姿':{zh:'站立時一腳自然向前輕跨半步，重心穩定，腿部線條舒展',en:'standing with one foot placed a half step forward, keeping the weight balanced and the leg line elongated',frames:['七分身','全身']},
+ '重心偏一側':{zh:'站立時把重心自然放在一側髖部，另一側腿微鬆，腰線自然呈現',en:'standing with the weight shifted onto one hip, leaving the opposite leg relaxed so the waistline appears natural and graceful',frames:['半身','七分身','全身']},
+ '輕踮腳尖':{zh:'站姿輕輕踮起腳尖，身體保持平衡，整體顯得輕盈',en:'standing while gently rising onto the toes, maintaining balance so the pose feels airy and light',frames:['七分身','全身']},
+ '站姿歪頭':{zh:'站姿放鬆，頭部微微側傾，肩膀自然下沉',en:'standing in a relaxed manner with the head tilted slightly to one side and the shoulders naturally lowered',frames:['胸像','半身','七分身']},
+ '俯身靠近鏡頭':{zh:'身體微微向前傾近鏡頭，肩頸放鬆，視線自然集中',en:'leaning the upper body slightly toward the camera while keeping the neck and shoulders relaxed and the gaze engaged',frames:['胸像','半身']},
+ '雙手交疊站姿':{zh:'站姿端正，雙手在身前自然交疊，手指輕鬆貼合',en:'standing neatly with both hands softly overlapped in front of the body and the fingers gently aligned',frames:['半身','七分身']},
+ '優雅側坐':{zh:'側身坐下，腰背挺直，雙腿自然往同一側延伸，坐姿優雅',en:'sitting sideways with the back upright and both legs extended gently toward the same side for an elegant seated silhouette',frames:['七分身','全身','環境遠景']},
+ '坐姿回眸':{zh:'坐姿下上半身略微轉開，再把頭轉回鏡頭方向，形成清楚回眸',en:'sitting with the upper body turned partly away before bringing the head back toward the camera for a clear over-the-shoulder glance',frames:['七分身','全身']},
+ '坐姿托腮':{zh:'自然坐下，一側手肘有支撐，單手輕托臉頰，整體柔和',en:'sitting naturally with one elbow supported and one hand lightly supporting the cheek for a soft seated portrait',frames:['半身','七分身']},
+ '雙腿交疊坐姿':{zh:'坐姿端正，雙腿自然交疊，膝蓋方向整齊，肩膀放鬆',en:'sitting upright with both legs gently crossed and the shoulders relaxed',frames:['七分身','全身']},
+ '微微前傾坐姿':{zh:'自然坐下並微微向前傾身，雙肩放鬆，姿態親近',en:'sitting down and leaning forward slightly with relaxed shoulders so the pose feels intimate and approachable',frames:['七分身','全身']},
+ '端正坐姿':{zh:'端正坐下，腰背挺直，雙肩平衡，姿態乾淨俐落',en:'sitting upright with a straight back, balanced shoulders, and a clean composed posture',frames:['七分身','全身']},
+ '盤腿隨性坐姿':{zh:'自然盤腿坐下，背部保持舒展，整體氛圍輕鬆可愛',en:'sitting casually with the legs crossed in front, while keeping the back comfortably elongated',frames:['七分身','全身','環境遠景']},
+ '坐姿側頭微笑':{zh:'坐姿穩定，頭部微微側傾並露出輕柔微笑',en:'sitting steadily with the head tilted slightly to one side and a soft smile appearing naturally',frames:['半身','七分身']},
+ '轉身回眸':{zh:'身體先向前移動或轉開，再回頭看向鏡頭，形成流暢回眸',en:'turning the body away and then looking back toward the camera to create a fluid over-the-shoulder moment',frames:['七分身','全身','環境遠景']},
+ '輕步行走':{zh:'以自然步伐輕輕行走，步態放鬆，裙擺或髮絲可帶有動態',en:'walking with a relaxed natural step, allowing the skirt or hair to show a little motion',frames:['七分身','全身','環境遠景']},
+ '行走中側頭':{zh:'行走過程中把頭輕輕轉向一側，身體仍保有前進感',en:'turning the head softly to one side while walking, while the body still keeps the feeling of forward movement',frames:['七分身','全身','環境遠景']},
+ '裙擺輕揚':{zh:'身體輕轉或輕步移動，讓裙擺自然揚起但保持優雅',en:'moving with a gentle turn or light step so the skirt lifts softly while remaining elegant',frames:['七分身','全身','環境遠景']},
+ '回頭淺笑':{zh:'身體略微轉開，回頭時露出輕淺笑意，神情自然',en:'turning the body slightly away and looking back with a small natural smile',frames:['半身','七分身','全身']},
+ '微風吹髮回眸':{zh:'回眸時髮絲有輕微飄動感，動作自然不僵硬',en:'looking back while the hair shows a subtle breeze, keeping the movement natural rather than stiff',frames:['半身','七分身','全身','環境遠景']},
+ '停下腳步':{zh:'像剛停下步伐一樣自然定格，身體仍保留些微動態',en:'pausing as if just stopping mid-step, preserving a trace of movement in the body',frames:['七分身','全身','環境遠景']},
+ '自然轉身':{zh:'順著身體方向自然轉身，不過度扭轉腰部',en:'turning the body naturally without over-twisting the waist',frames:['半身','七分身','全身']},
+ '輕靠牆面':{zh:'身體輕輕靠向牆面，肩背自然放鬆，不要完全癱靠',en:'leaning lightly toward a wall with the shoulders and back relaxed, without collapsing into the surface',frames:['半身','七分身','全身']},
+ '倚靠窗框':{zh:'一側肩膀或背部輕倚窗框，姿態自然舒展',en:'resting lightly against a window frame with one shoulder or the back, keeping the pose naturally elongated',frames:['半身','七分身','全身']},
+ '靠著欄杆':{zh:'自然靠近欄杆，一側手或前臂可輕貼欄杆，身體放鬆',en:'standing close to a railing with one hand or forearm lightly meeting the railing, while the body remains relaxed',frames:['半身','七分身','全身','環境遠景']},
+ '手肘輕靠桌面':{zh:'讓一側手肘輕放桌面作為支點，上半身維持自然線條',en:'placing one elbow lightly on a table as a support point while keeping the upper body line natural',frames:['半身','七分身']},
+ '倚靠沙發':{zh:'輕倚沙發靠背或扶手，身體帶有居家放鬆感',en:'leaning softly against the back or arm of a sofa so the pose feels relaxed and at ease',frames:['半身','七分身','全身']},
+ '近距離微側臉':{zh:'臉部接近鏡頭，臉轉為三分之二側角，五官完整清楚',en:'bringing the face closer to the camera and turning it into a gentle three-quarter angle so the facial features remain clear',frames:['臉部特寫','胸像','半身']},
+ '抬頭微笑':{zh:'下巴微微上抬，唇角帶笑，神情明亮',en:'lifting the chin slightly with a smile at the lips so the expression feels bright',frames:['胸像','半身']},
+ '低頭垂眸':{zh:'下巴輕收，眼神自然往下，五官仍保持可見',en:'lowering the chin softly and directing the eyes downward while keeping the facial features visible',frames:['胸像','半身']},
+ '雙手胸前愛心':{zh:'站姿或坐姿穩定，雙臂抬到胸前，左右手掌心相對，指尖在胸前交會形成明確愛心',en:'holding a steady standing or seated posture while lifting both arms to chest level, turning the palms inward, and bringing the fingertips together to form one clear heart in front of the chest',frames:['半身','七分身','全身'],forcedGesture:'雙手胸前比心'},
+ '頭頂大愛心':{zh:'直立站姿，雙臂向上抬起並向內彎曲，雙手在頭頂上方完整形成一個大愛心',en:'standing upright while lifting both arms overhead and curving them inward so both hands form one complete oversized heart above the head',frames:['七分身','全身','環境遠景'],forcedGesture:'雙手頭頂比心'},
+ '單手指比心回眸':{zh:'身體轉出回眸角度，用單手在臉側或肩側比出小指愛心，另一手自然放鬆',en:'turning the body into a look-back angle while making a tiny finger heart with one hand near the cheek or shoulder and keeping the other arm relaxed',frames:['胸像','半身','七分身'],forcedGesture:'單手指比心'},
+ '雙手小愛心微笑':{zh:'雙手同時在胸前或肩側做出小小指愛心，笑容清楚可見',en:'forming two small finger hearts with both hands near the chest or shoulders so the smile remains clearly visible',frames:['胸像','半身','七分身'],forcedGesture:'雙手指比心'},
+ '雙手花朵托臉':{zh:'雙手掌心向上或微向外打開，對稱放在下巴兩側，像花瓣般托住臉部',en:'opening both palms upward or slightly outward and placing them symmetrically beneath both sides of the chin like flower petals framing the face',frames:['胸像','半身'],forcedGesture:'花朵托臉'},
+ '雙手比YA俏皮站姿':{zh:'站姿俏皮放鬆，雙手各自比出YA手勢並抬到臉側附近',en:'standing in a playful relaxed manner and raising both hands near the face, each forming a peace sign',frames:['胸像','半身','七分身'],forcedGesture:'雙手比YA'},
+ '貓咪爪可愛姿勢':{zh:'雙手抬到臉頰旁，手腕向內微彎，手指自然收攏成可愛貓爪姿勢',en:'raising both hands beside the cheeks, bending the wrists inward slightly, and curling the fingers softly into a cute kitten-paw pose',frames:['胸像','半身','七分身'],forcedGesture:'貓咪爪手勢'},
+ '坐姿雙手比心':{zh:'保持坐姿穩定，雙手在胸前清楚比出愛心，身體不被裁切過多',en:'remaining steadily seated while clearly forming a heart with both hands in front of the chest, without cropping away too much of the seated body',frames:['七分身','全身'],forcedGesture:'雙手比愛心'}
+};
+
+const PHOTO_GESTURE_SPECS={
+ '自然垂放':{zh:'雙臂自然垂在身體兩側，手指放鬆微彎',en:'both arms resting naturally at the sides, with the fingers relaxed and softly curved',empty:true},
+ '輕撥髮絲':{zh:'用一隻手指尖輕輕撥開臉側或肩前的一縷髮絲，另一手自然放鬆',en:'using the fingertips of one hand to lightly adjust a loose lock of hair beside the face or over the shoulder, while the other arm stays relaxed',single:true,empty:true},
+ '輕碰耳側':{zh:'一手指尖輕觸耳側或耳後髮絲，動作輕柔',en:'lightly touching the hair near one ear with the fingertips of one hand',single:true,empty:true},
+ '單手扶腰':{zh:'一隻手自然放在腰側，手肘微彎，另一手放鬆垂落',en:'placing one hand naturally at the waist with the elbow softly bent, while the other arm stays relaxed',single:true,empty:true},
+ '雙手背後':{zh:'雙手在身後輕輕相貼或交握，不要出現在身前',en:'keeping both hands behind the back, either lightly touching or loosely clasped, without bringing them in front of the body',two:true,empty:true},
+ '雙手交握':{zh:'雙手在身前輕輕交握，手指自然相貼，不握拳',en:'lightly clasping both hands together in front of the body with the fingers resting naturally rather than clenched',two:true,empty:true},
+ '單手托腮':{zh:'一手掌心或指節輕托一側臉頰，另一手自然放鬆',en:'supporting one side of the face lightly with one hand, while the other arm remains relaxed',single:true,empty:true},
+ '指尖輕碰臉頰':{zh:'一隻手的指尖輕輕碰觸一側臉頰，力度很輕',en:'lightly touching one cheek with the fingertips of one hand',single:true,empty:true},
+ '輕觸鎖骨':{zh:'一手指尖落在鎖骨附近，動作細緻柔和',en:'resting the fingertips of one hand lightly near the collarbone',single:true,empty:true},
+ '輕碰項鍊':{zh:'一手指尖輕觸項鍊吊墜或鍊條，另一手自然放鬆',en:'lightly touching the necklace chain or pendant with the fingertips of one hand while the other arm stays relaxed',single:true,needsNeck:true,empty:true},
+ '整理衣領':{zh:'用一隻手輕輕整理領口或肩帶，另一手自然放鬆',en:'gently adjusting the collar or strap with one hand while the other arm remains relaxed',single:true,empty:true},
+ '輕拉袖口':{zh:'用一隻手輕輕拉整另一側袖口，動作自然',en:'using one hand to gently neaten the opposite sleeve cuff',single:true,empty:true},
+ '輕提裙擺':{zh:'用一隻手指尖輕提一側裙擺或裙角，幅度小而優雅',en:'using one hand to lift one side of the skirt hem delicately and only slightly',single:true,needsSkirt:true,empty:true},
+ '輕扶帽沿':{zh:'用一隻手輕扶帽沿外側，手指自然展開',en:'placing one hand lightly on the outer edge of the hat brim with the fingers naturally extended',single:true,needsHat:true,empty:true},
+ '扶著欄杆':{zh:'一隻手自然扶著欄杆上緣，手腕放鬆',en:'resting one hand naturally on the top edge of a railing with a relaxed wrist',single:true,needsRailing:true,empty:true},
+ '指尖停在唇邊':{zh:'一手指尖輕停在唇邊附近，不遮住整個嘴唇',en:'holding the fingertips of one hand softly near the lips without covering the mouth',single:true,empty:true},
+ '輕握髮尾':{zh:'一隻手輕握一束髮尾，手勢自然',en:'lightly holding one loose section of hair near the ends with one hand',single:true,empty:true},
+ '雙手放腿上':{zh:'雙手平穩放在大腿或膝上，手指自然伸展',en:'resting both hands steadily on the thighs or knees with the fingers naturally extended',two:true,seated:true,empty:true},
+ '手撐身側':{zh:'一手放在身體側後方作為支撐，另一手自然放鬆',en:'placing one hand beside or slightly behind the body as a support while the other arm remains relaxed',single:true,seated:true,empty:true},
+ '雙臂自然交疊':{zh:'雙臂在身前自然交疊，肩膀維持放鬆',en:'crossing both arms softly in front of the body while keeping the shoulders relaxed',two:true,empty:true},
+ '抬手遮陽':{zh:'抬起一隻手置於額前上方，像在輕遮陽光，另一手放鬆',en:'raising one hand above the forehead as if gently shading the eyes from light, while the other arm stays relaxed',single:true,empty:true},
+ '輕握服裝緞帶':{zh:'用一隻手輕握衣服上的緞帶或綁帶，另一手自然放鬆',en:'lightly holding a garment ribbon or tie with one hand while the other arm remains relaxed',single:true,empty:true},
+ '雙手比愛心':{zh:'雙臂抬到胸前，兩手共同比出一個完整愛心，指尖清楚相接',en:'lifting both arms to chest height and using both hands together to create one complete heart shape with the fingertips clearly meeting',two:true,empty:true,frames:['半身','七分身','全身']},
+ '雙手胸前比心':{zh:'把雙手抬到胸前中央，左右手掌心相對，指尖交會形成一個清楚愛心',en:'bringing both hands to the center of the chest, turning the palms inward, and joining the fingertips to form one clear heart shape',two:true,empty:true,frames:['半身','七分身','全身']},
+ '雙手頭頂比心':{zh:'雙臂向上抬起，雙手在頭頂上方完整連成大愛心，手指清楚可見',en:'lifting both arms overhead and joining the hands above the head to form one complete oversized heart, with the fingers clearly visible',two:true,empty:true,frames:['七分身','全身','環境遠景'],headroom:true},
+ '單手指比心':{zh:'用單手在臉側或肩側做出小巧的指愛心，另一手保持放鬆',en:'making a tiny finger-heart gesture with one hand beside the face or shoulder while keeping the other arm relaxed',single:true,empty:true,frames:['胸像','半身','七分身']},
+ '雙手指比心':{zh:'雙手各自做出一個小指愛心，對稱地放在胸前或肩側',en:'forming a small finger heart with each hand and placing them symmetrically near the chest or shoulders',two:true,empty:true,frames:['胸像','半身','七分身']},
+ '半顆愛心手勢':{zh:'用單手做出半顆愛心形狀，放在臉側或胸前一側',en:'forming half of a heart shape with one hand near one side of the face or chest',single:true,empty:true,frames:['胸像','半身','七分身']},
+ '雙手比YA':{zh:'雙手各自比出YA手勢並抬到臉側或肩側，左右手清楚可見',en:'forming a peace sign with each hand and raising both hands near the face or shoulders so both remain clearly visible',two:true,empty:true,frames:['胸像','半身','七分身']},
+ '單手比YA':{zh:'用單手在臉旁或肩旁比出YA手勢，另一手自然放鬆',en:'forming one peace sign with a single hand near the face or shoulder while the other arm stays relaxed',single:true,empty:true,frames:['胸像','半身','七分身']},
+ '貓咪爪手勢':{zh:'雙手抬到臉頰兩側，手腕向內彎，手指微彎成小貓爪',en:'raising both hands beside the cheeks, bending the wrists inward, and curling the fingers gently into little kitten paws',two:true,empty:true,frames:['胸像','半身','七分身']},
+ '雙手捧臉':{zh:'雙手掌心或手指輕托臉頰兩側，動作對稱',en:'lightly cupping both sides of the face with both hands in a symmetrical way',two:true,empty:true,frames:['胸像','半身']},
+ '花朵托臉':{zh:'雙手掌心向上打開，對稱放在下巴兩側，像花瓣一樣框住臉部',en:'opening both palms upward and placing them symmetrically beneath both sides of the chin like flower petals framing the face',two:true,empty:true,frames:['胸像','半身']},
+ '單手比讚':{zh:'用單手做出比讚手勢，拇指清楚朝上，另一手自然放鬆',en:'making a clear thumbs-up with one hand while the other arm stays relaxed',single:true,empty:true,frames:['胸像','半身','七分身']},
+ '雙手揮手':{zh:'雙手抬起並向鏡頭方向揮手，手指自然張開',en:'raising both hands and waving toward the camera with the fingers naturally spread',two:true,empty:true,frames:['胸像','半身','七分身']},
+ '指尖戳臉頰':{zh:'用一隻手的指尖輕戳臉頰，動作可愛但不誇張',en:'gently poking one cheek with a fingertip in a cute but restrained way',single:true,empty:true,frames:['胸像','半身']},
+ '指尖相碰小心心':{zh:'雙手在胸前或下巴下方，用左右手指尖相碰形成小小愛心',en:'bringing the fingertips of both hands together in front of the chest or beneath the chin to create a tiny heart shape',two:true,empty:true,frames:['胸像','半身']}
+};
+
+const PHOTO_EXPRESSION_SPECS={
+ '甜美閉口笑':{zh:'嘴唇自然閉合，嘴角柔和上揚，不露齒，眼神溫柔',en:'the lips gently closed, the corners of the mouth softly lifted, no teeth showing, and the eyes looking warm',gazes:['看向鏡頭','看向一旁','視線向下微笑']},
+ '俏皮微笑':{zh:'嘴角上揚更明顯，神情俏皮，雙眼有精神',en:'a playful smile with more clearly lifted mouth corners and lively eyes',gazes:['看向鏡頭','看向一旁','抬眼凝視']},
+ '溫柔淺笑':{zh:'嘴角帶著很淡的微笑，神情平靜溫和',en:'a very light smile with a calm and gentle mood',gazes:['看向鏡頭','看向一旁','視線向下微笑','低頭垂眸']},
+ '害羞微笑':{zh:'閉口微笑並帶有害羞感，臉部氣質柔軟',en:'a shy closed-mouth smile with a tender timid feeling',gazes:['低頭垂眸','視線向下微笑','看向一旁']},
+ '笑眼彎彎':{zh:'嘴角上揚、眼尾也跟著彎起來，笑意清楚',en:'a clear smile that also lifts the eyes into a smiling crescent shape',gazes:['看向鏡頭','看向一旁']},
+ '清冷淡然':{zh:'嘴型平靜收斂，眼神淡然，不刻意微笑',en:'a composed restrained mouth shape with a cool serene gaze and little overt smiling',gazes:['看向鏡頭','看向遠方','看向一旁']},
+ '慵懶神情':{zh:'嘴角鬆弛微揚，眼神放鬆，帶有慵懶感',en:'the mouth relaxed with a faint lift at the corners and a languid unhurried gaze',gazes:['看向一旁','看向遠方','低頭垂眸']},
+ '自信甜辣':{zh:'微笑帶有自信感，眼神直接而有魅力',en:'a confident captivating expression with a subtly assertive smile and a direct gaze',gazes:['看向鏡頭','回眸看鏡頭','抬眼凝視']},
+ '無辜眼神':{zh:'眼睛微微睜大，嘴型柔和，帶有無辜感',en:'slightly widened eyes and a soft mouth shape that create an innocent look',gazes:['看向鏡頭','抬眼凝視','看向一旁']},
+ '微微嘟嘴':{zh:'嘴唇輕輕往前嘟起成小巧嘟嘴，神情可愛',en:'the lips softly pursed into a small pout for a cute expression',gazes:['看向鏡頭','看向一旁','抬眼凝視']},
+ '微揚嘴角':{zh:'只有一點點笑意停在嘴角，表情克制',en:'only a hint of a smile held at the corners of the mouth',gazes:['看向鏡頭','看向一旁','看向遠方']},
+ '若有所思':{zh:'嘴型自然放鬆，神情安靜，好像正在思考',en:'the mouth relaxed with a quiet thoughtful mood, as if lost in thought',gazes:['看向遠方','低頭垂眸','看向一旁']},
+ '輕微驚喜':{zh:'雙眼稍微睜大，嘴唇可微微分開，帶著驚喜',en:'slightly widened eyes with the lips just a little parted, conveying a gentle sense of surprise',gazes:['看向鏡頭','看向一旁']},
+ '含蓄甜笑':{zh:'帶有分寸感的甜笑，笑意不誇張',en:'a sweet but restrained smile that feels demure rather than broad',gazes:['看向鏡頭','視線向下微笑','看向一旁']},
+ '安靜凝視':{zh:'嘴型平靜，眼神專注凝視，不刻意笑',en:'a still mouth shape with a calm attentive stare and minimal smiling',gazes:['看向鏡頭','看向遠方','抬眼凝視']},
+ '自然燦笑':{zh:'笑容自然明亮，嘴巴可以微開，但不要誇張大笑',en:'a bright natural smile that may part the lips slightly without becoming an exaggerated laugh',gazes:['看向鏡頭','看向一旁']},
+ '俏皮歪頭笑':{zh:'頭部微歪，嘴角帶著俏皮笑意',en:'a playful smile accompanied by a slight head tilt',gazes:['看向鏡頭','看向一旁']},
+ '夢幻柔情':{zh:'眼神帶有柔情與夢幻感，笑意淡淡',en:'a dreamy affectionate gaze with a very soft smile',gazes:['看向鏡頭','看向遠方','視線向下微笑']},
+ '高級冷感':{zh:'五官表情收斂，嘴型偏平直，呈現高級冷感',en:'a refined cool-toned expression with a restrained mouth shape and understated emotion',gazes:['看向鏡頭','看向遠方','看向一旁']},
+ '自然放鬆':{zh:'五官放鬆，嘴型自然，整體看起來舒服不緊繃',en:'fully relaxed facial features and a natural mouth shape for an easygoing look',gazes:['看向鏡頭','看向一旁','低頭垂眸']},
+ '單眼俏皮眨眼':{zh:'其中一眼清楚眨起，另一眼保持有神，嘴角帶俏皮笑',en:'one eye clearly winking while the other eye remains bright, with a playful smile at the lips',gazes:['看向鏡頭','看向一旁']},
+ '眨單眼甜笑':{zh:'單眼眨起並露出甜甜微笑，表情可愛',en:'one eye playfully closed with a sweet smile',gazes:['看向鏡頭','看向一旁']},
+ '俏皮吐舌':{zh:'微微吐出一點舌尖，嘴角帶笑，呈現俏皮感',en:'showing a tiny playful peek of the tongue with a smiling mouth',gazes:['看向鏡頭','看向一旁']},
+ '輕鼓臉頰':{zh:'雙唇輕閉，臉頰微微鼓起，神情可愛',en:'keeping the lips gently closed while puffing the cheeks slightly for a cute effect',gazes:['看向鏡頭','看向一旁']}
+};
+
+const PHOTO_GAZE_SPECS={
+ '看向鏡頭':{zh:'視線直接看向鏡頭，眼神對焦明確',en:'looking directly into the camera with a clear point of focus'},
+ '看向一旁':{zh:'視線偏向鏡頭旁的一側，不要直視鏡頭',en:'looking slightly to one side of the camera rather than directly into it'},
+ '低頭垂眸':{zh:'下巴輕收，眼神自然往下落',en:'lowering the chin softly and letting the eyes fall downward naturally'},
+ '抬眼凝視':{zh:'頭部可略低，眼睛從下往上抬起凝視',en:'keeping the head a little lower while lifting the eyes upward in a focused gaze'},
+ '回眸看鏡頭':{zh:'在回頭的動作裡把視線帶回鏡頭',en:'bringing the gaze back toward the camera during a look-back moment'},
+ '望向窗外':{zh:'把視線投向窗外或遠處光線方向',en:'directing the gaze toward a window or another distant light source'},
+ '看向手中物品':{zh:'眼神落在手中的物品上，而不是看鏡頭',en:'looking at the item held in the hand instead of at the camera'},
+ '看向遠方':{zh:'視線延伸到遠處，不聚焦鏡頭',en:'sending the gaze into the distance rather than focusing on the camera'},
+ '輕閉雙眼':{zh:'雙眼自然閉起，眼周保持放鬆',en:'closing both eyes gently while keeping the eye area relaxed'},
+ '視線向下微笑':{zh:'一邊輕輕微笑，一邊把視線向下放',en:'smiling softly while directing the gaze downward'}
+};
+
+const PHOTO_FRAME_SPECS={
+ '臉部特寫':{zh:'以臉部特寫呈現，保留完整額頭、下巴與部分肩線',en:'use a tight facial close-up that keeps the full forehead, chin, and a hint of the shoulder line visible'},
+ '胸像':{zh:'以胸像構圖呈現，從胸口以上清楚顯示臉、肩與手勢',en:'use a bust portrait framing from around the chest upward so the face, shoulders, and any hand gesture remain clearly visible'},
+ '半身':{zh:'以半身構圖呈現，保留腰部以上與手部位置',en:'use a waist-up composition that keeps the torso above the waist and the hand placement fully visible'},
+ '七分身':{zh:'以七分身構圖呈現，從大腿附近到頭頂完整入鏡',en:'use a three-quarter-length composition that keeps the subject fully visible from around the thighs to the top of the head'},
+ '全身':{zh:'以全身構圖呈現，頭到腳完整入鏡',en:'use a full-body composition that keeps the entire body from head to toe inside the frame'},
+ '環境遠景':{zh:'以環境遠景呈現，人物完整入鏡並保留較多場景',en:'use a wide environmental composition that keeps the full figure visible while preserving more of the surrounding setting'}
+};
+
+const PHOTO_ANGLE_SPECS={
+ '自然平視':{zh:'使用自然平視角度，鏡頭高度接近眼睛或略低於眼睛',en:'use a natural eye-level angle, with the camera placed around eye height or just slightly lower'},
+ '輕微俯拍':{zh:'使用輕微俯拍，角度只需稍高，不要誇張壓縮四肢',en:'use a slightly elevated angle only, avoiding an excessive downward tilt that compresses the limbs'},
+ '輕微仰拍':{zh:'使用輕微仰拍，角度要克制，避免誇張變形',en:'use only a subtle low angle, keeping it restrained to avoid distortion'},
+ '側面視角':{zh:'鏡頭從側面或偏側面拍攝，讓臉部輪廓清楚',en:'photograph from the side or near-side profile so the facial contour remains clear'},
+ '三分之二視角':{zh:'使用三分之二視角，讓臉與身體有自然立體感',en:'use a three-quarter camera perspective so the face and body keep a natural sense of dimension'}
+};
+
+function photoPoseSpec(name){return PHOTO_POSE_SPECS[name]||{zh:`她呈現${name}的姿態，身體線條自然放鬆`,en:`she adopts the pose ${name} with a natural relaxed body line`,frames:['半身','七分身','全身']}}
+function photoGestureSpec(name){return PHOTO_GESTURE_SPECS[name]||{zh:`手部動作為${name}`,en:`the hand action is ${name}`,empty:true}}
+function photoExpressionSpec(name){return PHOTO_EXPRESSION_SPECS[name]||{zh:`表情為${name}`,en:`the expression is ${name}`,gazes:gazes.map(x=>x.zh)}}
+function photoGazeSpec(name){return PHOTO_GAZE_SPECS[name]||{zh:`視線呈現${name}`,en:`the gaze direction is ${name}`}}
+function photoFrameSpec(name){return PHOTO_FRAME_SPECS[name]||{zh:`採用${name}構圖`,en:`use ${name} framing`}}
+function photoAngleSpec(name){return PHOTO_ANGLE_SPECS[name]||{zh:`採用${name}`,en:`use ${name}`}}
+function hasSelectedHandheld(s=state){return ((s.accessories||{}).more||'')==='迷你手提包'}
+function isTwoHandedAction(pose,gesture){return !!(photoGestureSpec(gesture).two||/雙手|花朵托臉|雙臂自然交疊|貓咪爪/.test(gesture)||/雙手|頭頂大愛心|花朵托臉|貓咪爪/.test(pose))}
+function poseRequiresForcedGesture(pose){return photoPoseSpec(pose).forcedGesture||poseGestureSuggestions[pose]||''}
+function compatibleFramesForPoseGesture(pose,gesture){
+ let pool=(photoPoseSpec(pose).frames||frames.map(f=>f.zh)).slice();
+ const gFrames=photoGestureSpec(gesture).frames;
+ if(Array.isArray(gFrames)&&gFrames.length)pool=pool.filter(x=>gFrames.includes(x));
+ if(!pool.length)pool=(gFrames&&gFrames.length?gFrames:(photoPoseSpec(pose).frames||frames.map(f=>f.zh))).slice();
+ return [...new Set(pool)];
+}
+function compatibleAnglesFor(pose,frame){
+ let pool=angles.map(x=>x.zh);
+ if(frame==='臉部特寫')pool=pool.filter(x=>x!=='輕微仰拍');
+ if(/頭頂大愛心|雙手頭頂比心/.test(pose))pool=pool.filter(x=>x!=='側面視角');
+ if(seatedPose(pose)&&frame==='全身')pool=pool.filter(x=>x!=='輕微仰拍');
+ if(/近距離微側臉|低頭垂眸|抬頭微笑/.test(pose))pool=pool.filter(x=>x!=='環境遠景');
+ return pool.length?pool:angles.map(x=>x.zh);
+}
+function allowedGazesForExpression(expression,s=state){
+ let pool=(photoExpressionSpec(expression).gazes||gazes.map(x=>x.zh)).slice();
+ if(/單眼|眨眼/.test(expression))pool=pool.filter(x=>x!=='輕閉雙眼');
+ if(/驚喜/.test(expression))pool=pool.filter(x=>x!=='輕閉雙眼'&&x!=='低頭垂眸');
+ if(hasSelectedHandheld(s)){
+  if(!pool.includes('看向手中物品'))pool.push('看向手中物品');
+ }else{
+  pool=pool.filter(x=>x!=='看向手中物品');
+ }
+ if(/雙手頭頂比心|頭頂大愛心/.test(s.gesture)||/頭頂大愛心/.test(s.pose))pool=pool.filter(x=>x!=='看向手中物品');
+ return pool.length?pool:gazes.map(x=>x.zh).filter(x=>x!=='看向手中物品');
+}
+function availableGesture(g,pose=state.pose,sceneMode=state.sceneMode,scene=state.realScene,frame=state.frame,accessories=state.accessories){
+ const forced=poseRequiresForcedGesture(pose);if(forced)return g===forced;
+ const spec=photoGestureSpec(g);
+ if(spec.seated&&!seatedPose(pose))return false;
+ if(spec.needsSkirt&&!hasSkirt())return false;
+ if(spec.needsHat&&!(accessories.head||'').includes('帽'))return false;
+ if(spec.needsNeck&&(accessories.neck||'')==='不搭配')return false;
+ if(spec.needsRailing&&(sceneMode!=='real'||!/天台|觀景台|露台|河畔|古堡|海邊|屋頂|碼頭|陽台/.test(scene||'')))return false;
+ if(g==='雙手放腿上'&&!seatedPose(pose))return false;
+ if(g==='手撐身側'&&!seatedPose(pose)&&!/倚靠沙發/.test(pose))return false;
+ if(/行走|輕步|停下腳步|轉身/.test(pose)&&spec.two&&/花朵托臉|雙手捧臉|雙手頭頂比心|雙手比愛心|雙手胸前比心/.test(g))return false;
+ if(/俯身靠近鏡頭|近距離微側臉|低頭垂眸|抬頭微笑/.test(pose)&&g==='扶著欄杆')return false;
+ if(/靠著欄杆/.test(pose)&&g==='手撐身側')return false;
+ if(seatedPose(pose)&&closeCrop(frame)&&spec.two&&/雙手頭頂比心/.test(g))return false;
+ if(hasSelectedHandheld({accessories})&&spec.two)return false;
+ return true;
+}
+function poseIsAppropriate(item,sceneMode=state.sceneMode,scene=state.realScene){
+ const zh=item.zh||item;
+ if(seatedPose(zh)){
+  if(sceneMode==='simple')return false;
+  if(!/咖啡|餐|茶|公寓|臥室|沙發|書房|鋼琴房|畫室|閣樓|飯店|歌劇院|圖書館|電影院|列車|溫泉|甜點|冰淇淋|書店|莊園|精品|露台|陽台|花房|溫室|庭院|花園|水族館|美術館|更衣室|客廳|窗邊|床邊/.test(scene||''))return false;
+ }
+ if(sceneMode==='simple'&&/靠著欄杆|倚靠窗框|倚靠沙發|手肘輕靠桌面/.test(zh))return false;
+ if(/靠著欄杆/.test(zh)&&!/天台|觀景台|露台|河畔|古堡|海邊|碼頭|陽台|屋頂/.test(scene||''))return false;
+ return true;
+}
+function correctGaze(exp,gaze,s=state){
+ if(/單眼|眨眼/.test(exp)&&gaze==='輕閉雙眼')return false;
+ if(/驚喜/.test(exp)&&gaze==='輕閉雙眼')return false;
+ if(gaze==='看向手中物品'&&!hasSelectedHandheld(s))return false;
+ return allowedGazesForExpression(exp,s).includes(gaze);
+}
+function resolvePhotoState(input,lang='zh'){
+ const snap=copyJSON(input);if(!snap.accessories)snap.accessories=copyJSON(defaults.accessories);
+ const warnings=[];
+ const forced=poseRequiresForcedGesture(snap.pose);
+ if(forced&&snap.gesture!==forced){snap.gesture=forced;warnings.push(lang==='en'?'The pose uses its matching two-hand gesture for clarity.':'此姿勢已套用對應手勢，避免姿勢描述不精確。');}
+ if(!poseIsAppropriate({zh:snap.pose},snap.sceneMode,snap.realScene))warnings.push(lang==='en'?'The selected pose works best in another setting.':'目前姿勢與場景不完全相容，建議搭配更合適的場景。');
+ if(!availableGesture(snap.gesture,snap.pose,snap.sceneMode,snap.realScene,snap.frame,snap.accessories)){
+  const pool=gestures.filter(x=>availableGesture(x.zh,snap.pose,snap.sceneMode,snap.realScene,snap.frame,snap.accessories));
+  if(pool.length){snap.gesture=pool[0].zh;warnings.push(lang==='en'?'The hand action was adjusted to stay compatible with the pose and accessories.':'已自動調整手部動作，使其與姿勢和配件相容。');}
+ }
+ const allowedFrames=compatibleFramesForPoseGesture(snap.pose,snap.gesture);
+ if(!allowedFrames.includes(snap.frame)){
+  snap.frame=allowedFrames[0];
+  warnings.push(lang==='en'?'The composition was adjusted so the full pose and hand action remain visible.':'已自動調整構圖，讓姿勢與手部動作完整清楚。');
+ }
+ const anglePool=compatibleAnglesFor(snap.pose,snap.frame);
+ if(!anglePool.includes(snap.angle))snap.angle=anglePool[0];
+ if(isTwoHandedAction(snap.pose,snap.gesture)&&hasSelectedHandheld(snap)){
+  snap.accessories.more='不搭配';
+  warnings.push(lang==='en'?'The handbag was removed from the prompt so both hands remain free for the selected pose.':'已在提示詞中移除手提包，保留雙手完成指定姿勢。');
+ }
+ if(!correctGaze(snap.expression,snap.gaze,snap)){
+  const gazePool=allowedGazesForExpression(snap.expression,snap);
+  snap.gaze=(gazePool[0]||'看向鏡頭');
+  warnings.push(lang==='en'?'The gaze was adjusted to better match the expression and hand action.':'已調整視線方向，使其更符合表情與動作。');
+ }
+ return {state:snap,warnings};
+}
+function buildAccessoryInstruction(s,lang){
+ const items=accessoriesDisplay(s,lang);const handheld=((s.accessories||{}).more||'')==='迷你手提包';
+ if(lang==='en'){
+  const base=items.length?`The accessories are ${items.join(', ')}.`:'No extra accessory is added beyond the outfit itself.';
+  if(handheld)return base+' If a mini handbag is present, it should be carried lightly in the free hand only and must never interfere with the chosen gesture.';
+  return base+' Keep both hands empty unless the selected gesture itself requires contact with hair, clothing, or jewelry. Do not invent a handbag, phone, cup, or any unrelated handheld prop.';
+ }
+ const base=items.length?`配件包含${items.join('、')}。`:'除了服裝本身外，不額外加入其他配件。';
+ if(handheld)return base+' 若有迷你手提包，只能由空出的那隻手輕鬆拿著，不能影響指定手勢。';
+ return base+' 雙手保持空手，除非指定動作本身需要碰觸頭髮、衣領或飾品；不要自行加入包包、手機、杯子或其他手持物。';
+}
+function makeBasePrompt(s,lang){
+ const resolved=resolvePhotoState(s,lang),rs=resolved.state;const a=getAppearance(rs,lang);if(a.warning)return{text:'',warning:a.warning};
+ const cloth=outfitDisplay(rs,lang),poseSpec=photoPoseSpec(rs.pose),gestureSpec=photoGestureSpec(rs.gesture),expressionSpec=photoExpressionSpec(rs.expression),gazeSpec=photoGazeSpec(rs.gaze),frameSpec=photoFrameSpec(rs.frame),angleSpec=photoAngleSpec(rs.angle),place=getSetting(rs,lang),lighting=findZh(lightings,rs.lighting),face=getFaceStyle(rs,lang);
+ let warn=resolved.warnings.join(' ');
+ const accessoryText=buildAccessoryInstruction(rs,lang);
+ if(lang==='en'){
+  const facialLead=`Her facial expression shows ${expressionSpec.en}, while she is ${gazeSpec.en}. Make the mouth shape, eye openness, smile strength, and gaze direction visibly distinct rather than generic.`;
+  const bodyLead=`The body direction is precise: she is ${poseSpec.en}. The hand action is ${gestureSpec.en}. Keep the arm positions, wrist angles, finger placement, and left-versus-right-hand roles readable and intentional.`;
+  const compositionHeadroom=(photoGestureSpec(rs.gesture).headroom||/頭頂大愛心/.test(rs.pose))?' Leave generous headroom above the head so the entire raised-arm shape remains fully visible.':'';
+  const compositionLead=`${frameSpec.en}, and ${angleSpec.en}. Ensure the composition remains compatible with the pose, preserving the full hands, forearms, and body silhouette that the action requires.${compositionHeadroom}`;
+  const seatedLine=seatedPose(rs.pose)?' Because this is a seated pose, keep enough of the chair, lap, skirt line, and lower body visible so the seated posture reads clearly.':'';
+  return {text:`An original fashion portrait concept with the polished atmosphere of a Korean editorial and the charm of an exquisite collectible doll. The subject is an adult woman${a.text?` with ${a.text}`:' with a distinctive, delicately styled appearance'}. The portrait is built around ${face}.
+
+${facialLead} The eyes should show clean iris detail and catchlights, the nose should remain refined, the jawline softly balanced, and the lips softly glossy with nuanced natural shadows. Her proportions should look elegant and lifelike, with a clearly defined waist and naturally balanced curves.
+
+The styling features ${cloth}${rs.fashionMode==='mix'&&rs.mixMood?', curated with '+((SMART_MIX_STYLES.find(x=>x.zh===rs.mixMood)||{}).en||'harmonious styling'):''}, finished thoughtfully in ${rs.colors[0]}, ${rs.colors[1]}, and ${rs.colors[2]}. ${accessoryText} Fine garment construction, tactile fabric texture, and graceful tailoring should all remain clear.
+
+${bodyLead} ${compositionLead}${seatedLine} The backdrop is ${place}, shaped by ${lighting.en}. Keep the hands anatomically natural and avoid invented props or contradictory limb actions. Preserve soft depth separation, clean hair highlights, and a polished photographic finish.`,warning:warn};
+ }
+ const facialLead=`她的臉部表情要呈現${expressionSpec.zh}，並且${gazeSpec.zh}。請把嘴型、眼睛開合程度、笑意強弱與視線方向描述得明確，不要變成模糊通用表情。`;
+ const bodyLead=`姿勢要具體呈現：她${poseSpec.zh}。手部動作則是${gestureSpec.zh}。請清楚呈現左右手、手臂、手腕與手指的位置，不要讓手勢含糊。`;
+ const compositionHeadroom=(photoGestureSpec(rs.gesture).headroom||/頭頂大愛心/.test(rs.pose))?' 頭頂上方要保留充足留白，完整容納雙手與手臂形成的愛心輪廓。':'';
+ const compositionLead=`畫面需採用${frameSpec.zh}，並${angleSpec.zh}。構圖必須與姿勢相容，讓雙手、前臂與身體線條完整清楚。${compositionHeadroom}`;
+ const seatedLine=seatedPose(rs.pose)?' 由於這是坐姿，請保留足夠的椅面、膝上位置、裙擺或腿部線條，讓坐姿一看就清楚。':'';
+ return {text:`這是一張精緻的韓系時尚寫真，融合高級畫報的氛圍與洋娃娃般細膩的美感。主角為成年女性，${a.text?a.text+'。':'外貌由專屬人物設定呈現。'}整體採用${face}。
+
+${facialLead}眼睛要有清楚的虹膜層次與自然反光，鼻型小巧協調，下顎線柔和，膚質透亮，唇瓣帶有細緻光澤；人物身形維持優雅自然的比例與曲線。
+
+造型選用${cloth}${rs.fashionMode==='mix'&&rs.mixMood?'，展現'+rs.mixMood+'的搭配風格':''}，以${rs.colors[0]}、${rs.colors[1]}和${rs.colors[2]}呈現協調配色。${accessoryText}衣料紋理、版型剪裁與裝飾細節都要清楚乾淨。
+
+${bodyLead}${compositionLead}${seatedLine}拍攝場景為${place}，光影採用${lighting.zh}。手部比例要自然，不要自行生成與設定矛盾的包包或手持物，也不要讓雙手動作互相衝突。最後保留柔和景深、髮絲邊緣光與乾淨高級的攝影質感。`,warning:warn};
+}
+function randomizeAccessories(){
+  const selectedKeys=['head','neck','ear','more'].sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*3));
+  const last=copyJSON(state.accessories);
+  const twoHands=isTwoHandedAction(state.pose,state.gesture);
+  for(const k of Object.keys(extras)){
+    if(!selectedKeys.includes(k)){state.accessories[k]='不搭配';continue;}
+    let pool=extras[k].slice(1).filter(item=>{
+      if(k==='more'&&twoHands&&item.zh==='迷你手提包')return false;
+      if(k==='neck'&&/高領|盤扣|學院風針織背心/.test(state.top))return false;
+      return true;
+    });
+    if(!pool.length){state.accessories[k]='不搭配';continue;}
+    let result=rand(pool);
+    for(let n=0;n<6&&result.zh===last[k];n++)result=rand(pool);
+    state.accessories[k]=result.zh;
+  }
+  if(Object.keys(extras).every(k=>state.accessories[k]===last[k])){state.accessories.ear=rand(extras.ear.slice(1)).zh;}
+}
+function choosePoseForRandom(s){
+ const possible=allPoses().filter(p=>poseIsAppropriate(p,s.sceneMode,s.realScene));
+ let pool=possible;
+ if(closeCrop(s.frame))pool=pool.filter(p=>compatibleFramesForPoseGesture(p.zh,poseRequiresForcedGesture(p.zh)||s.gesture).includes(s.frame));
+ if(!pool.length)pool=possible;
+ let next=rand(pool);for(let i=0;i<6&&next.zh===s.pose;i++)next=rand(pool);return next;
+}
+function randomPhotography(onlyFace=false,s=state){
+ if(!onlyFace){
+   const pose=choosePoseForRandom(s);s.pose=pose.zh;s.poseCat=pose.category;
+   const gesturePool=gestures.filter(g=>availableGesture(g.zh,s.pose,s.sceneMode,s.realScene,s.frame,s.accessories));
+   s.gesture=poseRequiresForcedGesture(s.pose)||(gesturePool.length?rand(gesturePool).zh:'自然垂放');
+   const framePool=compatibleFramesForPoseGesture(s.pose,s.gesture);s.frame=rand(framePool);
+   const anglePool=compatibleAnglesFor(s.pose,s.frame);s.angle=rand(anglePool);
+ }
+ let e=rand(expressions);for(let i=0;i<10&&e.zh===s.expression;i++)e=rand(expressions);s.expression=e.zh;
+ const gazePool=allowedGazesForExpression(s.expression,s).filter(g=>correctGaze(s.expression,g,s));
+ s.gaze=rand(gazePool.length?gazePool:['看向鏡頭']);
+ // keep random accessories compatible with the newly chosen pose / gesture
+ if(isTwoHandedAction(s.pose,s.gesture)&&hasSelectedHandheld(s))s.accessories.more='不搭配';
+}
+function randomWhole(){
+ if(state.photoMode==='collage')state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;
+ const mixed=randomOutfitForWhole();
+ randomScenes('all');
+ randomPhotography(false);
+ if(!mixed)randomizeAccessories();
+ const resolved=resolvePhotoState(state,'zh');
+ state={...state,...resolved.state};
+ saveHistoryEntry('random');
+}
+function randomOutfit(which){
+ if(which==='palette'){randomColorPalette();update();return}
+ if(state.fashionMode==='whole'){
+   const pool=state.randomScope==='all'?wardrobes:[getGroup(wardrobes,state.outfitCat)];
+   let group=rand(pool),chosen=rand(group.items);for(let k=0;k<7&&chosen.zh===state.outfit;k++){group=rand(pool);chosen=rand(group.items)}
+   state.outfitCat=group.id;state.outfit=chosen.zh;
+   if(which==='all')randomColorPalette();
+ }else{intelligentMixRandom();update();return}
+ const resolved=resolvePhotoState(state,'zh');state={...state,...resolved.state};update();
+}
+function collageShotList(s,lang){
+ return collageShots(s).map(shot=>lang==='en'
+  ?`Panel ${shot.num}: ${shot.frameEn}, ${shot.angleEn}; expression: ${shot.en}; gaze: ${shot.gazeEn}; hand action: ${shot.actionEn}. Keep this panel visibly different from the others, with the hands empty unless the gesture itself touches hair or clothing.`
+  :`第${shot.num}格：${shot.frameZh}，${shot.angleZh}；表情：${shot.zh}；視線：${shot.gazeZh}；手部動作：${shot.actionZh}。這一格必須和其他格明顯不同，除非動作本身需要碰頭髮或衣服，否則雙手保持空手。`).join('\n');
+}
+/* === End patch === */
+
 update();
 </script></body></html>
