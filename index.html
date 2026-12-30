@@ -280,6 +280,82 @@ const gestures=pairList('自然垂放~hands resting naturally|輕撥髮絲~one h
 gestures.push(...pairList('雙手比愛心~forming a heart shape with both hands|雙手胸前比心~making a heart with both hands in front of the chest|雙手頭頂比心~forming a large heart above the head|單手指比心~making a tiny finger-heart gesture with one hand|雙手指比心~making two small finger hearts|半顆愛心手勢~forming half a heart with one hand|雙手比YA~making playful peace signs with both hands|單手比YA~making a small peace sign by the cheek|貓咪爪手勢~raising both hands in a cute cat-paw gesture|雙手捧臉~cupping the cheeks gently with both hands|花朵托臉~placing open palms under the chin like a flower|單手比讚~giving a playful thumbs-up|雙手揮手~waving both hands with a cheerful gesture|指尖戳臉頰~gently poking one cheek with a fingertip|指尖相碰小心心~touching fingertips to create a tiny heart shape'));
 poses.push({id:'cute',name:'可愛手勢',items:pairList('雙手胸前愛心~standing with a heart shape made by both hands at chest height|頭頂大愛心~raising both arms to form a large heart over the head|單手指比心回眸~turning toward the camera with a finger-heart gesture|雙手小愛心微笑~smiling with both hands making tiny finger hearts|雙手花朵托臉~posing with both palms open beneath the chin|雙手比YA俏皮站姿~standing playfully with a peace sign in each hand|貓咪爪可愛姿勢~posing with both hands raised like little cat paws|坐姿雙手比心~sitting while forming a heart shape with both hands')});
 const poseGestureSuggestions={ '雙手胸前愛心':'雙手胸前比心','頭頂大愛心':'雙手頭頂比心','單手指比心回眸':'單手指比心','雙手小愛心微笑':'雙手指比心','雙手花朵托臉':'花朵托臉','雙手比YA俏皮站姿':'雙手比YA','貓咪爪可愛姿勢':'貓咪爪手勢','坐姿雙手比心':'雙手比愛心'};
+// Pose-only safeguards: preserve the original portrait style and the chosen camera angle.
+// Handheld props are suppressed in the PROMPT, not deleted from the user's outfit selections.
+const HAND_POSE_FIXES={
+ '雙手頭頂比心':{
+  en:'Both arms curve upward symmetrically to create ONE large, complete heart silhouette above the head. Both elbows extend outward, and the left and right fingertips meet at the top center of the heart. The entire outline, including both raised arms and both empty hands, is clearly visible. Both hands participate only in this overhead heart gesture.',
+  zh:'左右雙臂對稱舉到頭頂上方，手肘朝外彎出一個完整的大愛心輪廓；左右手的指尖在愛心頂端中央相接，雙臂、手肘與空著的雙手都清楚可見。兩隻手只用來完成頭頂大愛心手勢。'},
+ '雙手胸前比心':{
+  en:'Both empty hands meet at the center of the chest, with the thumbs and fingers completing ONE clearly visible heart shape. Both hands participate only in this gesture.',
+  zh:'雙手在胸前正中央靠攏，以手指與拇指共同形成一個完整可見的愛心；兩手都空著，專心完成這個手勢。'},
+ '雙手比愛心':{
+  en:'Both empty hands work together to form ONE clear heart shape in front of the upper body, with both hands visible, not two separate gestures.',
+  zh:'兩隻空著的手在上半身前方共同比出同一個完整愛心，清楚看得到左右手，不是各做各的手勢。'},
+ '單手指比心':{
+  en:'One clearly visible empty hand makes the small finger-heart sign by crossing its thumb and index finger; the finger-heart remains the unmistakable action.',
+  zh:'一隻空著的手以拇指與食指交疊，形成清楚可見的小小手指愛心。'},
+ '雙手指比心':{
+  en:'Each empty hand makes its own small finger-heart with the thumb and index finger, giving TWO visibly distinct finger-heart gestures.',
+  zh:'左右手各自以拇指與食指比出一個小愛心，兩隻空手各有一個清楚的小愛心。'},
+ '半顆愛心手勢':{
+  en:'One empty hand deliberately forms half of a heart in front of the body; keep its fingers and outline visible.',
+  zh:'用一隻空著的手在身前清楚比出半顆愛心，手指與輪廓須可見。'},
+ '雙手比YA':{
+  en:'Both empty hands make distinct V-shaped peace signs with the index and middle fingers extended, one on each side.',
+  zh:'左右雙手各自伸出食指與中指，比出清楚的兩個 YA 手勢，雙手不拿物件。'},
+ '雙手捧臉':{
+  en:'Both empty palms gently cup the left and right cheeks symmetrically, without obscuring the eyes.',
+  zh:'左右空手的手掌對稱輕捧雙頰，不遮住眼睛。'},
+ '花朵托臉':{
+  en:'Both open palms angle diagonally upward beside the cheeks, wrists softly meeting beneath the chin, framing the face like two flower petals rather than lying flat under the chin.',
+  zh:'雙掌在臉頰兩側斜向上自然展開，手腕輕靠近下巴下緣，呈現花瓣般包圍臉頰的姿勢，不是把手掌平放在下巴正下方。'},
+ '貓咪爪手勢':{
+  en:'Both empty hands are lifted beside the cheeks, wrists bent and fingers gently curled into two playful cat-paw shapes.',
+  zh:'雙手空著舉至臉頰兩側，手腕微彎、手指輕輕蜷曲成兩隻可愛貓爪。'},
+ '雙手揮手':{
+  en:'Both empty hands are raised in an open-palmed playful wave, with all fingers visible.',
+  zh:'雙手空著抬起，掌心自然張開揮手，手指清楚可見。'},
+ '指尖相碰小心心':{
+  en:'The fingertips of both hands meet to make one tiny, clearly shaped heart, with no object between the fingers.',
+  zh:'兩手指尖在身前輕觸形成小巧清楚的愛心，指尖之間不拿任何物件。'}
+};
+const HAND_GESTURE_EMPTY=/雙手頭頂比心|雙手胸前比心|雙手比愛心|單手指比心|雙手指比心|半顆愛心手勢|雙手比YA|單手比YA|雙手捧臉|花朵托臉|貓咪爪手勢|雙手揮手|指尖相碰小心心|單手比讚|指尖戳臉頰/;
+function intendedGesture(s){return poseGestureSuggestions[s.pose]||s.gesture;}
+function clearHandsForGesture(s){return HAND_GESTURE_EMPTY.test(intendedGesture(s));}
+// A chosen hand gesture takes priority over a *different* hand position embedded in a pose name.
+// This only changes the conflicting pose phrase; the selected camera angle and framing remain untouched.
+function poseTextForGesture(s,pose,lang){
+ const key=intendedGesture(s);
+ if(!clearHandsForGesture(s))return pose[lang];
+ const freeHandsPose={
+  '雙手背後站姿':{en:'standing with a relaxed posture',zh:'自然放鬆地站立'},
+  '雙手交疊站姿':{en:'standing with a relaxed posture',zh:'自然放鬆地站立'},
+  '坐姿托腮':{en:'sitting in a relaxed position',zh:'自然放鬆地坐著'},
+  '手肘輕靠桌面':{en:'leaning lightly beside a table',zh:'輕輕倚在桌邊'}
+ };
+ // A preset whose name already defines the same action remains exactly as originally written.
+ if(poseGestureSuggestions[s.pose]===key)return pose[lang];
+ return (freeHandsPose[s.pose]||pose)[lang];
+}
+function handPromptDetail(s,lang,gestureKey=intendedGesture(s)){
+ const rule=HAND_POSE_FIXES[gestureKey];
+ if(rule)return rule[lang];
+ return clearHandsForGesture(s)?(lang==='en'?'Both hands remain empty and visibly carry out the selected gesture.':'雙手保持空著，清楚完成所選的手勢。'):'';
+}
+function promptAccessories(s,lang){
+ const filtered=Object.keys(extras).filter(k=>!(clearHandsForGesture(s)&&k==='more'&&s.accessories[k]==='迷你手提包'));
+ return filtered.map(k=>findZh(extras[k],s.accessories[k])).filter(x=>x.zh!=='不搭配').map(x=>x[lang]);
+}
+function promptGaze(s){return clearHandsForGesture(s)&&s.gaze==='看向手中物品'?'看向鏡頭':s.gaze;}
+function ensureHandPoseCompatibility(s){
+ if(poseGestureSuggestions[s.pose])s.gesture=poseGestureSuggestions[s.pose];
+ else if(!availableGesture(s.gesture,s.pose,s.sceneMode,s.realScene))s.gesture='自然垂放';
+ if(clearHandsForGesture(s)&&s.gaze==='看向手中物品')s.gaze='看向鏡頭';
+ // Only the big OVERHEAD heart needs extra space above the head. Never alter camera angle.
+ if(intendedGesture(s)==='雙手頭頂比心'&&['臉部特寫','胸像'].includes(s.frame))s.frame='半身';
+}
+
 const expressions=pairList('甜美閉口笑~sweet closed-lip smile|俏皮微笑~playful little smile|溫柔淺笑~gentle subtle smile|害羞微笑~delicate shy smile|笑眼彎彎~bright smiling eyes|清冷淡然~serene reserved expression|慵懶神情~languid relaxed expression|自信甜辣~confident captivating expression|無辜眼神~soft innocent look|微微嘟嘴~tiny playful pout|微揚嘴角~barely upturned lips|若有所思~thoughtful quiet expression|輕微驚喜~subtle delighted surprise|含蓄甜笑~demure sweet smile|安靜凝視~calm attentive expression|自然燦笑~bright natural smile|俏皮歪頭笑~playful head-tilted smile|夢幻柔情~dreamy affectionate gaze|高級冷感~sophisticated cool expression|自然放鬆~naturally relaxed expression|單眼俏皮眨眼~playful one-eye wink|眨單眼甜笑~sweet smile with one eye playfully closed|俏皮吐舌~playful tongue-out expression|輕鼓臉頰~gently puffed cheeks');
 const gazes=pairList('看向鏡頭~looking toward the camera|看向一旁~looking off to the side|低頭垂眸~looking downward|抬眼凝視~looking up gently|回眸看鏡頭~glancing back toward the camera|望向窗外~looking out of a window|看向手中物品~looking at an object held in hand|看向遠方~gazing into the distance|輕閉雙眼~eyes gently closed|視線向下微笑~smiling while looking down');
 const frames=pairList('臉部特寫~tight facial close-up|胸像~head-and-shoulders portrait|半身~waist-up portrait|七分身~three-quarter-length portrait|全身~full-body portrait|環境遠景~wide environmental portrait');
@@ -389,9 +465,9 @@ function collageShots(s){
  const baseFace=findZh(expressions,s.expression);
  const baseFaceZh=baseFace.zh.replace(/Wink\s*/ig,'');
  const baseGaze=findZh(gazes,s.gaze);
- const baseHand=findZh(gestures,s.gesture);
+ const baseHand=findZh(gestures,intendedGesture(s));
  const seated=seatedPose(s.pose);
- const list=[{zh:baseFaceZh,en:baseFace.en,actionZh:baseHand.zh,actionEn:baseHand.en,gazeZh:baseGaze.zh,gazeEn:baseGaze.en}];
+ const list=[{zh:baseFaceZh,en:baseFace.en,actionZh:handPromptDetail(s,'zh')||baseHand.zh,actionEn:handPromptDetail(s,'en')||baseHand.en,gazeZh:baseGaze.zh,gazeEn:baseGaze.en}];
  const mainFamily=collageExpressionFamily(s.expression);
  const available=COLLAGE_FACES.filter(x=>x.key!==mainFamily);
  const offset=seed%available.length;
@@ -403,7 +479,7 @@ function collageShots(s){
  const seatedFramesZh=['坐姿七分身，拍到膝上與手部','坐姿中景，看清雙手與服裝','微側面坐姿七分身','稍遠坐姿，保留腿部及裙擺','坐姿中景，肩膀放鬆','坐姿七分身，呈現完整姿態'];
  const standingFramesZh=['自然半身構圖','七分身站姿構圖','全身站姿構圖','微側頭中景','可看清雙手的七分身構圖','自然角度的全身構圖'];
  return list.map((face,i)=>({...face,num:i+1,
-  frameEn:(seated?seatedFrames:standingFrames)[i],frameZh:(seated?seatedFramesZh:standingFramesZh)[i],
+  frameEn:(i===0&&intendedGesture(s)==='雙手頭頂比心')?'medium portrait with the complete overhead heart visible':(seated?seatedFrames:standingFrames)[i],frameZh:(i===0&&intendedGesture(s)==='雙手頭頂比心')?'自然中景，完整拍到頭頂愛心與雙手':(seated?seatedFramesZh:standingFramesZh)[i],
   angleEn:['eye-level','slight three-quarter angle','gentle high angle','eye-level with a subtle tilt','natural side angle','soft three-quarter angle'][i],
   angleZh:['自然平視','輕微三分之二角度','輕微俯拍','自然平視，頭部略偏','自然側面角度','柔和三分之二角度'][i]}));
 }
@@ -474,7 +550,7 @@ function renderPhoto(){
  return `${panelHead('✧','寫真攝影','PORTRAIT DIRECTION')}
  <div class="section">${sectionTitle('主姿勢分類')}<div class="pills">${poses.map(x=>`<button class="pill ${state.poseCat===x.id?'active':''}" type="button" data-action="poseCat" data-value="${x.id}">${x.name}</button>`).join('')}</div></div>
  <div class="section">${sectionTitle('姿勢快捷選項')}${choices(group.items,state.pose,'pose')}</div>
- <div class="divider"></div><div class="section two-col">${selectField('手部動作','gesture',valid,state.gesture)}${selectField('表情','expression',expressions,state.expression)}${selectField('視線方向','gaze',gazes,state.gaze)}${selectField('拍攝角度','angle',angles,state.angle)}</div>
+ <div class="divider"></div><div class="section two-col">${selectField('手部動作','gesture',valid,intendedGesture(state))}${selectField('表情','expression',expressions,state.expression)}${selectField('視線方向','gaze',gazes,state.gaze)}${selectField('拍攝角度','angle',angles,state.angle)}</div>
  <div class="section">${sectionTitle('畫面構圖')}<div class="pills">${frames.map(f=>`<button class="pill ${state.frame===f.zh?'active':''}" data-action="frame" data-value="${esc(f.zh)}" type="button">${f.zh}</button>`).join('')}</div></div>
  <div class="divider"></div><div class="section">${sectionTitle('♡ 寫真形式')}<div class="format-strip"><button type="button" class="pill ${state.photoMode!=='collage'?'active':''}" data-action="photoMode" data-value="single">單張寫真</button><button type="button" class="pill ${state.photoMode==='collage'?'active':''}" data-action="photoMode" data-value="collage">✧ 可愛多格拍貼／拼貼</button></div>${collageUI}</div>
  <div class="divider"></div><div class="section">${sectionTitle('🎲 智慧隨機攝影')}<div class="btnrow"><button class="primarybtn" data-action="randomPhoto" data-value="all">✧ 整組攝影隨機</button><button class="outlinebtn" data-action="randomPhoto" data-value="face">♡ 表情／視線隨機</button></div></div>`;
@@ -494,11 +570,11 @@ function getAppearance(s,lang){const selected=PEOPLE.find(p=>p.name===s.person);
 function getSetting(s,lang){if(s.sceneMode==='real')return findZh(realScenes.flatMap(g=>g.items),s.realScene)[lang];const desc=findZh(simpleScenes.flatMap(g=>g.items),s.simpleScene)[lang],cols=s.simpleCat==='solid'?[s.bg1]:s.simpleCat==='gradient'||s.simpleCat==='pattern'?[s.bg1,s.bg2]:[s.bg1];return lang==='en'?`${desc} in ${cols.join(' and ')}`:`${desc}，色彩使用${cols.join('、')}`}
 function accessoriesDisplay(s,lang){return Object.keys(extras).map(k=>findZh(extras[k],s.accessories[k])).filter(x=>x.zh!=='不搭配').map(x=>x[lang]);}
 function getFaceStyle(s,lang){const x={doll:{en:'refined Korean doll-like beauty with expressive crystalline eyes and impeccable semi-realistic facial modeling',zh:'韓系高級洋娃娃美感，眼神晶瑩透亮，半寫實五官立體而細膩'},soft:{en:'gentle semi-realistic portrait artistry with delicately blended features and natural softness',zh:'溫柔半寫實人像風格，五官自然柔和，明暗暈染細緻'},editorial:{en:'luxurious Korean fashion-editorial beauty with elegant, dimensional facial details',zh:'高級韓系時尚畫報美感，臉部立體精緻，細節具有雜誌質感'}};return (x[s.face]||x.doll)[lang]}
-function makeBasePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=accessoriesDisplay(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,s.gesture),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,s.gaze),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(s.gesture,s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
+function makeBasePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=promptAccessories(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,intendedGesture(s)),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,promptGaze(s)),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(intendedGesture(s),s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
 const facialLeadEn=s.photoMode==='collage'?'The photographic sequence intentionally presents separate, distinct expressions and gaze directions, one unique expression per panel as specified in the individual photo directions below.':`Her facial expression is ${emotion.en}, with ${gaze.en}`;
 const facialLeadZh=s.photoMode==='collage'?'這組多格寫真以每一格不同的臉部表情與視線為核心，每格的具體表情依後面的逐格指令為準':`她展現${emotion.zh}，${gaze.zh}`;
-const poseLeadEn=s.photoMode==='collage'?'Each photograph receives its own natural gesture and framing, specified panel by panel below. Do not replicate the same pose across the collage.':`${p.en.charAt(0).toUpperCase()+p.en.slice(1)}, ${hand.en}. The photograph uses a ${frame.en} from an ${angle.en}.`;
-const poseLeadZh=s.photoMode==='collage'?'每格的自然姿勢、手勢與構圖依下列逐格寫真指令分別安排，不要重複同一個托臉或其他姿勢。':`她${p.zh}，${hand.zh}。畫面使用${frame.zh}構圖，${angle.zh}。`;
+const poseLeadEn=s.photoMode==='collage'?'Each photograph receives its own natural gesture and framing, specified panel by panel below. Do not replicate the same pose across the collage.':`${poseTextForGesture(s,p,'en').replace(/^./,c=>c.toUpperCase())}, ${hand.en}. ${handPromptDetail(s,'en')?handPromptDetail(s,'en')+' ':''}The photograph uses a ${frame.en} from an ${angle.en}.${intendedGesture(s)==='雙手頭頂比心'?' Keep enough space above the head to show the full heart-shaped arm gesture.':''}`;
+const poseLeadZh=s.photoMode==='collage'?'每格的自然姿勢、手勢與構圖依下列逐格寫真指令分別安排，不要重複同一個托臉或其他姿勢。':`她${poseTextForGesture(s,p,'zh')}，${hand.zh}。${handPromptDetail(s,'zh')?handPromptDetail(s,'zh'):''}畫面使用${frame.zh}構圖，${angle.zh}。${intendedGesture(s)==='雙手頭頂比心'?'頭頂需保留足夠空間，完整呈現大愛心手勢。':''}`;
 if(lang==='en')return {text:`An original fashion portrait concept, composed with the polished atmosphere of a Korean editorial and the charm of an exquisite collectible doll. ${a.text?`The subject is an adult woman with ${a.text}. `:'The subject is an adult woman with a distinctive, delicately styled appearance. '}
 
 ${facialLeadEn}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
@@ -667,7 +743,7 @@ function intelligentMixRandom(){
 }
 
 function randomOutfit(which){if(which==='palette'){randomColorPalette()}else{if(state.fashionMode==='whole'){const pool=state.randomScope==='all'?wardrobes:[getGroup(wardrobes,state.outfitCat)];let group=rand(pool),chosen=rand(group.items);for(let k=0;k<7&&chosen.zh===state.outfit;k++){group=rand(pool);chosen=rand(group.items)}state.outfitCat=group.id;state.outfit=chosen.zh}else{intelligentMixRandom();update();return}if(which==='all')randomColorPalette()}update()}
-function newPose(s){const frameCandidates={'臉部特寫':['近距離微側臉','低頭垂眸','抬頭微笑'],'胸像':['近距離微側臉','站姿歪頭','低頭垂眸','抬頭微笑','俯身靠近鏡頭'],'半身':['自然微側身','站姿歪頭','坐姿托腮','坐姿側頭微笑','坐姿回眸','雙手交疊站姿','近距離微側臉'],'七分身':['自然微側身','重心偏一側','優雅側坐','坐姿回眸','回頭淺笑','端正坐姿'],'全身':['雙手背後站姿','輕步行走','站姿歪頭','重心偏一側','輕踮腳尖','自然轉身','雙腿交疊坐姿'],'環境遠景':['輕步行走','轉身回眸','停下腳步','優雅側坐','自然轉身','雙手背後站姿']};frameCandidates['半身']=frameCandidates['半身'].filter(x=>!seatedPose(x));frameCandidates['胸像']=frameCandidates['胸像'].filter(x=>!seatedPose(x));frameCandidates['臉部特寫']=frameCandidates['臉部特寫'].filter(x=>!seatedPose(x));frameCandidates['胸像'].push('雙手花朵托臉','雙手小愛心微笑','單手指比心回眸');frameCandidates['半身'].push('雙手胸前愛心','雙手花朵托臉','雙手小愛心微笑','單手指比心回眸','貓咪爪可愛姿勢');frameCandidates['七分身'].push('雙手胸前愛心','頭頂大愛心','雙手比YA俏皮站姿','坐姿雙手比心');frameCandidates['全身'].push('頭頂大愛心','雙手比YA俏皮站姿','貓咪爪可愛姿勢');let possible=allPoses().filter(p=>frameCandidates[s.frame].includes(p.zh)&&(!seatedPose(p.zh)||!closeCrop(s.frame))&&poseIsAppropriate(p,s.sceneMode,s.realScene));if(!possible.length)possible=allPoses().filter(p=>(!seatedPose(p.zh)||!closeCrop(s.frame))&&poseIsAppropriate(p,s.sceneMode,s.realScene));let next=rand(possible);for(let i=0;i<5&&next.zh===s.pose;i++)next=rand(possible);s.pose=next.zh;s.poseCat=next.category;if(seatedPose(next.zh)&&closeCrop(s.frame))s.frame='七分身';const validHands=gestures.filter(g=>availableGesture(g.zh,s.pose,s.sceneMode,s.realScene));s.gesture=poseGestureSuggestions[s.pose]||rand(validHands).zh}
+function newPose(s){const frameCandidates={'臉部特寫':['近距離微側臉','低頭垂眸','抬頭微笑'],'胸像':['近距離微側臉','站姿歪頭','低頭垂眸','抬頭微笑','俯身靠近鏡頭'],'半身':['自然微側身','站姿歪頭','坐姿托腮','坐姿側頭微笑','坐姿回眸','雙手交疊站姿','近距離微側臉'],'七分身':['自然微側身','重心偏一側','優雅側坐','坐姿回眸','回頭淺笑','端正坐姿'],'全身':['雙手背後站姿','輕步行走','站姿歪頭','重心偏一側','輕踮腳尖','自然轉身','雙腿交疊坐姿'],'環境遠景':['輕步行走','轉身回眸','停下腳步','優雅側坐','自然轉身','雙手背後站姿']};frameCandidates['半身']=frameCandidates['半身'].filter(x=>!seatedPose(x));frameCandidates['胸像']=frameCandidates['胸像'].filter(x=>!seatedPose(x));frameCandidates['臉部特寫']=frameCandidates['臉部特寫'].filter(x=>!seatedPose(x));frameCandidates['胸像'].push('雙手花朵托臉','雙手小愛心微笑','單手指比心回眸');frameCandidates['半身'].push('雙手胸前愛心','雙手花朵托臉','雙手小愛心微笑','單手指比心回眸','貓咪爪可愛姿勢');frameCandidates['七分身'].push('雙手胸前愛心','頭頂大愛心','雙手比YA俏皮站姿','坐姿雙手比心');frameCandidates['全身'].push('頭頂大愛心','雙手比YA俏皮站姿','貓咪爪可愛姿勢');let possible=allPoses().filter(p=>frameCandidates[s.frame].includes(p.zh)&&(!seatedPose(p.zh)||!closeCrop(s.frame))&&poseIsAppropriate(p,s.sceneMode,s.realScene));if(!possible.length)possible=allPoses().filter(p=>(!seatedPose(p.zh)||!closeCrop(s.frame))&&poseIsAppropriate(p,s.sceneMode,s.realScene));let next=rand(possible);for(let i=0;i<5&&next.zh===s.pose;i++)next=rand(possible);s.pose=next.zh;s.poseCat=next.category;if(seatedPose(next.zh)&&closeCrop(s.frame))s.frame='七分身';const validHands=gestures.filter(g=>availableGesture(g.zh,s.pose,s.sceneMode,s.realScene));s.gesture=poseGestureSuggestions[s.pose]||rand(validHands).zh;ensureHandPoseCompatibility(s)}
 function randomPhotography(onlyFace=false,s=state){if(!onlyFace){const frame=rand(frames);s.frame=frame.zh;newPose(s);if(seatedPose(s.pose)&&closeCrop(s.frame))s.frame='七分身';const anglesPool=frame.zh==='臉部特寫'?angles.filter(a=>!/仰拍/.test(a.zh)):angles;s.angle=rand(anglesPool).zh}let e=rand(expressions);for(let i=0;i<6&&e.zh===s.expression;i++)e=rand(expressions);s.expression=e.zh;const allowed=gazes.filter(g=>correctGaze(s.expression,g.zh));s.gaze=rand(allowed).zh}
 function compatibleLighting(scene,mode){if(mode==='simple')return lightings.filter(x=>x.zh!=='溫暖光影');if(/夜|霓虹|月光|天文館/.test(scene))return lightings.filter(x=>x.zh!=='溫暖光影');return lightings}
 function randomScenes(which,s=state){if(which==='scene'||which==='all'){if(which==='all')s.sceneMode=rand(['real','real','real','simple']);if(s.sceneMode==='real'){const gp=rand(realScenes),sc=rand(gp.items);s.realCat=gp.id;s.realScene=sc.zh}else{const gp=rand(simpleScenes);s.simpleCat=gp.id;s.simpleScene=rand(gp.items).zh;const colors=swatches;s.bg1=rand(colors);s.bg2=rand(colors)}}if(which==='light'||which==='all'){const available=compatibleLighting(s.realScene,s.sceneMode);s.lighting=rand(available).zh}}
@@ -699,7 +775,7 @@ function saveHistoryEntry(source){
  while(history.length>160){let ix=-1;for(let j=history.length-1;j>=0;j--){if(!history[j].favorite&&history[j].source!=='manual'){ix=j;break}}if(ix<0){ix=history.findLastIndex(h=>!h.favorite)}if(ix<0)ix=history.length-1;history.splice(ix,1)}
  update();toast(source==='manual'?'已收藏妳親手搭配的寫真 ♡':'已隨機搭配並收藏到歷史 ♡');
 }
-function randomWhole(){if(state.photoMode==='collage')state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;const mixed=randomOutfitForWhole();randomScenes('all');if(!mixed)randomizeAccessories();randomPhotography(false);saveHistoryEntry('random')}
+function randomWhole(){if(state.photoMode==='collage')state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;const mixed=randomOutfitForWhole();randomScenes('all');if(!mixed)randomizeAccessories();randomPhotography(false);if(clearHandsForGesture(state)&&state.accessories.more==='迷你手提包')state.accessories.more='不搭配';saveHistoryEntry('random')}
 function randomOutfitForWhole(){if(state.fashionMode==='whole'){let gp=state.randomScope==='all'?rand(wardrobes):getGroup(wardrobes,state.outfitCat);let dr=rand(gp.items);for(let k=0;k<5&&dr.zh===state.outfit;k++){gp=state.randomScope==='all'?rand(wardrobes):gp;dr=rand(gp.items)}state.outfitCat=gp.id;state.outfit=dr.zh}else{intelligentMixRandom();return true}randomColorPalette();return false}
 
 function beginRandom(){undoState=copyJSON(state);save()}
@@ -721,9 +797,9 @@ case 'randomMix':if(state.fashionMode==='mix'){beginRandom();intelligentMixRando
  case 'randomAccessory':beginRandom();randomizeAccessories();state.drawerOpen=true;break;
 case 'scope':state.randomScope=state.randomScope==='all'?'category':'all';break;
 case 'randomOutfit':beginRandom();randomOutfit(value);return;
-case 'poseCat':state.poseCat=value;state.pose=getGroup(poses,value).items[0].zh;break;
-case 'pose':state.pose=value;if(poseGestureSuggestions[value])state.gesture=poseGestureSuggestions[value];if(seatedPose(value)&&closeCrop(state.frame))state.frame='七分身';break;
-case 'frame':state.frame=value;if(seatedPose(state.pose)&&closeCrop(value))toast('坐姿推薦七分身或全身，避免裁掉身體 ♡');break;
+case 'poseCat':state.poseCat=value;state.pose=getGroup(poses,value).items[0].zh;ensureHandPoseCompatibility(state);break;
+case 'pose':state.pose=value;if(seatedPose(value)&&closeCrop(state.frame))state.frame='七分身';ensureHandPoseCompatibility(state);break;
+case 'frame':state.frame=value;if(seatedPose(state.pose)&&closeCrop(value))toast('坐姿推薦七分身或全身，避免裁掉身體 ♡');if(intendedGesture(state)==='雙手頭頂比心'&&['臉部特寫','胸像'].includes(value)){state.frame='半身';toast('頭頂大愛心需要拍到雙手，已改為半身構圖 ♡')}break;
 case 'randomPhoto':beginRandom();randomPhotography(value==='face');if(state.photoMode==='collage')state.collageSeed=((Number(state.collageSeed)||0)+1)%1000000;break;
 case 'sceneMode':state.sceneMode=value;break;
 case 'realCat':state.realCat=value;state.realScene=getGroup(realScenes,value).items[0].zh;break;
@@ -749,7 +825,7 @@ default:return}update()}
 document.getElementById('navigation').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(!btn)return;state.tab=btn.dataset.tab;save();renderMain();renderOutput()});
 document.getElementById('mainPanel').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){processAction(b.dataset.action,b.dataset.value,b);return}const inp=e.target.closest('input[type="color"]');if(inp){currentTarget=+inp.dataset.colorslot;document.querySelectorAll('.palette-card').forEach(x=>x.classList.remove('picker-target'));inp.closest('.palette-card')?.classList.add('picker-target')}});
 document.getElementById('mainPanel').addEventListener('toggle',e=>{if(e.target.id==='accessoryDrawer'){state.drawerOpen=e.target.open;save()}},true);
-document.getElementById('mainPanel').addEventListener('change',e=>{const x=e.target;if(x.dataset.field){const f=x.dataset.field;if(f.startsWith('acc-')){state.accessories[f.slice(4)]=x.value;state.drawerOpen=true}else{state[f]=x.value;if(['top','bottom','outer'].includes(f))state.mixMood=null}update()}else if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;update()}});
+document.getElementById('mainPanel').addEventListener('change',e=>{const x=e.target;if(x.dataset.field){const f=x.dataset.field;if(f.startsWith('acc-')){state.accessories[f.slice(4)]=x.value;state.drawerOpen=true}else{state[f]=x.value;if(f==='gesture')ensureHandPoseCompatibility(state);if(['top','bottom','outer'].includes(f))state.mixMood=null}update()}else if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;update()}});
 document.getElementById('mainPanel').addEventListener('input',e=>{const x=e.target;if(x.type==='color'&&x.dataset.field==='collageColor'){state.collageColor=x.value;save();return}if(x.id==='appearanceText'){state.appearanceOverride=x.value;save();renderOutput()}if(x.type==='color'){let scope=x.dataset.colorscope,i=+x.dataset.colorslot,c=x.value;if(scope==='outfit')state.colors[i]=c;else if(i===0)state.bg1=c;else state.bg2=c;updatePreviewColor(scope,i,c)}});
 document.getElementById('allRandom').addEventListener('click',()=>{beginRandom();randomWhole()});
 document.getElementById('undoRandom').addEventListener('click',restoreLastRandom);
