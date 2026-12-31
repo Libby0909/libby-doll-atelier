@@ -570,6 +570,98 @@ function getAppearance(s,lang){const selected=PEOPLE.find(p=>p.name===s.person);
 function getSetting(s,lang){if(s.sceneMode==='real')return findZh(realScenes.flatMap(g=>g.items),s.realScene)[lang];const desc=findZh(simpleScenes.flatMap(g=>g.items),s.simpleScene)[lang],cols=s.simpleCat==='solid'?[s.bg1]:s.simpleCat==='gradient'||s.simpleCat==='pattern'?[s.bg1,s.bg2]:[s.bg1];return lang==='en'?`${desc} in ${cols.join(' and ')}`:`${desc}，色彩使用${cols.join('、')}`}
 function accessoriesDisplay(s,lang){return Object.keys(extras).map(k=>findZh(extras[k],s.accessories[k])).filter(x=>x.zh!=='不搭配').map(x=>x[lang]);}
 function getFaceStyle(s,lang){const x={doll:{en:'refined Korean doll-like beauty with expressive crystalline eyes and impeccable semi-realistic facial modeling',zh:'韓系高級洋娃娃美感，眼神晶瑩透亮，半寫實五官立體而細膩'},soft:{en:'gentle semi-realistic portrait artistry with delicately blended features and natural softness',zh:'溫柔半寫實人像風格，五官自然柔和，明暗暈染細緻'},editorial:{en:'luxurious Korean fashion-editorial beauty with elegant, dimensional facial details',zh:'高級韓系時尚畫報美感，臉部立體精緻，細節具有雜誌質感'}};return (x[s.face]||x.doll)[lang]}
+// Color names are inferred from the actual selected color swatches and kept alongside HEX.
+// This affects ONLY clothing color wording in the generated prompt.
+function outfitColorName(hex,lang){
+ const code=String(hex||'').replace(/^#/,'').trim();
+ if(!/^[0-9a-fA-F]{6}$/.test(code))return lang==='en'?'custom color':'自訂色';
+ const r=parseInt(code.slice(0,2),16)/255,g=parseInt(code.slice(2,4),16)/255,b=parseInt(code.slice(4,6),16)/255;
+ const hi=Math.max(r,g,b),lo=Math.min(r,g,b),dif=hi-lo;
+ let h=0,s=0,l=(hi+lo)/2;
+ if(dif>0){
+  s=dif/(1-Math.abs(2*l-1));
+  if(hi===r)h=60*(((g-b)/dif)%6);
+  else if(hi===g)h=60*((b-r)/dif+2);
+  else h=60*((r-g)/dif+4);
+ }
+ h=(h+360)%360;s*=100;l*=100;
+ const en=lang==='en';
+ const result=(zh,enText)=>en?enText:zh;
+ if(l<=10)return result('黑色','black');
+ if(s<=9){
+  if(l>=97)return result('純白色','pure white');
+  if(l>=88)return result('柔白色','soft white');
+  if(l>=71)return result('淺灰色','light gray');
+  if(l>=43)return result('中灰色','medium gray');
+  if(l>=21)return result('炭灰色','charcoal gray');
+  return result('近黑色','near-black');
+ }
+ // Slightly tinted whites and grays, with special care for pastels and warm neutrals.
+ if(l>=83&&s<=22){
+  if(h>=24&&h<75)return result('奶油米白色','creamy ivory');
+  if(h>=250&&h<317)return result('淡薰衣草灰','pale lavender gray');
+  if(h>=317||h<18)return result('淡玫瑰灰','pale rose gray');
+  if(h>=180&&h<250)return result('淡霧藍灰','pale blue gray');
+  if(h>=75&&h<180)return result('淡鼠尾草灰','pale sage gray');
+  return result('柔和暖灰色','soft warm gray');
+ }
+ if(s<20){
+  if(h>=250&&h<318)return result('灰紫色','muted grayish purple');
+  if(h>=20&&h<75)return result('暖灰棕色','warm taupe');
+  if(h>=185&&h<250)return result('灰藍色','muted blue gray');
+  if(h>=75&&h<185)return result('灰綠色','muted sage green');
+  return result('柔和玫瑰灰','muted rose gray');
+ }
+ // Lavender and violet must not be mislabeled blue; caramel gold should read as brown-gold.
+ if(h>=256&&h<310){
+  if(l>=79)return result('淺薰衣草紫','pale lavender purple');
+  if(s<48&&l>=48)return result('灰薰衣草紫','dusty lavender purple');
+  if(l<=37)return result('深紫色','deep violet purple');
+  return result('薰衣草紫','lavender purple');
+ }
+ if(h>=23&&h<49){
+  if(l>=82)return result('淡香檳米色','pale champagne beige');
+  if(l>=66&&s<48)return result('奶茶杏色','milky apricot beige');
+  if(l>=38&&l<=72&&s<52)return result('柔和焦糖棕','muted caramel brown');
+  if(l<=37)return result('深焦糖棕','deep caramel brown');
+  return result('暖琥珀橘','warm amber orange');
+ }
+ if(h>=49&&h<72){
+  if(l>=81)return result('奶油淡黃色','pale butter yellow');
+  if(s<50)return result('柔霧香檳金','muted champagne gold');
+  return result(l<45?'深金黃色':'金黃色',l<45?'deep golden yellow':'golden yellow');
+ }
+ const tones=[
+  {min:0,max:13,zh:'紅色',en:'red'},
+  {min:13,max:23,zh:'朱紅色',en:'vermilion red'},
+  {min:72,max:100,zh:'黃綠色',en:'yellow green'},
+  {min:100,max:153,zh:'綠色',en:'green'},
+  {min:153,max:181,zh:'青綠色',en:'teal green'},
+  {min:181,max:199,zh:'湖水藍',en:'turquoise blue'},
+  {min:199,max:225,zh:'藍色',en:'blue'},
+  {min:225,max:256,zh:'靛藍色',en:'indigo blue'},
+  {min:310,max:344,zh:'粉紅色',en:'pink'},
+  {min:344,max:360,zh:'玫瑰紅',en:'rose red'}
+ ];
+ const tone=tones.find(t=>h>=t.min&&h<t.max)||{zh:'柔和色',en:'soft color'};
+ if(l<=32)return result('深'+tone.zh,'deep '+tone.en);
+ if(l>=82)return result('淺'+tone.zh,'pale '+tone.en);
+ if(l>=66)return result(s<45?'霧'+tone.zh:'柔'+tone.zh,(s<45?'dusty ':'soft ')+tone.en);
+ if(s<48)return result('灰調'+tone.zh,'muted '+tone.en);
+ if(s>=76)return result('鮮豔'+tone.zh,'vivid '+tone.en);
+ return result(tone.zh,tone.en);
+}
+function namedOutfitColor(hex,lang){
+ const raw=String(hex||'').trim();
+ const normalized=/^#[\da-fA-F]{6}$/.test(raw)?raw.toUpperCase():raw;
+ return `${outfitColorName(raw,lang)} (${normalized})`;
+}
+function outfitPaletteWording(colors,lang){
+ const [main,second,accent]=(Array.isArray(colors)?colors:[]).map(c=>namedOutfitColor(c,lang));
+ return lang==='en'
+  ?`its primary fabric in ${main}, secondary fabric details in ${second}, and decorative accents in ${accent}`
+  :`主色${main}、搭配色${second}、點綴色${accent}`;
+}
 function makeBasePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=promptAccessories(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,intendedGesture(s)),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,promptGaze(s)),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(intendedGesture(s),s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
 const facialLeadEn=s.photoMode==='collage'?'The photographic sequence intentionally presents separate, distinct expressions and gaze directions, one unique expression per panel as specified in the individual photo directions below.':`Her facial expression is ${emotion.en}, with ${gaze.en}`;
 const facialLeadZh=s.photoMode==='collage'?'這組多格寫真以每一格不同的臉部表情與視線為核心，每格的具體表情依後面的逐格指令為準':`她展現${emotion.zh}，${gaze.zh}`;
@@ -579,14 +671,14 @@ if(lang==='en')return {text:`An original fashion portrait concept, composed with
 
 ${facialLeadEn}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
 
-The styling features ${cloth}${s.fashionMode==='mix'&&s.mixMood?', curated with '+((SMART_MIX_STYLES.find(x=>x.zh===s.mixMood)||{}).en||'harmonious styling'):''}, thoughtfully finished in ${s.colors[0]}, ${s.colors[1]} and ${s.colors[2]}. ${access.length?`The accessories are ${access.join(', ')}. `:''}Fine garment construction, tactile fabric textures, and graceful tailoring lend the outfit a distinctive couture quality.
+The styling features ${cloth}${s.fashionMode==='mix'&&s.mixMood?', curated with '+((SMART_MIX_STYLES.find(x=>x.zh===s.mixMood)||{}).en||'harmonious styling'):''}, thoughtfully finished with ${outfitPaletteWording(s.colors,'en')}. The primary color covers the largest visible fabric areas. ${access.length?`The accessories are ${access.join(', ')}. `:''}Fine garment construction, tactile fabric textures, and graceful tailoring lend the outfit a distinctive couture quality.
 
 ${poseLeadEn} The backdrop is ${place}, shaped by ${lighting.en}. Soft depth separation, controlled highlights along the hair, natural hand anatomy and sophisticated image detail complete the portrait.`,warning:warn};
 return{text:`這是一張精緻的韓系時尚寫真，融合高級畫報構圖與洋娃娃般細膩的美感。主角為成年女性，${a.text?a.text+'。':'外貌由專屬人物設定呈現。'}
 
 ${facialLeadZh}，整體採用${face}。眼睛具有清晰的虹膜層次與自然反光，鼻型小巧協調，下顎線柔和，瓷白膚質透亮，玫瑰色唇瓣帶有細緻光澤；明暗過渡細膩。人物有優雅的女性曲線、清楚的腰線與協調自然的身材比例。
 
-造型選用${cloth}${s.fashionMode==='mix'&&s.mixMood?'，展現'+s.mixMood+'的搭配風格':''}，以${s.colors[0]}、${s.colors[1]}和${s.colors[2]}呈現協調的服裝配色。${access.length?'配件包含'+access.join('、')+'。':''}衣料紋理、版型剪裁與裝飾細節都細緻鮮明，呈現高級訂製服裝的質感。
+造型選用${cloth}${s.fashionMode==='mix'&&s.mixMood?'，展現'+s.mixMood+'的搭配風格':''}，以${outfitPaletteWording(s.colors,'zh')}呈現協調的服裝配色，服裝主要布料以主色為主。${access.length?'配件包含'+access.join('、')+'。':''}衣料紋理、版型剪裁與裝飾細節都細緻鮮明，呈現高級訂製服裝的質感。
 
 ${poseLeadZh}拍攝場景為${place}，光影採用${lighting.zh}。透過柔和景深、髮絲邊緣光、自然手部比例與乾淨的攝影層次，完成精緻的寫真畫面。`,warning:warn};}
 function makePrompt(s,lang){const result=makeBasePrompt(s,lang);if(result.text&&s.photoMode==='collage')result.text+=collagePrompt(s,lang);return result}
