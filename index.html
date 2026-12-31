@@ -358,7 +358,7 @@ function ensureHandPoseCompatibility(s){
 
 const expressions=pairList('甜美閉口笑~sweet closed-lip smile|俏皮微笑~playful little smile|溫柔淺笑~gentle subtle smile|害羞微笑~delicate shy smile|笑眼彎彎~bright smiling eyes|清冷淡然~serene reserved expression|慵懶神情~languid relaxed expression|自信甜辣~confident captivating expression|無辜眼神~soft innocent look|微微嘟嘴~tiny playful pout|微揚嘴角~barely upturned lips|若有所思~thoughtful quiet expression|輕微驚喜~subtle delighted surprise|含蓄甜笑~demure sweet smile|安靜凝視~calm attentive expression|自然燦笑~bright natural smile|俏皮歪頭笑~playful head-tilted smile|夢幻柔情~dreamy affectionate gaze|高級冷感~sophisticated cool expression|自然放鬆~naturally relaxed expression|單眼俏皮眨眼~playful one-eye wink|眨單眼甜笑~sweet smile with one eye playfully closed|俏皮吐舌~playful tongue-out expression|輕鼓臉頰~gently puffed cheeks');
 const gazes=pairList('看向鏡頭~looking toward the camera|看向一旁~looking off to the side|低頭垂眸~looking downward|抬眼凝視~looking up gently|回眸看鏡頭~glancing back toward the camera|望向窗外~looking out of a window|看向手中物品~looking at an object held in hand|看向遠方~gazing into the distance|輕閉雙眼~eyes gently closed|視線向下微笑~smiling while looking down');
-const frames=pairList('臉部特寫~tight facial close-up|胸像~head-and-shoulders portrait|半身~waist-up portrait|七分身~three-quarter-length portrait|全身~full-body portrait|環境遠景~wide environmental portrait');
+const frames=pairList('臉部特寫~tight facial close-up|胸像~head-and-shoulders portrait|半身~waist-up portrait|七分身~three-quarter-length portrait|全身~full-length portrait|環境遠景~wide environmental portrait');
 const angles=pairList('自然平視~eye-level camera angle|輕微俯拍~slightly elevated camera angle|輕微仰拍~slightly low camera angle|側面視角~side-profile camera view|三分之二視角~three-quarter camera perspective');
 const realScenes=[
  {id:'food',name:'甜點餐飲',items:pairList('法式甜點店~French patisserie|復古美式餐車~retro American diner|日式喫茶店~Japanese kissaten cafe|花藝咖啡廳~floral cafe|韓系奶油咖啡廳~cream-toned Korean cafe|歐式露天咖啡座~European sidewalk cafe|下午茶沙龍~afternoon tea salon|書店咖啡廳~bookstore cafe|復古冰淇淋店~vintage ice cream shop')},
@@ -662,11 +662,25 @@ function outfitPaletteWording(colors,lang){
   ?`its primary fabric in ${main}, secondary fabric details in ${second}, and decorative accents in ${accent}`
   :`主色${main}、搭配色${second}、點綴色${accent}`;
 }
+function isLongDressLook(s){
+ const wardrobeText=[s.outfit||'',s.top||'',s.bottom||'',s.outer||''].join(' ');
+ return /婚紗|晚禮服|長洋裝|長裙|魚尾|拖尾|旗袍/.test(wardrobeText);
+}
+function framePromptDetail(s,lang){
+ if(s.photoMode==='collage')return '';
+ if(s.frame==='全身'){
+   const extra=isLongDressLook(s);
+   if(lang==='en')return ' Use a full-length, head-to-toe composition. The entire body must remain inside the frame, including both legs, both feet, and the shoes. Leave visible space above the head and below the feet so nothing is cropped. Do not crop the ankles, feet, or shoes. Prioritize full outfit visibility over a closer facial crop.'+(extra?' The full silhouette and hemline of the dress must remain visible inside the frame.':'');
+   return ' 請使用完整的全身頭到腳構圖，人物全身都必須留在畫面內，包含雙腿、雙腳與鞋子。頭頂上方與腳底下方都要保留明確空間，不可裁掉腳踝、雙腳或鞋子。請優先完整呈現整套服裝，而不是過近的臉部特寫。'+(extra?' 服裝的整體輪廓與裙擺下緣也必須完整留在畫面內。':'');
+ }
+ return '';
+}
+
 function makeBasePrompt(s,lang){const a=getAppearance(s,lang);if(a.warning)return{text:'',warning:a.warning};const cloth=outfitDisplay(s,lang),access=promptAccessories(s,lang),p=findZh(poses.flatMap(g=>g.items),s.pose),hand=findZh(gestures,intendedGesture(s)),emotion=findZh(expressions,s.expression),gaze=findZh(gazes,promptGaze(s)),frame=findZh(frames,s.frame),angle=findZh(angles,s.angle),place=getSetting(s,lang),lighting=findZh(lightings,s.lighting),face=getFaceStyle(s,lang);const poseProblems=[];if(!poseIsAppropriate({...p,zh:s.pose},s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The chosen pose needs a different setting.':'目前姿勢需要搭配其他場景。');if(!availableGesture(intendedGesture(s),s.pose,s.sceneMode,s.realScene))poseProblems.push(lang==='en'?'The hand gesture conflicts with the outfit or setting.':'手部動作與服裝或場景不相容。');let warn=poseProblems.join(' ');
 const facialLeadEn=s.photoMode==='collage'?'The photographic sequence intentionally presents separate, distinct expressions and gaze directions, one unique expression per panel as specified in the individual photo directions below.':`Her facial expression is ${emotion.en}, with ${gaze.en}`;
 const facialLeadZh=s.photoMode==='collage'?'這組多格寫真以每一格不同的臉部表情與視線為核心，每格的具體表情依後面的逐格指令為準':`她展現${emotion.zh}，${gaze.zh}`;
-const poseLeadEn=s.photoMode==='collage'?'Each photograph receives its own natural gesture and framing, specified panel by panel below. Do not replicate the same pose across the collage.':`${poseTextForGesture(s,p,'en').replace(/^./,c=>c.toUpperCase())}, ${hand.en}. ${handPromptDetail(s,'en')?handPromptDetail(s,'en')+' ':''}The photograph uses a ${frame.en} from an ${angle.en}.${intendedGesture(s)==='雙手頭頂比心'?' Keep enough space above the head to show the full heart-shaped arm gesture.':''}`;
-const poseLeadZh=s.photoMode==='collage'?'每格的自然姿勢、手勢與構圖依下列逐格寫真指令分別安排，不要重複同一個托臉或其他姿勢。':`她${poseTextForGesture(s,p,'zh')}，${hand.zh}。${handPromptDetail(s,'zh')?handPromptDetail(s,'zh'):''}畫面使用${frame.zh}構圖，${angle.zh}。${intendedGesture(s)==='雙手頭頂比心'?'頭頂需保留足夠空間，完整呈現大愛心手勢。':''}`;
+const poseLeadEn=s.photoMode==='collage'?'Each photograph receives its own natural gesture and framing, specified panel by panel below. Do not replicate the same pose across the collage.':`${poseTextForGesture(s,p,'en').replace(/^./,c=>c.toUpperCase())}, ${hand.en}. ${handPromptDetail(s,'en')?handPromptDetail(s,'en')+' ':''}The photograph uses a ${frame.en} from an ${angle.en}.${intendedGesture(s)==='雙手頭頂比心'?' Keep enough space above the head to show the full heart-shaped arm gesture.':''}${framePromptDetail(s,'en')}`;
+const poseLeadZh=s.photoMode==='collage'?'每格的自然姿勢、手勢與構圖依下列逐格寫真指令分別安排，不要重複同一個托臉或其他姿勢。':`她${poseTextForGesture(s,p,'zh')}，${hand.zh}。${handPromptDetail(s,'zh')?handPromptDetail(s,'zh'):''}畫面使用${frame.zh}構圖，${angle.zh}。${intendedGesture(s)==='雙手頭頂比心'?'頭頂需保留足夠空間，完整呈現大愛心手勢。':''}${framePromptDetail(s,'zh')}`;
 if(lang==='en')return {text:`An original fashion portrait concept, composed with the polished atmosphere of a Korean editorial and the charm of an exquisite collectible doll. ${a.text?`The subject is an adult woman with ${a.text}. `:'The subject is an adult woman with a distinctive, delicately styled appearance. '}
 
 ${facialLeadEn}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
