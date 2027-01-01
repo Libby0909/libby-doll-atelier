@@ -237,11 +237,18 @@ summary:focus-visible{outline:3px solid #3978B1;outline-offset:3px}
 .collage-shot-card .shot-action{font-size:11px;color:#66809A;line-height:1.4}
 .collage-shot-note{font-size:11px;color:#607B95;margin:9px 0 0}
 @media(max-width:380px){.collage-shot-grid{grid-template-columns:1fr}}
+.negative-head{margin-bottom:10px}
+.negative-prompt{background:#F5FAFE;border:1px solid #C9DDEA;max-height:190px;line-height:1.85;color:#2A4B68;overflow-y:auto}
 </style></head><body>
 <div class="shell">
 <header class="masthead"><svg class="hero-bow" viewBox="0 0 52 39" fill="none" aria-hidden="true"><path d="M24 18C5 -1 -2 9 5 22c5 10 16 4 21 0C36 30 49 35 49 17c0-16-14-7-23 1" stroke="#6b8fa9" stroke-width="2.2" fill="#c8dbea"/><path d="M20 16q5-3 11 2l-5 10-6-8z" fill="#87a9c2" stroke="#6b8fa9" stroke-width="2"/></svg><div class="eyebrow">LIBBY'S PRIVATE PORTRAIT STUDIO</div><h1>Libby Doll Atelier</h1><p>為妳的專屬女孩，收藏每一張漂亮寫真</p></header>
 <nav class="navigation" id="navigation" aria-label="主要分頁"><button class="navbtn active" type="button" data-tab="studio"><span>♡</span>01 人物・穿搭</button><button class="navbtn" type="button" data-tab="shoot"><span>✧</span>02 攝影・場景</button><button class="navbtn" type="button" data-tab="results"><span>❐</span>03 成果</button></nav>
-<main><section class="panel" id="mainPanel" aria-live="polite"></section><section class="panel" id="randomPanel"><div class="panel-head"><div class="section-index">♡</div><div><h2>一鍵整組寫真隨機</h2><small>ONE-CLICK NEW PORTRAIT</small></div></div><div class="random-zone"><div class="random-actions"><button type="button" class="primarybtn lg" id="allRandom">✦ 隨機生成全新寫真</button><button type="button" class="outlinebtn lg" id="saveCurrent">♡ 儲存目前搭配</button><div class="scope-picker"><span>穿搭範圍</span><button type="button" class="outlinebtn sm" id="globalScope">全部服裝</button></div></div><div class="undo-row"><button type="button" class="outlinebtn sm" id="undoRandom" disabled>↶ 復原上一次隨機</button></div><p class="helper random-subtitle">整組隨機會自動記錄；手動搭配也可收藏。</p></div></section><section class="panel" id="historyPanel"><div class="panel-head"><div class="section-index">↺</div><div><h2>我的搭配歷史</h2><small>PORTRAIT ARCHIVE</small></div><div class="hint" id="histCount">0 筆紀錄</div></div><div id="historyContent"></div></section><section class="panel results" id="resultsPanel"><div class="panel-head"><div class="section-index">✧</div><div><h2>我的寫真成果</h2><small>FINAL PROMPT · COMPLETE VERSION</small></div></div><div class="result-summary" id="resultSummary"></div><div class="divider"></div><div class="tabtoggle" id="promptToggle"><button class="selected" type="button" data-lang="en">English Prompt</button><button type="button" data-lang="zh">中文提示詞</button></div><div class="helper scroll-hint">上下滑動查看完整提示詞</div><div class="prompt" id="promptText" tabindex="0" aria-label="可滑動閱讀的完整提示詞"></div><div class="prompt-warning" id="translationWarning" hidden></div><div style="height:12px"></div><div class="btnrow"><button class="primarybtn lg" id="copyPrompt" type="button">❐ 複製完整提示詞</button></div></section></main><footer class="footer">୨୧ Libby Doll Atelier ୨୧<br>Private Doll Portrait Studio</footer>
+<main><section class="panel" id="mainPanel" aria-live="polite"></section><section class="panel" id="randomPanel"><div class="panel-head"><div class="section-index">♡</div><div><h2>一鍵整組寫真隨機</h2><small>ONE-CLICK NEW PORTRAIT</small></div></div><div class="random-zone"><div class="random-actions"><button type="button" class="primarybtn lg" id="allRandom">✦ 隨機生成全新寫真</button><button type="button" class="outlinebtn lg" id="saveCurrent">♡ 儲存目前搭配</button><div class="scope-picker"><span>穿搭範圍</span><button type="button" class="outlinebtn sm" id="globalScope">全部服裝</button></div></div><div class="undo-row"><button type="button" class="outlinebtn sm" id="undoRandom" disabled>↶ 復原上一次隨機</button></div><p class="helper random-subtitle">整組隨機會自動記錄；手動搭配也可收藏。</p></div></section><section class="panel" id="historyPanel"><div class="panel-head"><div class="section-index">↺</div><div><h2>我的搭配歷史</h2><small>PORTRAIT ARCHIVE</small></div><div class="hint" id="histCount">0 筆紀錄</div></div><div id="historyContent"></div></section><section class="panel results" id="resultsPanel"><div class="panel-head"><div class="section-index">✧</div><div><h2>我的寫真成果</h2><small>FINAL PROMPT · COMPLETE VERSION</small></div></div><div class="result-summary" id="resultSummary"></div><div class="divider"></div><div class="tabtoggle" id="promptToggle"><button class="selected" type="button" data-lang="en">English Prompt</button><button type="button" data-lang="zh">中文提示詞</button></div><div class="helper scroll-hint">上下滑動查看完整提示詞</div><div class="prompt" id="promptText" tabindex="0" aria-label="可滑動閱讀的完整提示詞"></div><div class="prompt-warning" id="translationWarning" hidden></div><div style="height:12px"></div><div class="btnrow"><button class="primarybtn lg" id="copyPrompt" type="button">❐ 複製完整提示詞</button></div>
+<div class="divider" style="margin:24px 0 18px"></div>
+<div class="panel-head negative-head"><div class="section-index">−</div><div><h2>Negative Prompt｜負面詞</h2></div></div>
+<div class="prompt negative-prompt" id="negativePromptText" tabindex="0" aria-label="可滑動閱讀的完整負面詞"></div>
+<div class="btnrow" style="margin-top:12px"><button class="outlinebtn lg" id="copyNegativePrompt" type="button">❐ 複製負面詞</button></div>
+</section></main><footer class="footer">୨୧ Libby Doll Atelier ୨୧<br>Private Doll Portrait Studio</footer>
 </div><div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
@@ -668,15 +675,15 @@ function isLongDressLook(s){
 }
 function fullLengthShotOpening(s,lang){
  if(s.photoMode==='collage'||s.frame!=='全身')return '';
- if(lang==='en')return 'FULL-LENGTH FASHION PHOTOGRAPH, HEAD-TO-TOE COMPOSITION. The camera is pulled back far enough to show the entire subject from the top of the hair to the bottom of BOTH shoes, with visible floor beneath the feet and a little headroom above the hair. The entire outfit must fit inside this SINGLE image. Keep the selected pose and camera angle. The subject occupies roughly 75–85% of the image height, not a close portrait.\n\n';
- return '完整全身時尚寫真、從頭到腳的構圖。鏡頭退到足夠遠的位置，從頭頂髮絲到左右雙腳的鞋底都完整拍進同一張照片，頭頂保留少量空間、鞋子下方能看見地面。整套穿搭必須完整入鏡，沿用已選擇的動作與拍攝角度。人物約占畫面高度的75至85%，不是臉部近拍。\n\n';
+ if(lang==='en')return 'Full-length Korean fashion photograph of ONE real-scale adult woman, photographed head to toe in a single continuous figure. The camera is far enough away to include her entire outfit and both shoes, with a little floor beneath the feet and headroom above. Preserve the chosen pose and camera angle.\n\n';
+ return '以真實人物比例拍攝一位成年女性的完整全身韓系時尚寫真，人物從頭到腳連續完整呈現，包含整套服裝和左右雙鞋，腳底留一點地面、頭頂留一點空間。保留所選姿勢和拍攝角度。\n\n';
 }
 function framePromptDetail(s,lang){
  if(s.photoMode==='collage')return '';
  if(s.frame==='全身'){
    const extra=isLongDressLook(s);
-   if(lang==='en')return ' Use a truly full-length head-to-toe composition, taken from sufficiently far away to include the hair, entire body, the complete outfit, and BOTH visible shoes resting on the floor. Leave a thin border of floor under the shoes and some headroom above the hair. Feet, ankles and footwear must stay completely inside the image, not beyond its bottom edge; do not substitute a waist-up, knee-length or three-quarter crop. Keep the chosen camera angle and pose unchanged.'+(extra?' The full silhouette and hemline of the dress must remain visible inside the frame.':'');
-   return ' 請從足夠遠的位置拍攝真正的全身頭到腳畫面，頭髮、整個人物、完整服裝以及左右兩隻穿著鞋子的腳都必須出現在畫面內。鞋底下方保留一小段可見地面，頭髮上方保留適當留白；不可裁掉腳踝、腳尖或鞋子，也不要把全身偷換成腰部、膝蓋或七分身裁切。保留原本選擇的攝影角度與姿勢。'+(extra?' 服裝的整體輪廓與裙擺下緣也必須完整留在畫面內。':'');
+   if(lang==='en')return (extra?' The entire gown silhouette and hemline are included in the full-length frame.':'');
+   return extra?' 婚紗或長裙的完整輪廓和裙擺下緣都包含在全身構圖內。':'';
  }
  return '';
 }
@@ -686,7 +693,7 @@ const facialLeadEn=s.photoMode==='collage'?'The photographic sequence intentiona
 const facialLeadZh=s.photoMode==='collage'?'這組多格寫真以每一格不同的臉部表情與視線為核心，每格的具體表情依後面的逐格指令為準':`她展現${emotion.zh}，${gaze.zh}`;
 const poseLeadEn=s.photoMode==='collage'?'Each photograph receives its own natural gesture and framing, specified panel by panel below. Do not replicate the same pose across the collage.':`${poseTextForGesture(s,p,'en').replace(/^./,c=>c.toUpperCase())}, ${hand.en}. ${handPromptDetail(s,'en')?handPromptDetail(s,'en')+' ':''}The photograph uses a ${frame.en} from an ${angle.en}.${intendedGesture(s)==='雙手頭頂比心'?' Keep enough space above the head to show the full heart-shaped arm gesture.':''}${framePromptDetail(s,'en')}`;
 const poseLeadZh=s.photoMode==='collage'?'每格的自然姿勢、手勢與構圖依下列逐格寫真指令分別安排，不要重複同一個托臉或其他姿勢。':`她${poseTextForGesture(s,p,'zh')}，${hand.zh}。${handPromptDetail(s,'zh')?handPromptDetail(s,'zh'):''}畫面使用${frame.zh}構圖，${angle.zh}。${intendedGesture(s)==='雙手頭頂比心'?'頭頂需保留足夠空間，完整呈現大愛心手勢。':''}${framePromptDetail(s,'zh')}`;
-if(lang==='en')return {text:`${fullLengthShotOpening(s,'en')}An original fashion portrait concept, composed with the polished atmosphere of a Korean editorial and the charm of an exquisite collectible doll. ${a.text?`The subject is an adult woman with ${a.text}. `:'The subject is an adult woman with a distinctive, delicately styled appearance. '}
+if(lang==='en')return {text:`${fullLengthShotOpening(s,'en')}An original fashion portrait concept, composed with the polished atmosphere of a Korean editorial and ${s.photoMode==='single'&&s.frame==='全身'?'the elegance of refined doll-like beauty':'the charm of an exquisite collectible doll'}. ${a.text?`The subject is an adult woman with ${a.text}. `:'The subject is an adult woman with a distinctive, delicately styled appearance. '}
 
 ${facialLeadEn}; the portrait is built around ${face}. The eyes reveal delicate iris structure and lively catchlights; a softly shaped nose, balanced jawline, luminous porcelain complexion and subtly glossy rose lips are rendered with nuanced, natural shadows. Her figure has elegant feminine curves, a defined waist and balanced, lifelike proportions.
 
@@ -700,11 +707,72 @@ ${facialLeadZh}，整體採用${face}。眼睛具有清晰的虹膜層次與自�
 造型選用${cloth}${s.fashionMode==='mix'&&s.mixMood?'，展現'+s.mixMood+'的搭配風格':''}，以${outfitPaletteWording(s.colors,'zh')}呈現協調的服裝配色，服裝主要布料以主色為主。${access.length?'配件包含'+access.join('、')+'。':''}衣料紋理、版型剪裁與裝飾細節都細緻鮮明，呈現高級訂製服裝的質感。
 
 ${poseLeadZh}拍攝場景為${place}，光影採用${lighting.zh}。透過柔和景深、髮絲邊緣光、自然手部比例與乾淨的攝影層次，完成精緻的寫真畫面。`,warning:warn};}
+// One Negative Prompt field: stable quality exclusions plus situation-specific exclusions.
+// Avoid blanket bans on dresses, coats, lace, bows or fringe: these are valid user-selected options.
+const NEGATIVE_BASE=[
+ '(lowres:1.2)','(worst quality:1.4)','(low quality:1.4)',
+ 'jpeg artifacts','compression noise','blurred face','blurry eyes','unfocused pupils','cloudy irises',
+ 'distorted anatomy','bad anatomy','bad proportions','malformed limbs','extra limbs','extra arms',
+ 'extra hands','missing fingers','extra fingers','fused fingers','deformed fingers','bad hands',
+ 'misaligned eyes','unintended facial asymmetry','distorted face','oversized head','tiny body',
+ 'unnatural body proportions','overexposed highlights','excessive bloom',
+ 'hair obscuring the eyes','covered pupils',
+ 'watermark','logo','artist signature','artist username','web address','patreon logo','patreon username',
+ 'unwanted text','censorship bar'
+];
+const HEART_GESTURES=new Set([
+ '雙手頭頂比心','雙手胸前比心','雙手比愛心','單手指比心',
+ '雙手指比心','半顆愛心手勢','指尖相碰小心心'
+]);
+const TWO_HAND_HEART_GESTURES=new Set([
+ '雙手頭頂比心','雙手胸前比心','雙手比愛心','雙手指比心','指尖相碰小心心'
+]);
+function makeNegativePrompt(s){
+ const terms=[...NEGATIVE_BASE];
+ if(s.photoMode==='collage'){
+  terms.push('identical expression in every panel','same hand gesture in every panel',
+   'cloned photo panels','repeated identical photograph','repeated same pose throughout',
+   'empty photo panel','inconsistent character identity between panels');
+ }else{
+  terms.push('extra person','duplicate main subject','inset portrait','picture-in-picture',
+   'unwanted multiple views','split-screen composition');
+  if(s.frame==='全身'){
+   terms.push('face-only close-up','headshot crop','waist-up crop','knee-up crop',
+    'cropped lower body','missing legs','cropped ankles','cropped feet',
+    'feet outside the frame','cropped shoes','missing footwear','cut-off dress hem',
+    'tiny full-body figurine','miniature doll in hand','duplicate miniature person',
+    'oversized foreground face with tiny full-body figure');
+  }
+  const hand=intendedGesture(s);
+  if(HEART_GESTURES.has(hand)){
+   terms.push('handbag in hand','purse in hand','holding an object during the heart gesture',
+    'hand touching a hat','hand touching the hair instead of gesturing',
+    'unrelated hand pose','hands hidden from view','cropped gesture');
+   if(TWO_HAND_HEART_GESTURES.has(hand)){
+    terms.push('one hand not participating','mismatched left and right hand gestures');
+   }
+   if(hand==='雙手頭頂比心'){
+    terms.push('one-handed overhead heart','half heart beside the head',
+     'incomplete overhead heart','cropped overhead arms','hand resting on top of the head');
+   }else if(['雙手胸前比心','雙手比愛心'].includes(hand)){
+    terms.push('broken two-hand heart shape','hands apart at chest level',
+     'one-handed chest heart');
+   }else if(hand==='雙手指比心'){
+    terms.push('only one finger heart','fingers hidden from view');
+   }else if(hand==='單手指比心'){
+    terms.push('missing finger-heart gesture','hand holding an object instead of finger heart');
+   }
+  }
+ }
+ // Keep one compact, deduplicated comma-separated line, regardless of photo mode.
+ const used=new Set();
+ return terms.filter(term=>{const key=term.toLowerCase();if(used.has(key))return false;used.add(key);return true}).join(', ');
+}
 function makePrompt(s,lang){const result=makeBasePrompt(s,lang);if(result.text&&s.photoMode==='collage')result.text+=collagePrompt(s,lang);return result}
 function selectedPersonLabel(s){return s.person||'自由設定'}
-function renderOutput(){const total=wardrobes.reduce((n,x)=>n+x.items.length,0);document.getElementById('resultSummary').innerHTML=[selectedPersonLabel(state),outfitDisplay(state,'zh'),state.pose,state.photoMode==='collage'?'多格拍貼 '+(collageLayouts[state.collageLayout]||collageLayouts.four).zh:'單張寫真',state.sceneMode==='real'?state.realScene:state.simpleScene].map(x=>`<span class="summary-chip">${esc(x)}</span>`).join('');const answer=makePrompt(state,state.lang);document.getElementById('promptText').textContent=answer.text||'請先補上對應語言的人設描述，再產生完整提示詞。';const w=document.getElementById('translationWarning');w.hidden=!answer.warning;w.textContent=answer.warning;document.querySelectorAll('#promptToggle button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===state.lang));const c=document.getElementById('copyPrompt');c.disabled=!answer.text;c.style.opacity=answer.text?1:.5;document.getElementById('histCount').textContent=history.length+' 筆紀錄';const undo=document.getElementById('undoRandom');if(undo)undo.disabled=!undoState;}
+function renderOutput(){const total=wardrobes.reduce((n,x)=>n+x.items.length,0);document.getElementById('resultSummary').innerHTML=[selectedPersonLabel(state),outfitDisplay(state,'zh'),state.pose,state.photoMode==='collage'?'多格拍貼 '+(collageLayouts[state.collageLayout]||collageLayouts.four).zh:'單張寫真',state.sceneMode==='real'?state.realScene:state.simpleScene].map(x=>`<span class="summary-chip">${esc(x)}</span>`).join('');const answer=makePrompt(state,state.lang);document.getElementById('promptText').textContent=answer.text||'請先補上對應語言的人設描述，再產生完整提示詞。';document.getElementById('negativePromptText').textContent=makeNegativePrompt(state);const w=document.getElementById('translationWarning');w.hidden=!answer.warning;w.textContent=answer.warning;document.querySelectorAll('#promptToggle button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===state.lang));const c=document.getElementById('copyPrompt');c.disabled=!answer.text;c.style.opacity=answer.text?1:.5;document.getElementById('histCount').textContent=history.length+' 筆紀錄';const undo=document.getElementById('undoRandom');if(undo)undo.disabled=!undoState;}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400)}
-async function copy(str){if(!str){toast('請先完成這個語言的人設描述 ♡');return}try{await navigator.clipboard.writeText(str);toast('已複製完整提示詞 ♡')}catch(e){const el=document.createElement('textarea');el.value=str;el.style.position='fixed';el.style.left='-9999px';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();toast(ok?'已複製完整提示詞 ♡':'請手動選取並複製提示詞')}}
+async function copy(str,label='完整提示詞'){if(!str){toast('請先完成這個語言的人設描述 ♡');return}try{await navigator.clipboard.writeText(str);toast('已複製'+label+' ♡')}catch(e){const el=document.createElement('textarea');el.value=str;el.style.position='fixed';el.style.left='-9999px';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();toast(ok?'已複製'+label+' ♡':'請手動選取並複製'+label)}}
 function update(){save();renderMain();renderOutput();renderHistory();document.getElementById('globalScope').textContent=state.randomScope==='all'?'全部服裝':'目前服裝分類';document.querySelector('.scope-picker').hidden=state.fashionMode!=='whole'}
 // Generate varied, harmonious palettes rather than repeatedly choosing from a tiny fixed list.
 function hslHex(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;
@@ -945,5 +1013,6 @@ document.getElementById('globalScope').addEventListener('click',()=>{state.rando
 document.getElementById('historyContent').addEventListener('click',e=>{if(e.target.closest('#clearHistory')){if(confirm('確定要清空所有搭配歷史嗎？')){history=[];activeHistory=null;save();renderHistory();renderOutput()}return}const b=e.target.closest('[data-hist]');if(!b)return;const id=Number(b.dataset.id),it=history.find(h=>h.id===id);if(!it)return;switch(b.dataset.hist){case 'favorite':it.favorite=!it.favorite;save();renderHistory();toast(it.favorite?'已加入愛心收藏，會排在前面 ♡':'已取消愛心收藏');return;case 'view':activeHistory=activeHistory===id?null:id;renderHistory();return;case 'apply':{const preservedLanguage=state.lang;state={...copyJSON(defaults),...copyJSON(it.snapshot),tab:'results',lang:preservedLanguage};delete state.paletteLock;const prompt=makePrompt(state,preservedLanguage);update();copy(prompt.text);return;}case 'delete':history=history.filter(h=>h.id!==id);if(activeHistory===id)activeHistory=null;save();renderHistory();renderOutput();return;case 'copyen':copy(makePrompt(it.snapshot,'en').text);return;case 'copyzh':copy(makePrompt(it.snapshot,'zh').text);return}});
 document.getElementById('promptToggle').addEventListener('click',e=>{const btn=e.target.closest('[data-lang]');if(!btn)return;state.lang=btn.dataset.lang;save();renderOutput()});
 document.getElementById('copyPrompt').addEventListener('click',()=>copy(makePrompt(state,state.lang).text));
+document.getElementById('copyNegativePrompt').addEventListener('click',()=>copy(makeNegativePrompt(state),'負面詞'));
 update();
 </script></body></html>
